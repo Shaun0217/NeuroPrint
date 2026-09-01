@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corpus Callosum | NeuroPrint</title>
+  <meta name="description" content="Explore the corpus callosum: the bridge of 200 million nerve fibers linking the brain's two hemispheres, and the splenium marked on the cut face of the NeuroPrint model.">
+  <link rel="icon" type="image/png" href="resized_logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo-container"><img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img"><span class="logo-text">NeuroPrint</span></div>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="explore_brain_nav.html" class="active">Brain Regions</a><a href="brain_3d.html">3D Model</a><a href="games_nav.html">Games</a><a href="request_model.html">Request a Model</a><a href="contact.html">Contact</a><a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a></nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()">☰</button>
+  </header>
+  <div id="menu-overlay">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="explore_brain_nav.html">Brain Regions</a><a href="brain_3d.html">3D Model</a><a href="games_nav.html">Games</a><a href="request_model.html">Request a Model</a><a href="contact.html">Contact</a><a href="resources.html">For Teachers</a>
+    <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+  </div>
+  <main>
+    <section class="hero" style="padding-bottom: 50px;">
+      <a href="explore_brain_nav.html" style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-neuro); margin-bottom: 20px; display: inline-flex; align-items: center; gap: 6px;">← Brain Regions</a>
+      <h1>Corpus Callosum</h1>
+      <p>The bridge that makes two hemispheres behave like one mind.</p>
+    </section>
+    <div style="border-top: 1px solid var(--border-subtle); max-width: 1200px; margin: 0 auto;"></div>
+    <section class="section">
+      <div style="display: grid; grid-template-columns: 1fr 300px; gap: 80px; align-items: start;">
+        <div>
+
+          <div style="padding: 24px 28px; border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent-neuro); border-radius: 6px; background: var(--bg-white); margin-bottom: 40px;">
+            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-neuro); margin-bottom: 10px;">Where this is on your model</div>
+            <p style="margin-bottom: 12px;">You are looking at the flat, cut face of the brain model — the midsagittal surface, the view you get when the brain is sliced straight down the middle. The thick, C-shaped band arching across the centre of that face is the <strong>corpus callosum</strong>, and the rounded bulge at its back end is the <strong>splenium</strong>, where this pad sits.</p>
+            <p style="margin-bottom: 12px;">The splenium carries signals from the back half of the brain — vision, hearing and memory areas — between the left and right hemispheres. That is why this pad is also a doorway to the <a href="temporal.html">temporal lobe</a>: much of what the temporal lobe sends to the opposite hemisphere crosses right here.</p>
+            <p style="margin-bottom: 0;">See it for yourself: open the <a href="brain_3d.html">3D brain model</a> and drag the <strong>Cutaway</strong> slider to slice the near half away.</p>
+          </div>
+
+          <div class="toggle-buttons">
+            <button id="btn-simple" class="active" onclick="showText('simple')">Plain Language</button>
+            <button id="btn-complex" onclick="showText('complex')">Scientific Detail</button>
+          </div>
+          <div class="text-panel active reading-column" id="simple">
+            <p>Your brain is split into two halves, a left hemisphere and a right hemisphere. The corpus callosum is the bridge between them. It is a thick bundle of about 200 million nerve fibres, and it is the largest connection in the entire brain. Every time the two sides of your brain need to compare notes, the message travels across it.</p>
+            <p>That teamwork happens constantly. If you hold something behind your back with your left hand, the right side of your brain feels it — but the language areas that let you say "it's a key" sit on the left side. The corpus callosum carries the message across so the two halves work as one brain instead of two.</p>
+            <p>The corpus callosum is not all the same. The front end curves down toward your forehead and carries messages between the thinking and planning areas. The back end is thicker and rounder, and it is called the <strong>splenium</strong>. The splenium handles traffic from the back of the brain: what you see, what you hear, and the memories tied to those things.</p>
+            <p>When surgeons cut the corpus callosum — something once done to treat severe epilepsy — the results are striking. People act normally most of the time, but each half of the brain can end up knowing something the other half does not. Those "split-brain" patients taught scientists an enormous amount about what each hemisphere does on its own.</p>
+          </div>
+          <div class="text-panel reading-column" id="complex">
+            <p>The corpus callosum is the largest white matter commissure in the human brain, containing an estimated 200–300 million myelinated axons that interconnect homologous and heterologous cortical regions of the two cerebral hemispheres. Composed almost entirely of projecting fibres, it appears on a midsagittal section as a dense, pale, arching band above the lateral ventricles and the fornix.</p>
+            <p>Anatomists divide it front to back into the rostrum, genu, body (truncus), isthmus and splenium. This organisation is topographic: prefrontal fibres sweep forward through the genu as the forceps minor, motor and somatosensory fibres cross through the body, and posterior fibres pass through the splenium as the forceps major, which projects to the occipital lobes, and the tapetum, which arcs downward alongside the lateral ventricle to reach the temporal lobes.</p>
+            <p>The splenium — the thickened posterior extremity, and the region marked on this model — is therefore the principal conduit for interhemispheric transfer of visual, auditory and posterior temporal information. It carries the connections between the visual association cortices and between the posterior temporal language and memory regions.</p>
+            <p>Its clinical signature reflects that role. A splenial lesion combined with damage to the left occipital cortex produces alexia without agraphia: the patient can still write but can no longer read what they have written, because visual information arriving in the intact right hemisphere can no longer reach the left-hemisphere language areas. Splenial lesions also appear in demyelinating disease and as reversible cytotoxic lesions following seizures.</p>
+            <p>Callosal fibres myelinate front-to-back into early adulthood, one of the slowest maturational trajectories in the brain. In agenesis of the corpus callosum the commissure never forms, yet affected individuals often function far better than the anatomy would predict, because pathways such as the anterior commissure take on some of the load.</p>
+            <p>Surgical section of the commissure — corpus callosotomy, performed for intractable epilepsy — gave rise to the classic split-brain studies of Sperry and Gazzaniga, which demonstrated hemispheric specialisation directly: a stimulus presented to one visual field could be named only when it reached the language-dominant hemisphere, while the disconnected hemisphere could still respond to it nonverbally.</p>
+          </div>
+          <div style="margin-top: 40px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="btn btn-primary" onclick="location.href='brain_3d.html'">See it in 3D</button>
+            <button class="btn btn-secondary" onclick="location.href='explore_brain_nav.html'">← All Regions</button>
+          </div>
+        </div>
+        <aside>
+          <div style="padding: 28px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--bg-white);">
+            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-neuro); margin-bottom: 16px;">Quick Facts</div>
+            <dl style="display: flex; flex-direction: column; gap: 16px;">
+              <div><dt style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--text-navy); margin-bottom: 2px;">Location</dt><dd style="font-size: 0.85rem; color: var(--text-muted-light);">Deep at the midline, arching above the ventricles; seen on the cut face</dd></div>
+              <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px;"><dt style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--text-navy); margin-bottom: 2px;">Primary Functions</dt><dd style="font-size: 0.85rem; color: var(--text-muted-light);">Carries sensory, motor and cognitive signals between the hemispheres</dd></div>
+              <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px;"><dt style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--text-navy); margin-bottom: 2px;">Key Structures</dt><dd style="font-size: 0.85rem; color: var(--text-muted-light);">Rostrum, genu, body, isthmus, splenium; forceps minor and major</dd></div>
+              <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px;"><dt style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--text-navy); margin-bottom: 2px;">Size</dt><dd style="font-size: 0.85rem; color: var(--text-muted-light);">200–300 million myelinated axons; the brain's largest commissure</dd></div>
+              <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px;"><dt style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--text-navy); margin-bottom: 2px;">When damaged</dt><dd style="font-size: 0.85rem; color: var(--text-muted-light);">Split-brain disconnection; alexia without agraphia from splenial lesions</dd></div>
+            </dl>
+          </div>
+          <div style="margin-top: 12px; padding: 16px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--bg-warm);">
+            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-neuro); margin-bottom: 8px;">Connected Regions</div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <a href="temporal.html" style="font-size: 0.85rem; font-weight: 600;">Temporal Lobe →</a>
+              <a href="occipital.html" style="font-size: 0.85rem; font-weight: 600;">Occipital Lobe →</a>
+              <a href="parietal.html" style="font-size: 0.85rem; font-weight: 600;">Parietal Lobe →</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer><div style="max-width: 1200px; margin: 0 auto;"><div style="border-top: 1px solid var(--border-subtle); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85rem;"><span>&copy; 2026 NeuroPrint. All rights reserved.</span><span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a></span></div></div></footer>
+  <script src="main.js"></script>
+  <script>function showText(type){document.querySelectorAll('.text-panel').forEach(el=>el.classList.remove('active'));document.querySelectorAll('.toggle-buttons button').forEach(el=>el.classList.remove('active'));document.getElementById(type).classList.add('active');document.getElementById('btn-'+type).classList.add('active');}</script>
+</body>
+</html>
