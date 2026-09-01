@@ -75,6 +75,7 @@ function setupCounters() {
       if (entry.isIntersecting) {
         const counter = entry.target;
         const target = parseInt(counter.getAttribute('data-target') || '0', 10);
+        const suffix = counter.getAttribute('data-suffix') || '';
         let count = 0;
         const duration = 1200; // 1.2 seconds for fluid visual counting
         const stepTime = Math.max(Math.floor(duration / target), 15);
@@ -82,10 +83,10 @@ function setupCounters() {
         const timer = setInterval(() => {
           count += Math.ceil(target / (duration / stepTime));
           if (count >= target) {
-            counter.innerText = target;
+            counter.innerText = target.toLocaleString() + suffix;
             clearInterval(timer);
           } else {
-            counter.innerText = count;
+            counter.innerText = count.toLocaleString() + suffix;
           }
         }, stepTime);
         
