@@ -12,11 +12,11 @@
   <header>
     <div class="logo-container"><img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img"><span class="logo-text">NeuroPrint</span></div>
     <nav class="desktop-nav">
-      <a href="index.html">Home</a><a href="about.html">About</a><a href="explore_brain_nav.html" class="active">Brain Regions</a><a href="games_nav.html">Games</a><a href="request_model.html">Request a Model</a><a href="contact.html">Contact</a><a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a></nav>
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="explore_brain_nav.html" class="active">Brain Regions</a><a href="brain_3d.html">3D Model</a><a href="games_nav.html">Games</a><a href="request_model.html">Request a Model</a><a href="contact.html">Contact</a><a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a></nav>
     <button class="menu-button" id="menu-toggle" onclick="toggleMenu()">☰</button>
   </header>
   <div id="menu-overlay">
-    <a href="index.html">Home</a><a href="about.html">About</a><a href="explore_brain_nav.html">Brain Regions</a><a href="games_nav.html">Games</a><a href="request_model.html">Request a Model</a><a href="contact.html">Contact</a><a href="resources.html">For Teachers</a>
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="explore_brain_nav.html">Brain Regions</a><a href="brain_3d.html">3D Model</a><a href="games_nav.html">Games</a><a href="request_model.html">Request a Model</a><a href="contact.html">Contact</a><a href="resources.html">For Teachers</a>
     <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
   </div>
   <main>
@@ -29,6 +29,14 @@
     <section class="section">
       <div style="display: grid; grid-template-columns: 1fr 300px; gap: 80px; align-items: start;">
         <div>
+          <div style="padding: 24px 28px; border: 1px solid var(--border-subtle); border-left: 3px solid #d9a441; border-radius: 6px; background: var(--bg-white); margin-bottom: 40px;">
+            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #b07d1a; margin-bottom: 10px;">Scanned this from the flat, cut face?</div>
+            <p style="margin-bottom: 12px;">If the pad you scanned sits on the flat midsagittal surface — the face you see when the brain is cut down the middle — then it is marking the <strong>splenium of the corpus callosum</strong>, not the temporal lobe. The temporal lobe itself is on the outside of the model, low down on the side, near the ear.</p>
+            <p style="margin-bottom: 12px;">The two are closely linked: the splenium is the bridge that carries temporal and occipital signals between the hemispheres, so that pad marks where much of the temporal lobe's traffic crosses sides.</p>
+            <p style="margin-bottom: 0;"><a href="corpus_callosum.html" style="font-weight: 600;">Explore the corpus callosum &amp; splenium →</a><br>
+            <a href="brain_3d.html" style="font-weight: 600;">See it on the 3D model — drag the Cutaway slider →</a></p>
+          </div>
+
           <div class="toggle-buttons">
             <button id="btn-simple" class="active" onclick="showText('simple')">Plain Language</button>
             <button id="btn-complex" onclick="showText('complex')">Scientific Detail</button>
@@ -64,6 +72,7 @@
             <div style="display: flex; flex-direction: column; gap: 8px;">
               <a href="frontal-lobe.html" style="font-size: 0.85rem; font-weight: 600;">Frontal Lobe →</a>
               <a href="occipital.html" style="font-size: 0.85rem; font-weight: 600;">Occipital Lobe →</a>
+              <a href="corpus_callosum.html" style="font-size: 0.85rem; font-weight: 600;">Corpus Callosum →</a>
             </div>
           </div>
         </aside>

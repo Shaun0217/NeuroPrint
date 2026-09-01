@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Brain Regions | NeuroPrint</title>
-  <meta name="description" content="Explore all eight brain regions: frontal lobe, temporal lobe, cerebellum, and more. Each with simple and scientific explanations.">
+  <meta name="description" content="Explore the brain region by region: frontal lobe, temporal lobe, cerebellum, corpus callosum and more. Each with simple and scientific explanations, plus an interactive 3D model.">
   <link rel="icon" type="image/png" href="resized_logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -18,7 +18,7 @@
     <nav class="desktop-nav">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="explore_brain_nav.html" class="active">Brain Regions</a>
+      <a href="explore_brain_nav.html" class="active">Brain Regions</a><a href="brain_3d.html">3D Model</a>
       <a href="games_nav.html">Games</a>
       <a href="request_model.html">Request a Model</a>
       <a href="contact.html">Contact</a><a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a></nav>
@@ -29,6 +29,7 @@
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
     <a href="explore_brain_nav.html">Brain Regions</a>
+    <a href="brain_3d.html">3D Model</a>
     <a href="games_nav.html">Games</a>
     <a href="request_model.html">Request a Model</a>
     <a href="contact.html">Contact</a>
@@ -41,11 +42,23 @@
     <!-- HERO -->
     <section class="hero" style="padding-bottom: 60px;">
       <p style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-neuro); margin-bottom: 20px;">Exhibition Directory</p>
-      <h1>The eight regions<br>of your brain.</h1>
-      <p>Select any region to explore its anatomy, understand what it does, and see what happens when it's damaged, explained in plain language and scientific depth.</p>
+      <h1>The regions<br>of your brain.</h1>
+      <p>Select any region to explore its anatomy, understand what it does, and see what happens when it's damaged, explained in plain language and scientific depth. Eight regions of the brain's surface, plus the corpus callosum that bridges the two hemispheres.</p>
     </section>
 
     <div style="border-top: 1px solid var(--border-subtle); max-width: 1200px; margin: 0 auto;"></div>
+
+    <!-- 3D MODEL — interactive exhibit banner -->
+    <section class="section" style="padding-bottom: 0;">
+      <div class="museum-card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; background: var(--bg-navy); border-color: var(--bg-navy);">
+        <div style="flex: 1; min-width: 280px;">
+          <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-neuro); margin-bottom: 10px;">Interactive Exhibit</div>
+          <h3 style="color: var(--text-warm); margin: 0 0 10px; font-size: 1.6rem;">Explore the brain in 3D</h3>
+          <p style="color: var(--text-muted-dark); margin: 0;">Spin a full brain in your browser, tap any region to open it, and slide the cutaway to slice the model down the middle — the same flat face the pads sit on.</p>
+        </div>
+        <a href="brain_3d.html" class="btn btn-primary" style="display: inline-block; white-space: nowrap;">Open the 3D model</a>
+      </div>
+    </section>
 
     <!-- REGION GRID — flat exhibition cards -->
     <section class="section">
@@ -115,6 +128,14 @@
           <div class="hover-card">Decodes somatic sensory signals from the skin: touch, texture, temperature, and pain localization.</div>
         </div>
 
+        <div class="region-link museum-card">
+          <div>
+            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-neuro); margin-bottom: 8px;">Commissural Fibres</div>
+            <a href="corpus_callosum.html">Corpus Callosum</a>
+          </div>
+          <div class="hover-card">The bridge of 200 million fibres linking the hemispheres. Its rear end, the splenium, is marked on the cut face of the model.</div>
+        </div>
+
       </div>
     </section>
 
@@ -128,7 +149,7 @@
           </div>
           <div>
             <h3 style="margin-bottom: 12px; font-size: 1.2rem;">Scan from the model</h3>
-            <p>If you have a physical NeuroPrint model, scan the QR code on any region to jump directly to that region's page.</p>
+            <p>If you have a physical NeuroPrint model, scan the QR code on any region to jump directly to that region's page. Pads on the flat, cut face mark midline structures such as the <a href="corpus_callosum.html">corpus callosum</a>.</p>
           </div>
         </div>
       </div>
