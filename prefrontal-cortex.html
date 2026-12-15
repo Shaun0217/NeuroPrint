@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prefrontal Cortex | NeuroPrint</title>
+  <meta name="description" content="Explore the prefrontal cortex: the front of the frontal lobe behind planning, working memory, self-control and judgment, and one of the last brain areas to mature. Simple and scientific explanations.">
+  <link rel="icon" type="image/png" href="resized_logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo-container"><img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img"><span class="logo-text">NeuroPrint</span></div>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="explore_brain_nav.html" class="active">Brain Regions</a><a href="brain_3d.html">3D Model</a><a href="games_nav.html">Games</a><a href="request_model.html">Request a Model</a><a href="contact.html">Contact</a><a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a></nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()">☰</button>
+  </header>
+  <div id="menu-overlay">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="explore_brain_nav.html">Brain Regions</a><a href="brain_3d.html">3D Model</a><a href="games_nav.html">Games</a><a href="request_model.html">Request a Model</a><a href="contact.html">Contact</a><a href="resources.html">For Teachers</a>
+    <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+  </div>
+  <main>
+    <section class="hero" style="padding-bottom: 50px;">
+      <a href="explore_brain_nav.html" style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-neuro); margin-bottom: 20px; display: inline-flex; align-items: center; gap: 6px;">← Brain Regions</a>
+      <h1>Prefrontal Cortex</h1>
+      <p>The brain's planner and brake: where goals are held in mind, impulses are checked, and choices are weighed.</p>
+    </section>
+    <div style="border-top: 1px solid var(--border-subtle); max-width: 1200px; margin: 0 auto;"></div>
+    <section class="section">
+      <div style="display: grid; grid-template-columns: 1fr 300px; gap: 80px; align-items: start;">
+        <div>
+
+          <div style="padding: 24px 28px; border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent-neuro); border-radius: 6px; background: var(--bg-white); margin-bottom: 40px;">
+            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-neuro); margin-bottom: 10px;">Where this is on your model</div>
+            <p style="margin-bottom: 12px;">The prefrontal cortex is the front part of the <a href="frontal-lobe.html">frontal lobe</a>, the rounded front end of the brain that sits behind your forehead and above your eyes. It covers everything in front of the strip of <a href="motor_cortex.html">motor cortex</a> that runs over the top of the head.</p>
+            <p style="margin-bottom: 0;">It does not have a QR pad of its own on the printed model, so look at the front of the frontal lobe to find it. You can also open the <a href="brain_3d.html">3D brain model</a> and tap the <strong>Prefrontal Cortex</strong> marker.</p>
+          </div>
+
+          <div class="toggle-buttons">
+            <button id="btn-simple" class="active" onclick="showText('simple')">Plain Language</button>
+            <button id="btn-complex" onclick="showText('complex')">Scientific Detail</button>
+          </div>
+          <div class="text-panel active reading-column" id="simple">
+            <p>The prefrontal cortex is the very front of your brain, just behind your forehead. If the frontal lobe is the brain's command center, the prefrontal cortex is the part that does the planning. It helps you set a goal, work out the steps to reach it, and stay on track when something more fun comes along.</p>
+            <p>It is also your brain's brake. When you want to blurt something out in class but wait your turn, or you want to check your phone but finish your homework first, your prefrontal cortex is holding you back. It helps you think about what will happen later, not just what feels good right now.</p>
+            <p>The prefrontal cortex keeps information "in mind" while you use it, like remembering a phone number long enough to dial it, or doing a math problem in your head. Scientists call this <strong>working memory</strong>. It also helps you read other people's feelings and decide how to act around them.</p>
+            <p>This is one of the last parts of the brain to finish developing. It keeps changing through the teenage years and into the mid-twenties. That is part of why teenagers can be brilliant at learning new things but sometimes find it harder to resist risks or think through consequences in the moment.</p>
+          </div>
+          <div class="text-panel reading-column" id="complex">
+            <p>The prefrontal cortex (PFC) is the anterior portion of the frontal lobe, lying rostral to the premotor and supplementary motor areas. It is the association cortex classically defined as the main cortical projection zone of the mediodorsal nucleus of the thalamus, and in humans it occupies roughly a quarter to a third of the cerebral cortex. It includes Brodmann areas 9, 10, 11, 46 and 47, among others.</p>
+            <p>It is usually divided into several broad zones with distinct roles. The <strong>dorsolateral PFC</strong> supports working memory, planning, rule use and cognitive flexibility. The <strong>ventrolateral PFC</strong>, which neighbours Broca's area, contributes to response inhibition and the selection of relevant information. The <strong>ventromedial and orbitofrontal PFC</strong> represent the value of outcomes and link emotion to decision-making. The <strong>frontopolar cortex</strong> (area 10) is involved in juggling several goals at once.</p>
+            <p>The PFC is one of the most heavily connected regions of the brain. It forms reciprocal loops with the thalamus and basal ganglia (the frontostriatal circuits), exchanges signals with the amygdala and hippocampus, and links up with the association cortices of the parietal and temporal lobes. Prefrontal fibres cross between the hemispheres through the genu of the <a href="corpus_callosum.html">corpus callosum</a>. Dopamine input from the ventral tegmental area tunes prefrontal working memory, and performance follows an inverted-U curve: too little or too much dopamine both impair it.</p>
+            <p>Prefrontal damage produces a characteristic dysexecutive pattern rather than loss of a single ability. Dorsolateral lesions cause perseveration. On the Wisconsin Card Sorting Test, for example, patients keep applying a rule after it has stopped working. Ventromedial and orbitofrontal lesions leave intelligence and memory largely intact but disrupt social conduct and real-world decision-making, as shown on the Iowa Gambling Task. The best-known case is Phineas Gage, a railway foreman whose left frontal lobe was pierced by an iron rod in 1848. His reported change in personality shaped early ideas about the frontal lobes, although historians now think later accounts exaggerated it and that he partly recovered.</p>
+            <p>The PFC matures late. Synaptic pruning and myelination of its connections continue through adolescence and into early adulthood, later than in sensory and motor cortex. Altered prefrontal function is implicated in ADHD, schizophrenia, depression and addiction.</p>
+          </div>
+          <div style="margin-top: 40px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="btn btn-primary" onclick="location.href='brain_3d.html'">See it in 3D</button>
+            <button class="btn btn-secondary" onclick="location.href='explore_brain_nav.html'">← All Regions</button>
+          </div>
+        </div>
+        <aside>
+          <div style="padding: 28px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--bg-white);">
+            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-neuro); margin-bottom: 16px;">Quick Facts</div>
+            <dl style="display: flex; flex-direction: column; gap: 16px;">
+              <div><dt style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--text-navy); margin-bottom: 2px;">Location</dt><dd style="font-size: 0.85rem; color: var(--text-muted-light);">Front of the frontal lobe, behind the forehead and above the eyes</dd></div>
+              <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px;"><dt style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--text-navy); margin-bottom: 2px;">Primary Functions</dt><dd style="font-size: 0.85rem; color: var(--text-muted-light);">Planning, working memory, impulse control, decision-making, social judgment</dd></div>
+              <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px;"><dt style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--text-navy); margin-bottom: 2px;">Key Structures</dt><dd style="font-size: 0.85rem; color: var(--text-muted-light);">Dorsolateral, ventrolateral, ventromedial and orbitofrontal cortex; frontal pole</dd></div>
+              <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px;"><dt style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--text-navy); margin-bottom: 2px;">Development</dt><dd style="font-size: 0.85rem; color: var(--text-muted-light);">One of the last regions to mature, still developing into the mid-twenties</dd></div>
+              <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px;"><dt style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--text-navy); margin-bottom: 2px;">When damaged</dt><dd style="font-size: 0.85rem; color: var(--text-muted-light);">Poor planning and impulse control, perseveration, personality and social changes</dd></div>
+            </dl>
+          </div>
+          <div style="margin-top: 12px; padding: 16px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--bg-warm);">
+            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-neuro); margin-bottom: 8px;">Connected Regions</div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <a href="frontal-lobe.html" style="font-size: 0.85rem; font-weight: 600;">Frontal Lobe →</a>
+              <a href="motor_cortex.html" style="font-size: 0.85rem; font-weight: 600;">Motor Cortex →</a>
+              <a href="corpus_callosum.html" style="font-size: 0.85rem; font-weight: 600;">Corpus Callosum →</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer><div style="max-width: 1200px; margin: 0 auto;"><div style="border-top: 1px solid var(--border-subtle); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85rem;"><span>&copy; 2026 NeuroPrint. All rights reserved.</span><span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a></span></div></div></footer>
+  <script src="main.js"></script>
+  <script>function showText(type){document.querySelectorAll('.text-panel').forEach(el=>el.classList.remove('active'));document.querySelectorAll('.toggle-buttons button').forEach(el=>el.classList.remove('active'));document.getElementById(type).classList.add('active');document.getElementById('btn-'+type).classList.add('active');}</script>
+</body>
+</html>
