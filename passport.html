@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brain Passport | NeuroPrint</title>
+  <meta name="description" content="Collect a stamp for each of the ten brain regions by scanning the printed model or opening its page, finish the labs, and print a certificate.">
+  <link rel="canonical" href="https://neuroprint.info/passport.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="Brain Passport | NeuroPrint">
+  <meta property="og:description" content="Collect a stamp for each of the ten brain regions by scanning the printed model or opening its page, finish the labs, and print a certificate.">
+  <meta property="og:url" content="https://neuroprint.info/passport.html">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="resized_logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="labs.css">
+<style>
+  .stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px 18px; } .stamps a { display: block; color: inherit; text-align: center; } .stamps svg { width: 100%; max-width: 176px; height: auto; display: block; margin: 0 auto; } .stamps span { font: 600 .92rem 'Outfit', sans-serif; color: var(--text-navy); display: block; margin-top: 6px; } .stamps .no span { color: var(--text-muted-light); } .stamps a:hover span { color: var(--accent-neuro-dark); }
+  .stamps .yes svg { mix-blend-mode: multiply; } .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 36px; } .badges a { display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--border-subtle); color: var(--text-navy); font: 600 1rem 'Outfit', sans-serif; } .badges i { width: 24px; height: 24px; border: 2px solid #cfc8bf; border-radius: 4px; font: 700 15px/20px 'Outfit', sans-serif; text-align: center; color: #fff; } .badges .yes i { background: var(--good); border-color: var(--good); } .badges small { font: 400 .84rem 'Inter', sans-serif; color: var(--text-muted-light); }
+  #who { padding: 12px 14px; border: 1px solid #cfc8bf; border-radius: 6px; font: 500 1rem 'Inter', sans-serif; min-width: 240px; background: var(--bg-white); } #cert { display: none; }
+  @media (max-width: 900px) { .stamps { grid-template-columns: repeat(3, 1fr); } } @media (max-width: 560px) { .stamps { grid-template-columns: repeat(2, 1fr); } }
+  @media print { body > :not(main), main > :not(#cert) { display: none !important; } body, main { background: #fff !important; margin: 0 !important; padding: 0 !important; } #cert { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 7.200in; border: 3px solid #0a8491; outline: 1px solid #0a8491; outline-offset: -12px; color: #0c1222; padding: .4in; font: 13pt/1.5 'Inter', sans-serif; } #cert h2 { font: 800 34pt/1.1 'Outfit', sans-serif; margin: 0 0 14px; } #cert .nm { font: 700 25pt 'Outfit', sans-serif; border-bottom: 1.5px solid #0c1222; padding: 0 40px 6px; margin: 16px 0; min-width: 4.500in; min-height: 1.3em; } #cert p { color: #0c1222; max-width: 6.500in; } #cert .st { display: flex; gap: 8px; margin: 20px 0 12px; } #cert .st svg { width: .82in; height: auto; } @page { size: letter landscape; margin: .5in; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo-container"><img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img"><span class="logo-text">NeuroPrint</span></div>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="explore_brain_nav.html">Brain Regions</a>
+      <a href="brain_3d.html">3D Model</a>
+      <a href="games_nav.html" class="active">Labs &amp; Games</a>
+      <a href="request_model.html">Request a Model</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+    </nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
+  </header>
+  <div id="menu-overlay">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="explore_brain_nav.html">Brain Regions</a>
+    <a href="brain_3d.html">3D Model</a>
+    <a href="games_nav.html">Labs &amp; Games</a>
+    <a href="request_model.html">Request a Model</a>
+    <a href="contact.html">Contact</a>
+    <a href="resources.html">For Teachers</a>
+    <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+  </div>
+
+  <main>
+<section class="lab-hero"><a class="lab-back" href="games_nav.html">← Labs &amp; Games</a><h1>Your brain passport.</h1><p>Scan a pad on the printed model, or open a region page, and it gets stamped here. Ten stamps make a full brain.</p></section>
+    <section class="lab">
+      <div class="figures" id="figs" style="margin-bottom: 36px;"></div><div class="stamps" id="stamps"></div>
+      <div class="lab-block"><h2>Labs finished</h2><div class="badges" id="labs"></div></div>
+      <div class="lab-block"><h2>Certificate</h2><p id="c-p"></p><div class="row"><label for="who" class="visually-hidden">Name for the certificate</label><input id="who" placeholder="Name on the certificate" maxlength="60" autocomplete="off"><button class="btn btn-primary" id="print">Print certificate</button></div></div>
+      <p class="small" style="margin-top: 56px;">Your passport is stored in this browser only. Nobody else can see it, including us. On a shared classroom tablet, clear it between students. This also clears quiz, flashcard and lab results: <button class="chip" id="wipe" style="margin-left: 6px;">Clear passport</button></p>
+    </section>
+    <div id="cert" aria-hidden="true"></div>
+  </main>
+
+  <footer>
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85rem;">
+        <span>&copy; 2026 NeuroPrint. All rights reserved.</span>
+        <span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+<script src="np-data.js"></script>
+  <script src="np-progress.js"></script>
+  <script>
+(function () {
+  const $ = id => document.getElementById(id), P = NPPassport, T = NP.TOPICS, day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  function stamp(id, k, date) {
+    const n = T[id].name, turn = [-9, 6, -4, 11, -7, 5, -12, 8, -5, 10][k], c = date ? ['#0a8491', '#0c1222', '#8a5f10'][k % 3] : '#c9c1b7', size = n.length > 17 ? 12.5 : 14.5;
+    return `<svg viewBox="0 0 160 160" aria-hidden="true"><g transform="rotate(${date ? turn : 0} 80 80)" fill="none" stroke="${c}"><circle cx="80" cy="80" r="72" stroke-width="3.500" ${date ? '' : 'stroke-dasharray="7 7"'}/>${date ? `<circle cx="80" cy="80" r="50" stroke-width="1.500"/><path id="${id}-p${k}" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1 -114 0" stroke="none"/><text fill="${c}" stroke="none" font-family="Outfit, sans-serif" font-weight="700" font-size="${size}" letter-spacing="1"><textPath href="#${id}-p${k}" startOffset="25%" text-anchor="middle">${n}</textPath></text><path d="M52 94c-9-1-13-11-7-17 0-9 11-14 18-10 7-7 19-5 23 1 9-1 16 6 14 13 5 7 1 15-8 15-4 5-12 4-15 0-5 4-10 3-14-1-4 2-9 1-11-1zM84 97c1 5 3 9 6 12" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" transform="translate(6 -11)"/><text x="80" y="112" fill="${c}" stroke="none" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="600" font-size="12">${day(date).replace(/, \d+$/, '')}</text>` : ''}</g></svg>`;
+  }
+  function paint() {
+    const s = P.get(), n = P.count(), L = Object.entries(P.LABS), m = L.filter(([k]) => s.labs[k]).length;
+    $('figs').innerHTML = `<div><b>${n}/10</b><span>regions stamped</span></div><div><b>${m}/${L.length}</b><span>labs finished</span></div>`;
+    $('stamps').innerHTML = P.REGIONS.map((id, k) => `<a href="${T[id].href}" class="${s.regions[id] ? 'yes' : 'no'}">${stamp(id, k, s.regions[id])}<span>${T[id].name}${s.regions[id] ? '' : '<span class="visually-hidden"> (not stamped yet)</span>'}</span></a>`).join('');
+    $('labs').innerHTML = L.map(([k, l]) => `<a href="${l.href}" class="${s.labs[k] ? 'yes' : ''}"><i aria-hidden="true">${s.labs[k] ? '✓' : ''}</i>${l.name}<small>${s.labs[k] ? day(s.labs[k]).replace(/, \d+$/, '') : 'Not yet'}</small></a>`).join('');
+    $('print').disabled = n < 10; $('c-p').textContent = n === 10 ? 'All ten stamps. Add a name and print it. The name is not saved.' : `Visit ${10 - n} more ${n === 9 ? 'region' : 'regions'} to unlock it.`;
+  }
+  $('print').onclick = () => { const s = P.get(), m = Object.keys(P.LABS).filter(k => s.labs[k]).length, c = $('cert'); c.innerHTML = `<h2>Full Brain Certificate</h2><p>This certifies that</p><div class="nm"></div><p>explored all ten regions of the NeuroPrint brain${m ? ` and finished ${m} of ${Object.keys(P.LABS).length} labs` : ''}.</p><div class="st">${P.REGIONS.map((id, k) => stamp(id, k, s.regions[id])).join('')}</div><p>${new Date().toLocaleDateString('en-US', { dateStyle: 'long' })}</p><p style="font-size: 10pt;">neuroprint.info</p>`; c.querySelector('.nm').textContent = $('who').value.trim(); c.querySelectorAll('[id]').forEach(e => { const o = e.id; e.id = o + 'c'; c.querySelectorAll(`[href="#${o}"]`).forEach(t => t.setAttribute('href', '#' + o + 'c')); }); print(); };
+  let sure = 0; $('wipe').onclick = () => { if (Date.now() - sure > 4000) { sure = Date.now(); $('wipe').textContent = 'Tap again to clear'; setTimeout(() => { $('wipe').textContent = 'Clear passport'; }, 4000); return; } sure = 0; P.reset(); try { Object.keys(localStorage).filter(k => k.startsWith('neuroprint.')).forEach(k => localStorage.removeItem(k)); } catch (e) { /* nothing stored */ } $('wipe').textContent = 'Clear passport'; paint(); };
+  paint();
+})();
+  </script>
+</body>
+</html>

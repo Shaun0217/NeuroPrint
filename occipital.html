@@ -7,6 +7,14 @@
   <meta name="description" content="Learn about the occipital lobe: vision processing, object recognition, and visual cortex. Simple and scientific explanations.">
   <link rel="icon" type="image/png" href="resized_logo.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="canonical" href="https://neuroprint.info/occipital.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="Occipital Lobe | NeuroPrint">
+  <meta property="og:description" content="Learn about the occipital lobe: vision processing, object recognition, and visual cortex. Simple and scientific explanations.">
+  <meta property="og:url" content="https://neuroprint.info/occipital.html">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <header>
@@ -18,17 +26,17 @@
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="explore_brain_nav.html" class="active">Brain Regions</a><a href="brain_3d.html">3D Model</a>
-      <a href="games_nav.html">Games</a>
+      <a href="games_nav.html">Labs &amp; Games</a>
       <a href="request_model.html">Request a Model</a>
       <a href="contact.html">Contact</a><a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a></nav>
-    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()">☰</button>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
   </header>
   <div id="menu-overlay">
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
     <a href="explore_brain_nav.html">Brain Regions</a>
     <a href="brain_3d.html">3D Model</a>
-    <a href="games_nav.html">Games</a>
+    <a href="games_nav.html">Labs &amp; Games</a>
     <a href="request_model.html">Request a Model</a>
     <a href="contact.html">Contact</a>
     <a href="resources.html">For Teachers</a>
@@ -101,5 +109,8 @@
       document.getElementById('btn-' + type).classList.add('active');
     }
   </script>
+  <script src="np-data.js"></script>
+  <script src="np-progress.js"></script>
+  <script src="region.js" data-region="occipital"></script>
 </body>
 </html>

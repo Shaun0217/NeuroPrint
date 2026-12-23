@@ -124,13 +124,14 @@ header nav.desktop-nav {
   display: flex;
   gap: 30px;
 }
-@media (max-width: 950px) {
+@media (max-width: 1100px) {
   header nav.desktop-nav {
     display: none;
   }
 }
 
 header nav.desktop-nav a {
+  white-space: nowrap;
   color: var(--text-muted-dark);
   font-weight: 500;
   font-size: 0.95rem;
@@ -169,7 +170,7 @@ header nav.desktop-nav a:hover::after, header nav.desktop-nav a.active::after {
   z-index: 1100;
   transition: all var(--transition-smooth);
 }
-@media (max-width: 950px) {
+@media (max-width: 1100px) {
   .menu-button {
     display: flex;
   }

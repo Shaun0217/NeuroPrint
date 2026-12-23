@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find It | NeuroPrint</title>
+  <meta name="description" content="A race to find all ten brain regions on a 3D brain. Play by name or by what each region does.">
+  <link rel="canonical" href="https://neuroprint.info/find_it.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="Find It | NeuroPrint">
+  <meta property="og:description" content="A race to find all ten brain regions on a 3D brain. Play by name or by what each region does.">
+  <meta property="og:url" content="https://neuroprint.info/find_it.html">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="resized_logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="labs.css">
+  <script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+  } }
+  </script>
+<style>
+  .ask { font: 800 1.7rem/1.25 'Outfit', sans-serif; color: var(--text-navy); min-height: 3.8em; }
+  .ask small { display: block; font: 600 .95rem 'Inter', sans-serif; color: var(--text-muted-light); margin-bottom: 6px; }
+  .rounds { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-bottom: 20px; }
+  .rounds i { height: 8px; border-radius: 2px; background: var(--border-subtle); }
+  .rounds i.ok { background: var(--good); } .rounds i.late { background: #7dbba6; } .rounds i.no { background: var(--bad); } .rounds i.cur { background: var(--amber); }
+  #recap { list-style: none; margin: 10px 0 18px; display: grid; gap: 6px; font-size: .94rem; }
+  #recap li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo-container"><img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img"><span class="logo-text">NeuroPrint</span></div>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="explore_brain_nav.html">Brain Regions</a>
+      <a href="brain_3d.html">3D Model</a>
+      <a href="games_nav.html" class="active">Labs &amp; Games</a>
+      <a href="request_model.html">Request a Model</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+    </nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
+  </header>
+  <div id="menu-overlay">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="explore_brain_nav.html">Brain Regions</a>
+    <a href="brain_3d.html">3D Model</a>
+    <a href="games_nav.html">Labs &amp; Games</a>
+    <a href="request_model.html">Request a Model</a>
+    <a href="contact.html">Contact</a>
+    <a href="resources.html">For Teachers</a>
+    <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+  </div>
+
+  <main>
+<section class="lab-hero">
+      <a class="lab-back" href="games_nav.html">← Labs &amp; Games</a>
+      <h1>Find it.</h1>
+      <p>Ten rounds, ten regions. Turn the brain, then tap the one we ask for. Two of them hide inside, so you may have to open the model.</p>
+    </section>
+    <section class="lab">
+      <div class="lab-split">
+        <div id="stage">
+          <div class="stage-hint">Drag to turn, tap to answer</div>
+          <div class="stage-tools"><button id="open" aria-pressed="false">Open the model</button></div>
+        </div>
+        <div class="panel">
+          <div class="rounds" id="rounds" aria-hidden="true"></div>
+          <div id="intro">
+            <h2>How do you want to play?</h2>
+            <p>By name is the place to start. By job is harder: you get a clue about what the region does.</p>
+            <div class="row">
+              <button class="btn btn-primary" data-mode="name">Play by name</button>
+              <button class="btn btn-secondary" data-mode="job">Play by job</button>
+            </div>
+            <p class="small" id="best" style="margin-top: 20px;"></p>
+          </div>
+          <div id="game" hidden>
+            <div class="ask" id="ask" aria-live="polite"></div>
+            <div id="said" aria-live="polite"></div>
+            <button class="btn btn-primary btn-small" id="go" hidden>Next region</button>
+          </div>
+          <div id="end" hidden>
+            <h2 id="end-h"></h2>
+            <div class="figures" style="margin: 6px 0 14px;"><div><b id="f-score"></b><span>first try</span></div><div><b id="f-time"></b><span>seconds per region</span></div></div>
+            <ul id="recap"></ul>
+            <div class="row"><button class="btn btn-primary btn-small" id="again">Play again</button><button class="btn btn-secondary btn-small" id="menu">Change mode</button></div>
+          </div>
+        </div>
+      </div>
+      <details style="margin-top: 24px;"><summary style="cursor: pointer; font-weight: 600; margin-bottom: 14px;">Answer with buttons instead</summary><div id="buttons"></div></details>
+      <div class="lab-block lab-cols">
+        <div><h3>Play it with the printed model</h3><p>One person reads the clue, everyone else races to put a finger on the plastic model first. Then check on screen.</p></div>
+        <div><h3>Why testing yourself works</h3><p>Pulling an answer out of memory strengthens it more than rereading does. In one study, students who were tested remembered far more a week later than students who studied again (<a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener">Roediger &amp; Karpicke, 2006</a>).</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85rem;">
+        <span>&copy; 2026 NeuroPrint. All rights reserved.</span>
+        <span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+<script src="np-data.js"></script>
+  <script src="np-progress.js"></script>
+  <script type="module">
+import { createBrain, regionButtons, REGIONS, byId } from './brain-engine.js';
+const JOBS = {
+  prefrontal: 'Stops you from checking your phone during a test.', frontal: 'Contains Broca’s area and gets movements ready to go. Look between the forehead region and the motor strip.',
+  motor: 'Sends the command that makes your hand wave.', somatosensory: 'Tells you the mug is hot.',
+  parietal: 'Works out how far away the ball is.', temporal: 'Recognizes your friend’s voice.', occipital: 'Turns light into sight.',
+  callosum: 'Lets the left and right halves share information.', cerebellum: 'Keeps you steady on a bike.', brainstem: 'Keeps you breathing while you sleep.'
+};
+const WHERE = {
+  prefrontal: 'It is the very front of the brain, behind the forehead.', frontal: 'It is the band between the prefrontal cortex and the motor strip.',
+  motor: 'It is the strip just in front of the central groove, running from the top down the side.', somatosensory: 'It is the strip just behind the central groove.',
+  parietal: 'It is the upper back part, behind the touch strip.', temporal: 'It is low on the side, by the ear.', occipital: 'It is the very back.',
+  callosum: 'Open the model. It is the pale arch in the middle of the flat face.', cerebellum: 'It is tucked under the back of the brain.', brainstem: 'It is the stalk at the bottom, easiest to see from the front or with the model open.'
+};
+const $ = id => document.getElementById(id), KEY = 'neuroprint.findit.v1';
+let brain, mode = 'name', order = [], i = 0, tries = 0, t0 = 0, log = [], live = false;
+const best = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
+function view(v) { for (const k of ['intro', 'game', 'end']) $(k).hidden = k !== v; if (v === 'intro') { const b = best(); $('best').textContent = b.name || b.job ? 'Your best: ' + ['name', 'job'].filter(m => b[m]).map(m => `${b[m].s}/10 by ${m}, ${b[m].t} s each`).join('; ') + '.' : ''; } }
+function bars() { $('rounds').innerHTML = Array.from({ length: 10 }, (_, k) => `<i class="${log[k] ? (log[k].tries === 1 ? 'ok' : log[k].tries === 2 ? 'late' : 'no') : live && k === i ? 'cur' : ''}"></i>`).join(''); }
+function start(m) { mode = m; order = NP.shuffle(REGIONS.slice(1).map(r => r.id)); i = 0; log = []; view('game'); ask(); }
+function ask() {
+  tries = 0; live = true; bars();
+  const id = order[i];
+  $('ask').innerHTML = mode === 'name' ? `<small>Find the</small>${byId[id].name}` : `<small>Which region does this?</small>${JOBS[id]}`;
+  $('said').innerHTML = ''; $('go').hidden = true;
+  document.querySelectorAll('#buttons button').forEach(b => { b.disabled = false; b.className = ''; });
+  if (brain) brain.highlight([]);
+  t0 = performance.now();
+}
+function answer(p) {
+  if (!live || $('game').hidden) return;
+  const id = order[i], ok = p.id === id, btn = document.querySelector(`#buttons [data-region="${p.id}"]`);
+  tries++;
+  if (ok) {
+    live = false; log.push({ id, tries, t: (performance.now() - t0) / 1000 });
+    say('good', tries === 1 ? 'Found it.' : 'That’s it.', `${byId[id].name}. ${JOBS[id].split('. ')[0].replace(/\.$/, '')}.`);
+    if (brain) brain.highlight([id], { dim: true });
+    if (btn) btn.className = 'is-right';
+    $('go').hidden = false; $('go').textContent = i === 9 ? 'See your results' : 'Next region'; $('go').focus({ preventScroll: true }); bars(); return;
+  }
+  if (btn) { btn.className = 'is-wrong'; btn.disabled = true; }
+  const got = p.id === 'deep' ? 'the inner wall, which is not one of the ten' : 'the ' + p.name.toLowerCase();
+  if (tries < 3) { say('bad', `That is ${got}.`, WHERE[id]); if (brain) brain.highlight(p.id === 'deep' ? [] : [{ id: p.id, color: 0xb3533f }], { dim: true }); }
+  else {
+    live = false; log.push({ id, tries: 9, t: (performance.now() - t0) / 1000 });
+    say('bad', `That is ${got}.`, `Here is the ${byId[id].name.toLowerCase()}. ${WHERE[id]}`);
+    if (brain) { if (byId[id].interior || id === 'brainstem') open(true); brain.highlight([id], { dim: true }); brain.lookAtRegion(id); }
+    $('go').hidden = false; $('go').textContent = i === 9 ? 'See your results' : 'Next region'; bars();
+  }
+}
+const say = (c, h, b) => { $('said').innerHTML = `<div class="verdict ${c}"><strong>${h}</strong><p>${b}</p></div>`; };
+function finish() {
+  live = false; view('end'); if (brain) brain.highlight([]);
+  const s = log.filter(l => l.tries === 1).length, t = +(log.reduce((a, l) => a + l.t, 0) / 10).toFixed(1), b = best(), old = b[mode];
+  $('f-score').textContent = s + '/10'; $('f-time').textContent = t;
+  $('end-h').textContent = s === 10 ? 'You know this brain.' : s >= 7 ? 'Strong round.' : s >= 4 ? 'Getting there.' : 'First laps are for learning.';
+  if (!old || s > old.s || (s === old.s && t < old.t)) { b[mode] = { s, t }; try { localStorage.setItem(KEY, JSON.stringify(b)); } catch (e) { /* not saved */ } }
+  const miss = log.filter(l => l.tries > 1);
+  $('recap').innerHTML = miss.length ? miss.map(l => `<li><span>${byId[l.id].name}</span><a href="${byId[l.id].href}">Review</a></li>`).join('') : '<li><span>Nothing to review.</span></li>';
+  NPPassport.finish('find');
+}
+function open(v) { $('open').setAttribute('aria-pressed', String(v)); $('open').textContent = v ? 'Close the model' : 'Open the model'; brain.setOpen(v ? 1 : 0); if (v) brain.flyTo([-0.97, 0.1, -0.15], { ms: 900 }); }
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => start(b.dataset.mode)));
+$('go').addEventListener('click', () => { i++; i < 10 ? ask() : finish(); });
+$('again').addEventListener('click', () => start(mode)); $('menu').addEventListener('click', () => { log = []; view('intro'); bars(); });
+$('open').addEventListener('click', () => { if (brain) open(!brain.open); });
+regionButtons($('buttons'), answer); view('intro'); bars();
+try { brain = await createBrain($('stage'), { fit: 1.02, onPick: answer }); } catch (e) { if (!e.handled) throw e; document.querySelector('details').open = true; $('open').hidden = true; }
+window.__find = { answer, get want() { return order[i]; } };
+  </script>
+</body>
+</html>

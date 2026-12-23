@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz and Bingo Maker | NeuroPrint</title>
+  <meta name="description" content="Free printable neuroscience quizzes in up to four versions with an answer key, plus vocabulary bingo cards with a call sheet. Made in your browser, no sign-up.">
+  <link rel="canonical" href="https://neuroprint.info/quiz_maker.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="Quiz and Bingo Maker | NeuroPrint">
+  <meta property="og:description" content="Free printable neuroscience quizzes in up to four versions with an answer key, plus vocabulary bingo cards with a call sheet. Made in your browser, no sign-up.">
+  <meta property="og:url" content="https://neuroprint.info/quiz_maker.html">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="resized_logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="labs.css">
+<style>
+  .mk { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 28px; align-items: start; } .mk .panel { gap: 18px; position: sticky; top: 90px; max-height: calc(100vh - 110px); overflow: auto; } .lbl { font: 700 .95rem 'Outfit', sans-serif; color: var(--text-navy); margin-bottom: 7px; display: block; }
+  .tick { display: grid; gap: 2px; } .tick label { display: flex; gap: 10px; align-items: center; font-size: .95rem; padding: 4px 0; cursor: pointer; } .tick input { width: 18px; height: 18px; accent-color: var(--accent-neuro); }
+  .mk input[type=text] { width: 100%; padding: 10px 12px; border: 1px solid #cfc8bf; border-radius: 6px; font: 500 1rem 'Inter', sans-serif; }
+  #paper { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; } .sheet { background: #fff; border: 1px solid var(--border-subtle); padding: .6in .65in; color: #111; font: 11pt/1.45 'Inter', sans-serif; } .sheet h2 { font: 800 17pt/1.2 'Outfit', sans-serif; color: #111; margin: 0; letter-spacing: -.01em; }
+  .sheet .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 8px; } .sheet .nm { display: flex; gap: 26px; font-size: 10.5pt; margin: 14px 0 20px; } .sheet .nm span { flex: 1; border-bottom: 1px solid #333; padding-bottom: 3px; } .sheet .nm span:first-child { flex: 2; }
+  .sheet ol { padding-left: 1.7em; display: grid; gap: 14px; } .sheet li { break-inside: avoid; } .sheet li > div { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 22px; margin-top: 5px; font-size: 10.5pt; } .sheet .ft { margin-top: 22px; font-size: 8.5pt; color: #555; }
+  .key table { border-collapse: collapse; width: 100%; font-size: 10.5pt; } .key th, .key td { border-bottom: 1px solid #ccc; padding: 6px 10px 6px 0; text-align: left; vertical-align: top; } .key .v { width: 34px; font-weight: 700; }
+  .bg { display: grid; grid-template-columns: repeat(5, 1fr); border: 2px solid #111; } .bg div { aspect-ratio: 1; border: 1px solid #111; display: grid; place-items: center; text-align: center; font: 600 9.5pt/1.2 'Outfit', sans-serif; padding: 4px; overflow-wrap: anywhere; hyphens: auto; } .bg .free { background: #e6e6e6; } .calls { columns: 2; column-gap: 30px; font-size: 9.5pt; } .calls p { break-inside: avoid; margin: 0 0 8px; color: #111; } .calls p::before { content: "☐ "; }
+  .sheet p { color: #111; }
+  @media (max-width: 960px) { .mk { grid-template-columns: 1fr; } .mk .panel { position: static; max-height: none; } .sheet { padding: 24px 20px; } .sheet li > div { grid-template-columns: 1fr; } }
+  @media print { body > :not(main), main > .lab-hero, .mk .panel, .noprint { display: none !important; } body, main, .lab { background: #fff !important; padding: 0 !important; margin: 0 !important; max-width: none !important; } .mk { display: block; } #paper { display: block; } .sheet { border: 0; padding: 0; break-after: page; } .sheet:last-child { break-after: auto; } .sheet li > div { grid-template-columns: 1fr 1fr; } @page { size: letter; margin: .6in .65in; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo-container"><img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img"><span class="logo-text">NeuroPrint</span></div>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="explore_brain_nav.html">Brain Regions</a>
+      <a href="brain_3d.html">3D Model</a>
+      <a href="games_nav.html">Labs &amp; Games</a>
+      <a href="request_model.html">Request a Model</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+    </nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
+  </header>
+  <div id="menu-overlay">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="explore_brain_nav.html">Brain Regions</a>
+    <a href="brain_3d.html">3D Model</a>
+    <a href="games_nav.html">Labs &amp; Games</a>
+    <a href="request_model.html">Request a Model</a>
+    <a href="contact.html">Contact</a>
+    <a href="resources.html">For Teachers</a>
+    <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+  </div>
+
+  <main>
+<section class="lab-hero"><a class="lab-back" href="resources.html">← For Teachers</a><h1>Print a quiz in a minute.</h1><p>Choose topics, choose how many versions, print. The answer key comes on its own page. Bingo cards are here too.</p></section>
+    <section class="lab"><div class="mk">
+      <form class="panel" id="f">
+        <div class="seg" id="kind" role="group" aria-label="What to make"><button type="button" data-v="quiz" aria-pressed="true">Quiz</button><button type="button" data-v="bingo" aria-pressed="false">Vocabulary bingo</button></div>
+        <div><label class="lbl" for="ttl">Title</label><input type="text" id="ttl" maxlength="70" value="Brain Anatomy Quiz"></div>
+        <div data-for="quiz"><div class="row" style="justify-content: space-between;"><span class="lbl">Topics</span><button type="button" class="chip" id="all" style="padding: 4px 10px; min-height: 32px; font-size: .82rem;">Clear all</button></div><div class="tick" id="topics"></div></div>
+        <div data-for="quiz"><span class="lbl">Level</span><div class="seg" id="tier" role="group" aria-label="Level"><button type="button" data-v="1" aria-pressed="true">Foundations</button><button type="button" data-v="2" aria-pressed="false">Advanced</button><button type="button" data-v="0" aria-pressed="false">Both</button></div></div>
+        <div data-for="quiz" class="slider"><label for="n">Questions</label><output id="n-o"></output><input type="range" id="n" min="5" max="30" value="10"></div>
+        <div data-for="quiz" class="slider"><label for="v">Versions</label><output id="v-o"></output><input type="range" id="v" min="1" max="4" value="2"><small>Same questions, different order. Neighbors cannot copy.</small></div>
+        <div data-for="quiz" class="tick"><label><input type="checkbox" id="key" checked> Answer key</label><label><input type="checkbox" id="why" checked> Explanations in the key</label></div>
+        <div data-for="bingo" hidden><span class="lbl">Words from</span><div class="tick" id="decks"></div></div>
+        <div data-for="bingo" class="slider" hidden><label for="c">Cards</label><output id="c-o"></output><input type="range" id="c" min="2" max="36" value="24"><small>Every card is different.</small></div>
+        <div class="row"><button type="button" class="btn btn-primary" id="print">Print</button><button type="button" class="btn btn-secondary" id="mix">Shuffle again</button></div>
+        <button type="button" class="chip" id="csv" data-for="quiz" style="align-self: start;">Download as a spreadsheet (CSV)</button>
+        <p class="small muted" id="info" aria-live="polite" style="margin: 0;"></p>
+      </form>
+      <div id="paper" aria-label="Preview"></div>
+    </div></section>
+  </main>
+
+  <footer>
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85rem;">
+        <span>&copy; 2026 NeuroPrint. All rights reserved.</span>
+        <span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+<script src="np-data.js"></script>
+  <script>
+(function () {
+  const $ = id => document.getElementById(id), T = NP.TOPICS, esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]); let kind = 'quiz', tier = 1, seed = Math.floor(Math.random() * 9e5) + 1e5, set = [];
+  $('topics').innerHTML = Object.entries(T).map(([k, t]) => `<label><input type="checkbox" value="${k}" checked> ${t.name}</label>`).join('');
+  const DK = { regions: 'Brain regions', neurons: 'Neurons and signals', clinical: 'When things go wrong', methods: 'How we know' }; $('decks').innerHTML = Object.entries(DK).map(([k, n]) => `<label><input type="checkbox" value="${k}" ${k === 'regions' || k === 'neurons' ? 'checked' : ''}> ${n} (${NP.GLOSSARY.filter(g => g.deck === k).length})</label>`).join('');
+  const on = id => [...$(id).querySelectorAll('input:checked')].map(i => i.value), foot = 'neuroprint.info';
+  function quiz() {
+    const ts = on('topics'), r = NP.seeded(seed), by = {}; NP.shuffle(NP.QUESTIONS, r).filter(q => ts.includes(q.topic) && (!tier || q.tier === tier)).forEach(q => (by[q.topic] = by[q.topic] || []).push(q));
+    const max = Object.values(by).reduce((n, l) => n + l.length, 0), n = Math.min(+$('n').value, max), ks = NP.shuffle(Object.keys(by), r); set = []; while (set.length < n) for (const k of ks) if (by[k].length && set.length < n) set.push(by[k].pop());
+    $('info').textContent = !max ? 'Choose at least one topic.' : n < $('n').value ? `Only ${max} questions match, so the quiz has ${n}.` : ''; if (!n) { $('paper').innerHTML = ''; return; }
+    const V = +$('v').value, title = esc($('ttl').value || 'Quiz'), vs = []; for (let v = 0; v < V; v++) vs.push(NP.shuffle(set, NP.seeded(seed + 77 * (v + 1))).map((q, i) => ({ q, a: NP.shuffle(q.a.map((t, k) => [t, k]), NP.seeded(seed + 1000 * (v + 1) + i)) })));
+    const tag = v => (V > 1 ? `<span>Version ${'ABCD'[v]}</span>` : '');
+    let h = vs.map((l, v) => `<article class="sheet"><div class="hd"><h2>${title}</h2>${tag(v)}</div><div class="nm"><span>Name</span><span>Date</span></div><ol>${l.map(({ q, a }) => `<li>${q.q}<div>${a.map(([t], k) => `<span>${'abcd'[k]}. ${t}</span>`).join('')}</div></li>`).join('')}</ol><p class="ft">${foot}</p></article>`).join('');
+    if ($('key').checked) h += `<article class="sheet key"><div class="hd"><h2>Answer key</h2><span>${title}</span></div><table><thead><tr>${vs.map((_, v) => `<th class="v">${V > 1 ? 'ABCD'[v] : '#'}</th>`).join('')}<th>Question and answer</th></tr></thead><tbody>${vs[0].map(({ q }) => `<tr>${vs.map(l => { const i = l.findIndex(x => x.q === q); return `<td class="v">${i + 1}${'abcd'[l[i].a.findIndex(x => x[1] === 0)]}</td>`; }).join('')}<td>${q.q}<br><b>${q.a[0]}</b>${$('why').checked ? `<br>${q.why}` : ''}</td></tr>`).join('')}</tbody></table><p class="ft">${foot}. Quiz ${seed}</p></article>`;
+    $('paper').innerHTML = h;
+  }
+  function bingo() {
+    const ds = on('decks'), g = NP.GLOSSARY.filter(x => ds.includes(x.deck)), r = NP.seeded(seed), N = +$('c').value; if (g.length < 24) { $('info').textContent = `Bingo needs at least 24 words. You have ${g.length}. Tick another list.`; $('paper').innerHTML = ''; return; } $('info').textContent = 'The call sheet prints first. Read the definition, students find the word.';
+    let h = `<article class="sheet"><div class="hd"><h2>Call sheet</h2><span>${esc($('ttl').value)}</span></div><p style="margin-bottom: 14px;">Read a definition aloud in any order. Students mark the word it describes. Five in a row wins, but the winner has to explain each word.</p><div class="calls">${NP.shuffle(g, r).map(x => `<p><b>${x.term}</b>: ${x.def}</p>`).join('')}</div></article>`;
+    for (let c = 0; c < N; c++) { const w = NP.shuffle(g, r).slice(0, 24); w.splice(12, 0, null); h += `<article class="sheet"><div class="hd"><h2>${esc($('ttl').value)}</h2><span>Card ${c + 1}</span></div><div class="nm"><span>Name</span></div><div class="bg">${w.map(x => (x ? `<div lang="en">${x.term}</div>` : '<div class="free">Free: wiggle your fingers</div>')).join('')}</div><p class="ft">${foot}</p></article>`; }
+    $('paper').innerHTML = h;
+  }
+  function make() { $('n-o').textContent = $('n').value; $('v-o').textContent = $('v').value; $('c-o').textContent = $('c').value; $('why').disabled = !$('key').checked; const a = $('topics').querySelectorAll('input').length === on('topics').length; $('all').textContent = a ? 'Clear all' : 'Choose all'; kind === 'quiz' ? quiz() : bingo(); $('print').disabled = $('mix').disabled = !$('paper').innerHTML; }
+  $('f').addEventListener('input', make); $('f').addEventListener('submit', e => e.preventDefault());
+  $('all').onclick = () => { const i = [...$('topics').querySelectorAll('input')], a = i.every(x => x.checked); i.forEach(x => { x.checked = !a; }); make(); };
+  $('kind').onclick = e => { const b = e.target.closest('button'); if (!b) return; kind = b.dataset.v; $('kind').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); document.querySelectorAll('[data-for]').forEach(x => { x.hidden = x.dataset.for !== kind; }); if (/^(Brain Anatomy Quiz|Brain Bingo)$/.test($('ttl').value)) $('ttl').value = kind === 'quiz' ? 'Brain Anatomy Quiz' : 'Brain Bingo'; make(); };
+  $('tier').onclick = e => { const b = e.target.closest('button'); if (!b) return; tier = +b.dataset.v; $('tier').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); make(); };
+  $('mix').onclick = () => { seed = Math.floor(Math.random() * 9e5) + 1e5; make(); }; $('print').onclick = () => print();
+  $('csv').onclick = () => { const c = s => '"' + String(s).replace(/"/g, '""') + '"', rows = [['Question', 'Answer 1', 'Answer 2', 'Answer 3', 'Answer 4', 'Correct answer number', 'Explanation'], ...set.map((q, i) => { const a = NP.shuffle(q.a.map((t, k) => [t, k]), NP.seeded(seed + i)); return [q.q, ...a.map(x => x[0]), a.findIndex(x => x[1] === 0) + 1, q.why]; })]; const u = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(c).join(',')).join('\r\n')], { type: 'text/csv' })), a = document.createElement('a'); a.href = u; a.download = 'brain-quiz.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); };
+  if (location.hash === '#bingo') $('kind').children[1].click(); else make();
+})();
+  </script>
+</body>
+</html>

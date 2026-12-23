@@ -9,6 +9,15 @@
     content="Download free NeuroPrint classroom resources: an anatomy worksheet pack, teacher guide, two-tier student quiz, brain region card and QR region labels, all designed to pair with our 3D brain models.">
   <link rel="icon" type="image/png" href="resized_logo.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="labs.css">
+  <link rel="canonical" href="https://neuroprint.info/resources.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="Teacher Resources | NeuroPrint">
+  <meta property="og:description" content="Download free NeuroPrint classroom resources: an anatomy worksheet pack, teacher guide, two-tier student quiz, brain region card and QR region labels, all designed to pair with our 3D brain models.">
+  <meta property="og:url" content="https://neuroprint.info/resources.html">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body>
@@ -23,10 +32,10 @@
       <a href="about.html">About</a>
       <a href="explore_brain_nav.html">Brain Regions</a>
       <a href="brain_3d.html">3D Model</a>
-      <a href="games_nav.html">Games</a>
+      <a href="games_nav.html">Labs &amp; Games</a>
       <a href="request_model.html">Request a Model</a>
       <a href="contact.html">Contact</a><a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a></nav>
-    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()">☰</button>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
   </header>
 
   <div id="menu-overlay">
@@ -34,7 +43,7 @@
     <a href="about.html">About</a>
     <a href="explore_brain_nav.html">Brain Regions</a>
     <a href="brain_3d.html">3D Model</a>
-    <a href="games_nav.html">Games</a>
+    <a href="games_nav.html">Labs &amp; Games</a>
     <a href="request_model.html">Request a Model</a>
     <a href="contact.html">Contact</a>
     <a href="resources.html" class="active">For Teachers</a>
@@ -225,6 +234,37 @@
       </div>
     </section>
 
+    <!-- MAKE YOUR OWN -->
+    <div style="background: #f4f1ec;">
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">Make your own.</h2>
+          <p class="section-subtitle">These build a fresh printout in your browser. Nothing to install and no account.</p>
+        </div>
+        <div class="lab-cols">
+          <div><h3>Quizzes</h3><p style="margin-bottom: 18px;">Pick topics and a level from 74 questions. Print up to four versions, with an answer key that explains each answer.</p><a class="btn btn-primary" href="quiz_maker.html">Make a quiz</a></div>
+          <div><h3>Vocabulary bingo</h3><p style="margin-bottom: 18px;">Up to 36 different cards and a call sheet. You read the definition, students find the word.</p><a class="btn btn-secondary" href="quiz_maker.html#bingo">Make bingo cards</a></div>
+          <div><h3>Flashcards to cut out</h3><p style="margin-bottom: 18px;">67 terms in four decks. Students can also study them on a phone, on a schedule.</p><a class="btn btn-secondary" href="flashcards.html">Open flashcards</a></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- LABS IN CLASS -->
+    <section class="section" id="labs" style="scroll-margin-top: 80px;">
+      <div class="section-header">
+        <h2 class="section-title">The online labs, in class.</h2>
+        <p class="section-subtitle">Each one runs on a projector or a phone. Here is a way to use it and a question to end on.</p>
+      </div>
+      <div class="lab-cols" style="gap: 44px 48px;">
+        <div><h3><a href="signal_tours.html">Signal Tours</a></h3><p style="font-size: 0.96rem;">Project a tour as a warm-up. At each stop, one student points to the region on the printed model before you move on.</p><p style="font-size: 0.96rem; margin-top: 8px;"><strong style="color: var(--text-navy);">Ask:</strong> which step takes the most time, and could practice make it shorter?</p></div>
+        <div><h3><a href="case_files.html">Case Files</a></h3><p style="font-size: 0.96rem;">Groups get one case each. They agree on a region and a side, then defend it before they tap.</p><p style="font-size: 0.96rem; margin-top: 8px;"><strong style="color: var(--text-navy);">Ask:</strong> what other damage could cause the same symptom?</p></div>
+        <div><h3><a href="split_brain.html">Split-Brain Lab</a></h3><p style="font-size: 0.96rem;">Everyone writes a prediction on paper before you press run. Tally the class, then watch.</p><p style="font-size: 0.96rem; margin-top: 8px;"><strong style="color: var(--text-navy);">Ask:</strong> if two halves can disagree, who is “you”?</p></div>
+        <div><h3><a href="neuron_lab.html">Neuron Lab</a></h3><p style="font-size: 0.96rem;">Pairs work through the five goals and write one sentence on what each showed.</p><p style="font-size: 0.96rem; margin-top: 8px;"><strong style="color: var(--text-navy);">Ask:</strong> if every spike is the same size, how does a neuron say “more”?</p></div>
+        <div><h3><a href="body_map.html">Body Map</a></h3><p style="font-size: 0.96rem;">Run the paperclip test in pairs, pool the numbers, and graph the class average for each body part.</p><p style="font-size: 0.96rem; margin-top: 8px;"><strong style="color: var(--text-navy);">Ask:</strong> why would a pianist’s map look different from yours?</p></div>
+        <div><h3><a href="perception_lab.html">Perception Lab</a></h3><p style="font-size: 0.96rem;">Each student copies their results into a shared sheet. Compare Stroop times across the class.</p><p style="font-size: 0.96rem; margin-top: 8px;"><strong style="color: var(--text-navy);">Ask:</strong> when is it useful for the brain to guess?</p></div>
+      </div>
+    </section>
+
     <!-- CTA — get a physical model -->
     <div class="cta">
       <div class="cta-content">
@@ -233,7 +273,7 @@
         <p>Resources work best when paired with the 3D-printed model. Request one for your school, at no cost for qualifying programs.</p>
         <div style="display: flex; gap: 15px; flex-wrap: wrap;">
           <button class="btn btn-primary" onclick="location.href='request_model.html'">Request a Model</button>
-          <button class="btn btn-secondary" onclick="location.href='contact.html'">Ask a Question</button>
+          <button class="btn btn-secondary" style="color: var(--text-warm);" onclick="location.href='contact.html'">Ask a Question</button>
         </div>
       </div>
     </div>

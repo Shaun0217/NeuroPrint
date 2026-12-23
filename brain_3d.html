@@ -4,84 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>3D Brain Model | NeuroPrint</title>
-  <meta name="description" content="Rotate an interactive 3D human brain, tap any region to explore it, and slice the model down the midline to find the corpus callosum.">
+  <meta name="description" content="Rotate an interactive 3D human brain, tap any part of the surface to identify it, and open the model down the midline to find the corpus callosum.">
+  <link rel="canonical" href="https://neuroprint.info/brain_3d.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="3D Brain Model | NeuroPrint">
+  <meta property="og:description" content="Rotate an interactive 3D human brain, tap any part of the surface to identify it, and open the model down the midline to find the corpus callosum.">
+  <meta property="og:url" content="https://neuroprint.info/brain_3d.html">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="resized_logo.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="labs.css">
+  <script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+  } }
+  </script>
 <style>
-  #stage {
-    position: relative; width: 100%; height: min(66vh, 600px); min-height: 380px;
-    background: radial-gradient(circle at 50% 38%, #1b2740 0%, var(--bg-navy) 72%);
-    border: 1px solid var(--border-subtle); border-radius: 8px; overflow: hidden;
-    cursor: grab; touch-action: none;
-  }
-  #stage.grabbing { cursor: grabbing; }
-  #stage canvas { display: block; width: 100%; height: 100%; }
-
+  .viewer { display: grid; grid-template-columns: minmax(0, 1fr) 320px; border: 1px solid var(--border-subtle); border-radius: 8px; overflow: hidden; background: var(--bg-white); }
+  .viewer .brain-stage { border-radius: 0; height: auto; min-height: 600px; }
+  .viewer-side { padding: 26px; display: flex; flex-direction: column; gap: 20px; }
+  .viewer-side h2 { font-size: 1.5rem; margin-bottom: 8px; }
+  .viewer-side p { font-size: 0.97rem; }
+  .viewer-side .ctrls { margin-top: auto; border-top: 1px solid var(--border-subtle); padding-top: 18px; display: grid; gap: 14px; }
   .hotspot {
-    position: absolute; transform: translate(-50%, -50%);
-    display: flex; align-items: center; gap: 8px;
-    background: rgba(12, 18, 34, .84); border: 1px solid var(--accent-neuro);
-    color: var(--text-warm); padding: 6px 12px 6px 9px; border-radius: 4px;
-    font-family: 'Outfit', sans-serif; font-size: .8rem; font-weight: 700;
-    letter-spacing: .01em; white-space: nowrap; text-decoration: none; cursor: pointer;
-    transition: background var(--transition-smooth), transform var(--transition-smooth);
-    backdrop-filter: blur(3px);
+    position: absolute; z-index: 2; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px;
+    background: rgba(12, 18, 34, .84); border: 1px solid var(--accent-neuro); color: var(--text-warm);
+    padding: 7px 12px 7px 9px; border-radius: 4px; white-space: nowrap; cursor: pointer;
+    font: 700 .8rem 'Outfit', sans-serif;
   }
-  .hotspot::before {
-    content: ""; width: 8px; height: 8px; border-radius: 50%; flex: none;
-    background: var(--accent-neuro); box-shadow: 0 0 0 3px rgba(10,132,145,.3);
-  }
-  .hotspot:hover { background: var(--accent-neuro); transform: translate(-50%,-50%) scale(1.05); }
-  .hotspot.interior { border-color: #d9a441; }
-  .hotspot.interior::before { background: #d9a441; box-shadow: 0 0 0 3px rgba(217,164,65,.3); }
-  .hotspot.interior:hover { background: #d9a441; color: var(--bg-navy); }
-  .hotspot[hidden] { display: none; }
-
-  #hint {
-    position: absolute; left: 16px; bottom: 14px; color: var(--text-muted-dark);
-    font-size: .78rem; letter-spacing: .02em; pointer-events: none; user-select: none;
-  }
-  #loading {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 14px;
-    color: var(--text-muted-dark); font-size: .95rem; background: var(--bg-navy); z-index: 5;
-  }
-  #loading .bar { width: 180px; height: 3px; background: rgba(255,255,255,.14); border-radius: 2px; overflow: hidden; }
-  #loading .bar span { display: block; height: 100%; width: 0%; background: var(--accent-neuro); transition: width .25s ease; }
-  #loading[hidden] { display: none; }
-  #fallback {
-    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
-    padding: 30px; text-align: center; color: var(--text-warm); background: var(--bg-navy);
-    z-index: 6; font-size: .95rem; line-height: 1.7;
-  }
-  #fallback a { color: var(--accent-neuro); font-weight: 700; }
-
-  .viewer-controls {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px;
-    border: 1px solid var(--border-subtle); border-top: none;
-    border-radius: 0 0 8px 8px; background: var(--bg-white); padding: 20px 24px;
-  }
-  .viewer-controls .ctrl { display: flex; align-items: center; gap: 10px; }
-  .viewer-controls label {
-    font-family: 'Outfit', sans-serif; font-size: .75rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: .08em; color: var(--accent-neuro);
-  }
-  .viewer-controls input[type=range] { width: 190px; accent-color: var(--accent-neuro); cursor: pointer; }
-  .viewer-controls .note { font-size: .82rem; color: var(--text-muted-light); min-width: 150px; }
-  .viewer-controls button {
-    font-family: 'Outfit', sans-serif; background: none; color: var(--text-navy);
-    border: 1px solid var(--border-subtle); border-radius: 4px;
-    padding: 8px 16px; font-size: .82rem; font-weight: 600; cursor: pointer;
-    transition: border-color var(--transition-smooth), color var(--transition-smooth);
-  }
-  .viewer-controls button:hover { border-color: var(--accent-neuro); color: var(--accent-neuro); }
-  .viewer-controls button[aria-pressed="false"] { color: var(--text-muted-light); }
-
-  @media (max-width: 760px) {
-    #stage { height: 54vh; }
-    .hotspot { font-size: .72rem; padding: 5px 9px 5px 7px; }
-    #hint { display: none; }
-    .viewer-controls input[type=range] { width: 140px; }
+  .hotspot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-neuro); box-shadow: 0 0 0 3px rgba(10,132,145,.3); }
+  .hotspot:hover, .hotspot.on { background: var(--accent-neuro); color: #fff; }
+  .hotspot.interior { border-color: var(--amber); }
+  .hotspot.interior::before { background: var(--amber); box-shadow: 0 0 0 3px rgba(217,164,65,.3); }
+  .hotspot.interior:hover, .hotspot.interior.on { background: var(--amber); color: var(--bg-navy); }
+  @media (max-width: 960px) {
+    .viewer { grid-template-columns: 1fr; }
+    .viewer .brain-stage { min-height: 0; height: 56vh; }
+    .hotspot { font-size: .74rem; padding: 6px 9px 6px 7px; }
   }
 </style>
 </head>
@@ -89,402 +51,182 @@
   <header>
     <div class="logo-container"><img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img"><span class="logo-text">NeuroPrint</span></div>
     <nav class="desktop-nav">
-      <a href="index.html">Home</a><a href="about.html">About</a><a href="explore_brain_nav.html">Brain Regions</a><a href="brain_3d.html">3D Model</a><a href="games_nav.html">Games</a><a href="request_model.html">Request a Model</a><a href="contact.html">Contact</a><a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a></nav>
-    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()">☰</button>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="explore_brain_nav.html">Brain Regions</a>
+      <a href="brain_3d.html" class="active">3D Model</a>
+      <a href="games_nav.html">Labs &amp; Games</a>
+      <a href="request_model.html">Request a Model</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+    </nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
   </header>
   <div id="menu-overlay">
-    <a href="index.html">Home</a><a href="about.html">About</a><a href="explore_brain_nav.html">Brain Regions</a><a href="brain_3d.html">3D Model</a><a href="games_nav.html">Games</a><a href="request_model.html">Request a Model</a><a href="contact.html">Contact</a><a href="resources.html">For Teachers</a>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="explore_brain_nav.html">Brain Regions</a>
+    <a href="brain_3d.html">3D Model</a>
+    <a href="games_nav.html">Labs &amp; Games</a>
+    <a href="request_model.html">Request a Model</a>
+    <a href="contact.html">Contact</a>
+    <a href="resources.html">For Teachers</a>
     <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
   </div>
 
   <main>
-    <section class="hero" style="padding-bottom: 50px;">
-      <p style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-neuro); margin-bottom: 20px;">Interactive Exhibit</p>
-      <h1>The brain,<br>in three dimensions.</h1>
-      <p>Drag to rotate, scroll or pinch to zoom, and tap any marker to open that region. Use the cutaway slider to slice the brain down the middle — the same flat face the pads sit on in the printed model.</p>
+<section class="lab-hero">
+      <h1>The brain, in three dimensions.</h1>
+      <p>Drag to rotate. Tap anywhere on the surface to find out what it is. Use the cutaway slider to open the brain down the middle, onto the same flat face the pads sit on in the printed model.</p>
     </section>
 
-    <div style="border-top: 1px solid var(--border-subtle); max-width: 1200px; margin: 0 auto;"></div>
-
-    <section class="section">
-      <div id="stage">
-        <div id="loading"><div>Loading brain model…</div><div class="bar"><span id="progbar"></span></div></div>
-        <div id="fallback">
-          <div>Your browser could not start 3D graphics (WebGL).<br>
-          You can still explore every region from the <a href="explore_brain_nav.html">Brain Regions</a> page.</div>
-        </div>
-        <div id="hint">Drag to rotate · scroll to zoom</div>
-      </div>
-
-      <div class="viewer-controls">
-        <div class="ctrl">
-          <label for="cut">Cutaway</label>
-          <input type="range" id="cut" min="-70" max="60" value="-70" step="1">
-          <span class="note" id="cut-note">off</span>
-        </div>
-        <div class="ctrl">
-          <button id="labels-btn" aria-pressed="true">Labels: on</button>
-          <button id="spin-btn" aria-pressed="true">Auto-spin: on</button>
-          <button id="reset-btn">Reset view</button>
+    <section class="lab">
+      <div class="viewer">
+        <div id="stage"><div class="stage-hint">Drag to rotate, tap to identify</div></div>
+        <div class="viewer-side">
+          <div id="info" aria-live="polite">
+            <h2>Tap a region</h2>
+            <p>Each part of the surface knows its name. The borders follow the real grooves in this brain’s surface.</p>
+          </div>
+          <div class="ctrls">
+            <div class="slider">
+              <label for="cut">Cutaway</label><output id="cut-note" for="cut">closed</output>
+              <input type="range" id="cut" min="0" max="100" value="0" step="1">
+            </div>
+            <div class="row">
+              <button class="chip" id="labels-btn" aria-pressed="true">Labels</button>
+              <button class="chip" id="spin-btn" aria-pressed="false">Spin</button>
+              <button class="chip" id="glass-btn" aria-pressed="false">Glass</button>
+              <button class="chip" id="reset-btn">Reset</button>
+            </div>
+          </div>
         </div>
       </div>
+      <p class="small" style="margin: 26px 0 12px;">Or choose a region by name:</p>
+      <div id="buttons"></div>
 
-      <div style="margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;">
+      <div class="lab-cols lab-block">
         <div>
-          <h3 style="margin-bottom: 12px; font-size: 1.2rem;">Find the corpus callosum</h3>
-          <p>Slide <strong>Cutaway</strong> to the right and the near half of the brain is sliced away, leaving the flat midsagittal face. The thick C-shaped band arching through the middle of that face is the corpus callosum; an amber marker appears on its rounded rear end, the <a href="corpus_callosum.html">splenium</a>.</p>
+          <h3>Find the corpus callosum</h3>
+          <p>Slide <strong>Cutaway</strong> to the right and the near half of the brain slides away, leaving the flat midsagittal face. The thick C-shaped band arching through the middle is the corpus callosum. Its rounded rear end is the <a href="corpus_callosum.html">splenium</a>.</p>
         </div>
         <div>
-          <h3 style="margin-bottom: 12px; font-size: 1.2rem;">Matching the printed model</h3>
-          <p>That midsagittal face is the same surface your physical NeuroPrint model exposes. If you scanned a pad from the flat cut side, this is where it sits — not on the outer surface where the lobes are.</p>
+          <h3>Matching the printed model</h3>
+          <p>That midsagittal face is the same surface your physical NeuroPrint model exposes. If you scanned a pad from the flat cut side, this is where it sits, not on the outer surface where the lobes are.</p>
+        </div>
+        <div>
+          <h3>Use it in a game</h3>
+          <p>The same brain runs <a href="find_it.html">Find It</a>, a race to locate all ten regions, and <a href="case_files.html">Case Files</a>, where you work from a patient’s symptoms to the damaged spot.</p>
         </div>
       </div>
     </section>
 
-    <div style="background: #f4f1ec; border-top: 1px solid var(--border-subtle);">
-      <div class="section" style="padding-top: 50px; padding-bottom: 50px;">
-        <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-neuro); margin-bottom: 16px;">Every region on this model</div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px;">
-          <a href="frontal-lobe.html" style="font-size: 0.85rem; font-weight: 600;">Frontal Lobe</a><span style="color: var(--border-subtle);">·</span>
-          <a href="prefrontal-cortex.html" style="font-size: 0.85rem; font-weight: 600;">Prefrontal Cortex</a><span style="color: var(--border-subtle);">·</span>
-          <a href="motor_cortex.html" style="font-size: 0.85rem; font-weight: 600;">Motor Cortex</a><span style="color: var(--border-subtle);">·</span>
-          <a href="somatosensory_cortex.html" style="font-size: 0.85rem; font-weight: 600;">Somatosensory Cortex</a><span style="color: var(--border-subtle);">·</span>
-          <a href="parietal.html" style="font-size: 0.85rem; font-weight: 600;">Parietal Lobe</a><span style="color: var(--border-subtle);">·</span>
-          <a href="occipital.html" style="font-size: 0.85rem; font-weight: 600;">Occipital Lobe</a><span style="color: var(--border-subtle);">·</span>
-          <a href="temporal.html" style="font-size: 0.85rem; font-weight: 600;">Temporal Lobe</a><span style="color: var(--border-subtle);">·</span>
-          <a href="cerebellum.html" style="font-size: 0.85rem; font-weight: 600;">Cerebellum</a><span style="color: var(--border-subtle);">·</span>
-          <a href="brainstem.html" style="font-size: 0.85rem; font-weight: 600;">Brainstem</a><span style="color: var(--border-subtle);">·</span>
-          <a href="corpus_callosum.html" style="font-size: 0.85rem; font-weight: 600;">Corpus Callosum</a>
-        </div>
-        <p style="font-size: 0.8rem; color: var(--text-muted-light); max-width: 70ch;">
-          3D model: “Brain” by <a href="https://sketchfab.com/dgallichan" rel="noopener" target="_blank">dgallichan</a>,
-          licensed <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC&nbsp;BY&nbsp;4.0</a>
-          (<a href="https://sketchfab.com/3d-models/brain-cadd2bde67404c43b2359a6a3281d84a" rel="noopener" target="_blank">source</a>).
-          Simplified and compressed for the web. Region markers are placed by NeuroPrint for teaching and are approximate.
-        </p>
-      </div>
-    </div>
+    <div class="lab-band"><div class="lab-inner">
+      <p style="font-size: 0.86rem; max-width: 76ch;">
+        3D model: “Brain” by <a href="https://sketchfab.com/dgallichan" rel="noopener" target="_blank">dgallichan</a>,
+        licensed <a href="http://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC&nbsp;BY&nbsp;4.0</a>
+        (<a href="https://sketchfab.com/3d-models/brain-cadd2bde67404c43b2359a6a3281d84a" rel="noopener" target="_blank">source</a>).
+        Simplified and compressed for the web. Region borders were traced by NeuroPrint for teaching and are approximate. Real brains vary from person to person.
+      </p>
+    </div></div>
   </main>
 
-  <footer><div style="max-width: 1200px; margin: 0 auto;"><div style="border-top: 1px solid var(--border-subtle); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85rem;"><span>&copy; 2026 NeuroPrint. All rights reserved.</span><span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a></span></div></div></footer>
+  <footer>
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85rem;">
+        <span>&copy; 2026 NeuroPrint. All rights reserved.</span>
+        <span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a></span>
+      </div>
+    </div>
+  </footer>
 
   <script src="main.js"></script>
-
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
-  }
-}
-</script>
-
 <script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader }    from 'three/addons/loaders/GLTFLoader.js';
-import { DRACOLoader }   from 'three/addons/loaders/DRACOLoader.js';
+import { createBrain, regionButtons, REGIONS, byId } from './brain-engine.js';
 
-const stage    = document.getElementById('stage');
-const loading  = document.getElementById('loading');
-const progbar  = document.getElementById('progbar');
-const fallback = document.getElementById('fallback');
+const ABOUT = {
+  deep: 'You are looking at the inner wall below the corpus callosum: the thalamus and the fluid-filled ventricles. They are not one of the ten regions on the model.',
+  prefrontal: 'Plans ahead, holds information in mind and puts the brakes on impulses. One of the last areas to mature.',
+  frontal: 'Decisions, planning, speech and voluntary movement. The band shown here sits between the prefrontal cortex and the motor strip and helps prepare movements.',
+  motor: 'Sends the commands that move your muscles. Each side controls the opposite side of the body.',
+  somatosensory: 'Receives touch, temperature, pain and body position. It sits directly behind the motor cortex.',
+  parietal: 'Combines the senses into a map of space, so you can reach, aim and pay attention.',
+  temporal: 'Processes sound, understands language and, with the hippocampus tucked inside, helps form memories.',
+  occipital: 'Turns signals from the eyes into what you see. It is as far from the eyes as the brain gets.',
+  callosum: 'The bridge of about 200 million fibers that lets the two hemispheres share what they know.',
+  cerebellum: 'Keeps movement smooth, balanced and well timed. Packed with about 80 percent of the brain’s neurons.',
+  brainstem: 'Runs breathing, heart rate and wakefulness, and carries every signal between brain and body.'
+};
+const $ = id => document.getElementById(id);
+let brain = null, chosen = null, glass = false, labels = window.innerWidth > 700;
+const spots = {};
 
-/* Model-space anatomy, measured off the mesh itself:
-   X = left/right (0 = midline)   Y = up   Z = front (-74) to back (+108).
-   Every surface position below is a raycast hit on the actual geometry. */
-const CENTER = new THREE.Vector3(0.4, 23.4, 16.7);
-const REGIONS = [
-  { name:'Frontal Lobe',         href:'frontal-lobe.html',         pos:[-34.5, 58.0, -42.0], nrm:[-0.71,-0.66, 0.22] },
-  { name:'Prefrontal Cortex',    href:'prefrontal-cortex.html',    pos:[-42.1, 40.0, -54.4], nrm:[-0.69, 0.19,-0.70] },
-  { name:'Motor Cortex',         href:'motor_cortex.html',         pos:[-31.5, 82.0,  -4.0], nrm:[-0.79, 0.43, 0.43] },
-  { name:'Somatosensory Cortex', href:'somatosensory_cortex.html', pos:[-41.0, 80.0,  20.0], nrm:[-0.55, 0.83,-0.10] },
-  { name:'Parietal Lobe',        href:'parietal.html',             pos:[-40.1, 66.0,  52.0], nrm:[-0.92, 0.08, 0.39] },
-  { name:'Occipital Lobe',       href:'occipital.html',            pos:[-41.4, 34.0,  92.0], nrm:[-0.68, 0.52, 0.51] },
-  { name:'Temporal Lobe',        href:'temporal.html',             pos:[-61.7,  2.0,   8.0], nrm:[-0.95,-0.08,-0.32] },
-  { name:'Cerebellum',           href:'cerebellum.html',           pos:[-33.8,-24.0,  78.0], nrm:[-0.55,-0.46, 0.70] },
-  { name:'Brainstem',            href:'brainstem.html',            pos:[ -7.4,-29.0,  26.0], nrm:[-1.00, 0.00,-0.07] },
-  { name:'Corpus Callosum',      href:'corpus_callosum.html',      pos:[  0.0, 34.0,  26.0], nrm:[-1, 0, 0], interior:true }
-];
-
-let renderer, scene, camera, controls, clipPlane, capMesh;
-const spots = [];
-let labelsOn = true, spinOn = true, ready = false;
-
-const CAM_DIR    = new THREE.Vector3(-0.966, 0.117, -0.233).normalize();
-const FIT_RADIUS = 105;
-const CUT_OFF    = -70;
-let lastFit = 0;
-
-function init() {
-  try {
-    renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, stencil:true });
-  } catch (e) { showFallback(); return false; }
-  if (!renderer || !renderer.getContext()) { showFallback(); return false; }
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(stage.clientWidth, stage.clientHeight);
-  renderer.localClippingEnabled = true;
-  renderer.setClearColor(0x0c1222, 0);
-  stage.appendChild(renderer.domElement);
-
-  scene  = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(45, stage.clientWidth/stage.clientHeight, 1, 3000);
-  camera.position.copy(CENTER).addScaledVector(CAM_DIR, 260);
-
-  controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.copy(CENTER);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
-  controls.minDistance = 130;
-  controls.maxDistance = 700;
-  controls.autoRotateSpeed = 0.7;
-  controls.update();
-  applyFit();
-
-  scene.add(new THREE.HemisphereLight(0xdce6f5, 0x33291f, 1.15));
-  const key = new THREE.DirectionalLight(0xffffff, 1.5);  key.position.set(-1.1, 1.0, -0.6);
-  const fill= new THREE.DirectionalLight(0xbcd0ee, 0.75); fill.position.set(1.0, 0.3, 0.9);
-  const rim = new THREE.DirectionalLight(0xffd9c9, 0.5);  rim.position.set(0.2, -0.8, -1.0);
-  scene.add(key, fill, rim);
-
-  clipPlane = new THREE.Plane(new THREE.Vector3(1, 0, 0), -CUT_OFF);
-
-  stage.addEventListener('pointerdown', () => stage.classList.add('grabbing'));
-  window.addEventListener('pointerup',  () => stage.classList.remove('grabbing'));
-  window.addEventListener('resize', onResize);
-  return true;
+function choose(id, side, { fly = true } = {}) {
+  chosen = id;
+  const r = byId[id];
+  $('info').innerHTML = `<h2>${r.name}</h2><p>${ABOUT[id]}</p>` +
+    (r.href ? `<p style="margin-top:16px"><a class="btn btn-primary btn-small" href="${r.href}">Open the ${r.name.toLowerCase()} page</a></p>` : '');
+  document.querySelectorAll('#buttons button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.region === id)));
+  showLabels();
+  if (!brain) return;
+  brain.highlight([id], { dim: true, glass });
+  if (r.interior && !brain.open) setCut(100);
+  if (fly && id !== 'deep') brain.lookAtRegion(id, side || 'L');
+  spin(false);
 }
-
-function showFallback() { loading.hidden = true; fallback.style.display = 'flex'; }
-
-/* A tall phone has a much narrower horizontal field of view than a desktop,
-   so the framing distance has to come from whichever FOV is tighter. */
-function fitDistance() {
-  const vFOV = THREE.MathUtils.degToRad(camera.fov);
-  const hFOV = 2 * Math.atan(Math.tan(vFOV / 2) * camera.aspect);
-  return FIT_RADIUS / Math.sin(Math.min(vFOV, hFOV) / 2);
+/* once something is chosen, only its own label stays, so the surface is not buried */
+function showLabels() {
+  $('labels-btn').setAttribute('aria-pressed', String(labels));
+  for (const k in spots) { spots[k].classList.toggle('on', k === chosen); spots[k]._label.on = chosen ? k === chosen : labels; }
 }
-
-function applyFit() {
-  const d = fitDistance();
-  const dir = new THREE.Vector3().subVectors(camera.position, controls.target).normalize();
-  camera.position.copy(controls.target).addScaledVector(dir, d);
-  controls.update();
-  lastFit = d;
+function setCut(v) {
+  $('cut').value = v;
+  $('cut-note').textContent = v < 2 ? 'closed' : v > 96 ? 'open' : v + '%';
+  if (brain) brain.setOpen(v / 100);
 }
+function spin(on) { if (brain) brain.spin = on && !brain.reduceMotion; $('spin-btn').setAttribute('aria-pressed', String(!!(brain && brain.spin))); }
 
-function onResize() {
-  if (!renderer) return;
-  const w = stage.clientWidth, h = stage.clientHeight;
-  const prev = camera.position.distanceTo(controls.target);
-  camera.aspect = w/h; camera.updateProjectionMatrix();
-  renderer.setSize(w, h);
-  if (Math.abs(prev - lastFit) < lastFit * 0.02) applyFit();
-}
+regionButtons($('buttons'), r => choose(r.id, 'L'));
 
-/* Stencil trick: count front/back faces of the sliced-away part so the flat
-   cut face can be filled in, instead of staring into a hollow shell. */
-function stencilGroupFor(geometry, plane, order) {
-  const group = new THREE.Group();
-  const base = new THREE.MeshBasicMaterial();
-  base.depthWrite = false; base.depthTest = false; base.colorWrite = false;
-  base.stencilWrite = true; base.stencilFunc = THREE.AlwaysStencilFunc;
-
-  const back = base.clone();
-  back.side = THREE.BackSide; back.clippingPlanes = [plane];
-  back.stencilFail = back.stencilZFail = back.stencilZPass = THREE.IncrementWrapStencilOp;
-  const mBack = new THREE.Mesh(geometry, back); mBack.renderOrder = order; group.add(mBack);
-
-  const front = base.clone();
-  front.side = THREE.FrontSide; front.clippingPlanes = [plane];
-  front.stencilFail = front.stencilZFail = front.stencilZPass = THREE.DecrementWrapStencilOp;
-  const mFront = new THREE.Mesh(geometry, front); mFront.renderOrder = order; group.add(mFront);
-
-  return group;
-}
-
-function buildHotspots() {
-  REGIONS.forEach(r => {
-    const a = document.createElement('a');
+try {
+  brain = await createBrain($('stage'), { spin: true, fit: 0.92, onPick: p => choose(p.id, p.side, { fly: false }) });
+  for (const r of REGIONS.slice(1)) {
+    const a = document.createElement('button');
+    a.type = 'button'; a.tabIndex = -1;           // the named buttons below are the keyboard route
     a.className = 'hotspot' + (r.interior ? ' interior' : '');
-    a.href = r.href;
     a.textContent = r.name;
-    a.hidden = true;
-    stage.appendChild(a);
-    spots.push({
-      el: a,
-      pos: new THREE.Vector3(...r.pos),
-      nrm: new THREE.Vector3(...r.nrm).normalize(),
-      interior: !!r.interior
-    });
-  });
-}
-
-const _v = new THREE.Vector3(), _toCam = new THREE.Vector3();
-function updateHotspots() {
-  const cutX    = -clipPlane.constant;
-  const cutting = cutX > CUT_OFF + 10;
-  const w = stage.clientWidth, h = stage.clientHeight;
-  const vis = [];
-
-  spots.forEach(s => {
-    if (!labelsOn)                       { s.el.hidden = true; return; }
-    if (s.interior && !cutting)          { s.el.hidden = true; return; }
-    if (!s.interior && s.pos.x < cutX)   { s.el.hidden = true; return; }
-
-    _toCam.subVectors(camera.position, s.pos).normalize();
-    if (s.nrm.dot(_toCam) < 0.12)        { s.el.hidden = true; return; }
-
-    _v.copy(s.pos).project(camera);
-    if (_v.z > 1)                        { s.el.hidden = true; return; }
-    const x = (_v.x * 0.5 + 0.5) * w;
-    const y = (-_v.y * 0.5 + 0.5) * h;
-    if (x < 4 || x > w - 4 || y < 4 || y > h - 4) { s.el.hidden = true; return; }
-
-    s.el.hidden = false;
-    vis.push({ s, x, y, w: s.el.offsetWidth || 120, h: s.el.offsetHeight || 26 });
-  });
-
-  /* nudge overlapping labels apart vertically so none is buried */
-  vis.sort((a, b) => a.y - b.y);
-  for (let i = 1; i < vis.length; i++) {
-    for (let j = 0; j < i; j++) {
-      const a = vis[j], b = vis[i];
-      if (Math.abs(a.x - b.x) < (a.w + b.w) / 2 &&
-          Math.abs(a.y - b.y) < (a.h + b.h) / 2 + 3) {
-        b.y = a.y + (a.h + b.h) / 2 + 5;
-      }
-    }
+    a.addEventListener('click', () => choose(r.id, 'L', { fly: false }));
+    spots[r.id] = a;
+    a._label = brain.addLabel(a, r.pos, { normal: r.dir, interior: r.interior });
   }
-  vis.forEach(v => {
-    const cx = Math.min(Math.max(v.x, v.w / 2 + 6), w - v.w / 2 - 6);
-    const cy = Math.min(Math.max(v.y, v.h / 2 + 6), h - v.h / 2 - 6);
-    v.s.el.style.left = cx + 'px';
-    v.s.el.style.top  = cy + 'px';
-  });
-}
+  showLabels();
+  spin(true);
+  brain.controls.addEventListener('start', () => spin(false));
+  const want = location.hash.slice(1);
+  if (byId[want]) choose(want, 'L');
+} catch (e) { if (!e.handled) throw e; }
 
-function animate() {
-  requestAnimationFrame(animate);
-  if (!ready) return;
-  controls.autoRotate = spinOn;
-  controls.update();
-
-  if (capMesh) {
-    const cutX = -clipPlane.constant;
-    capMesh.visible = cutX > CUT_OFF + 10;
-    if (capMesh.visible) {
-      clipPlane.coplanarPoint(capMesh.position);
-      capMesh.lookAt(
-        capMesh.position.x - clipPlane.normal.x,
-        capMesh.position.y - clipPlane.normal.y,
-        capMesh.position.z - clipPlane.normal.z
-      );
-    }
-  }
-
-  updateHotspots();
-  renderer.render(scene, camera);
-}
-
-/* ---------- controls ---------- */
-const cutSlider = document.getElementById('cut');
-const cutNote   = document.getElementById('cut-note');
-cutSlider.addEventListener('input', () => {
-  const v = parseFloat(cutSlider.value);
-  if (clipPlane) clipPlane.constant = -v;
-  cutNote.textContent = v <= CUT_OFF + 1 ? 'off' : (v >= 0 ? 'midline face exposed' : 'slicing…');
+$('cut').addEventListener('input', () => { setCut(+$('cut').value); if (+$('cut').value > 60 && brain) brain.flyTo([-0.98, 0.1, -0.1], { ms: 900 }); });
+$('labels-btn').addEventListener('click', () => {
+  labels = chosen ? true : !labels;
+  if (chosen) { chosen = null; brain && brain.highlight([], { glass }); }
+  showLabels();
 });
-
-const labelsBtn = document.getElementById('labels-btn');
-labelsBtn.addEventListener('click', () => {
-  labelsOn = !labelsOn;
-  labelsBtn.textContent = 'Labels: ' + (labelsOn ? 'on' : 'off');
-  labelsBtn.setAttribute('aria-pressed', String(labelsOn));
+$('spin-btn').addEventListener('click', () => spin(!(brain && brain.spin)));
+$('glass-btn').addEventListener('click', e => {
+  glass = !glass; e.currentTarget.setAttribute('aria-pressed', String(glass));
+  if (brain) brain.highlight(chosen ? [chosen] : ['callosum', 'brainstem', 'cerebellum'], { glass, dim: true });
+  if (brain && !glass && !chosen) brain.highlight([]);
 });
-
-const spinBtn = document.getElementById('spin-btn');
-spinBtn.addEventListener('click', () => {
-  spinOn = !spinOn;
-  spinBtn.textContent = 'Auto-spin: ' + (spinOn ? 'on' : 'off');
-  spinBtn.setAttribute('aria-pressed', String(spinOn));
+$('reset-btn').addEventListener('click', () => {
+  chosen = null; glass = false; $('glass-btn').setAttribute('aria-pressed', 'false');
+  setCut(0);
+  if (brain) { brain.highlight([]); brain.home(); }
+  showLabels();
+  document.querySelectorAll('#buttons button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  $('info').innerHTML = '<h2>Tap a region</h2><p>Drag to turn the brain, then tap any part of the surface.</p>';
 });
-
-document.getElementById('reset-btn').addEventListener('click', () => {
-  controls.target.copy(CENTER);
-  camera.position.copy(CENTER).addScaledVector(CAM_DIR, fitDistance());
-  controls.update();
-  lastFit = fitDistance();
-  cutSlider.value = CUT_OFF;
-  cutSlider.dispatchEvent(new Event('input'));
-});
-
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  spinOn = false;
-  spinBtn.textContent = 'Auto-spin: off';
-  spinBtn.setAttribute('aria-pressed', 'false');
-}
-
-/* ---------- load ---------- */
-if (init()) {
-  buildHotspots();
-  animate();
-
-  const draco = new DRACOLoader();
-  draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/libs/draco/gltf/');
-  const loader = new GLTFLoader();
-  loader.setDRACOLoader(draco);
-
-  loader.load('brain_model.glb',
-    gltf => {
-      const mat = new THREE.MeshStandardMaterial({
-        color: 0xc9aeaa, roughness: 0.88, metalness: 0.0,
-        side: THREE.FrontSide, clippingPlanes: [clipPlane], vertexColors: false
-      });
-
-      const found = [];
-      gltf.scene.traverse(o => { if (o.isMesh) found.push(o); });
-      found.forEach(o => {
-        o.material = mat;
-        o.frustumCulled = false;
-        o.renderOrder = 6;
-        const g = stencilGroupFor(o.geometry, clipPlane, 1);
-        g.position.copy(o.position);
-        g.quaternion.copy(o.quaternion);
-        g.scale.copy(o.scale);
-        o.parent.add(g);
-      });
-      scene.add(gltf.scene);
-
-      const capMat = new THREE.MeshStandardMaterial({
-        color: 0xe6d2cc, roughness: 0.82, metalness: 0.0, side: THREE.DoubleSide,
-        stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
-        stencilFail: THREE.ReplaceStencilOp,
-        stencilZFail: THREE.ReplaceStencilOp,
-        stencilZPass: THREE.ReplaceStencilOp
-      });
-      capMesh = new THREE.Mesh(new THREE.PlaneGeometry(460, 460), capMat);
-      capMesh.renderOrder = 1.1;
-      capMesh.visible = false;
-      capMesh.onAfterRender = function (r) { r.clearStencil(); };
-      scene.add(capMesh);
-
-      ready = true;
-      loading.hidden = true;
-      draco.dispose();
-    },
-    xhr => { if (xhr.total) progbar.style.width = Math.round(xhr.loaded / xhr.total * 100) + '%'; },
-    err => {
-      console.error('brain_model.glb failed to load', err);
-      loading.hidden = true;
-      fallback.querySelector('div').innerHTML =
-        'The 3D model could not be loaded.<br>You can still explore every region from the ' +
-        '<a href="explore_brain_nav.html">Brain Regions</a> page.';
-      fallback.style.display = 'flex';
-    }
-  );
-}
-</script>
+window.addEventListener('hashchange', () => { const w = location.hash.slice(1); if (byId[w]) choose(w, 'L'); });
+  </script>
 </body>
 </html>

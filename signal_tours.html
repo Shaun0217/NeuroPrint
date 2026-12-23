@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signal Tours | NeuroPrint</title>
+  <meta name="description" content="Follow a single signal through a see-through 3D brain as you catch a ball, burn a finger, read a word aloud, hear a song, resist your phone, or name an object you cannot see.">
+  <link rel="canonical" href="https://neuroprint.info/signal_tours.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="Signal Tours | NeuroPrint">
+  <meta property="og:description" content="Follow a single signal through a see-through 3D brain as you catch a ball, burn a finger, read a word aloud, hear a song, resist your phone, or name an object you cannot see.">
+  <meta property="og:url" content="https://neuroprint.info/signal_tours.html">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="resized_logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="labs.css">
+  <script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+  } }
+  </script>
+<style>
+  .tour-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tour-now { font: 700 .92rem 'Outfit', sans-serif; color: var(--accent-neuro-dark); margin-bottom: 6px; }
+  .steps { display: flex; gap: 5px; margin: 4px 0 18px; }
+  .steps button { flex: 1; height: 28px; padding: 10px 0; background: none; border: 0; cursor: pointer; }
+  .steps button::before { content: ""; display: block; height: 6px; border-radius: 3px; background: var(--border-subtle); }
+  .steps button.done::before { background: #e8c98d; }
+  .steps button[aria-current="step"]::before { background: var(--amber); }
+  #step-text { min-height: 12.5em; }
+  .clock { display: flex; align-items: baseline; gap: 10px; border-top: 1px solid var(--border-subtle); padding-top: 14px; }
+  .clock b { font: 800 1.5rem 'Outfit', sans-serif; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo-container"><img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img"><span class="logo-text">NeuroPrint</span></div>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="explore_brain_nav.html">Brain Regions</a>
+      <a href="brain_3d.html">3D Model</a>
+      <a href="games_nav.html" class="active">Labs &amp; Games</a>
+      <a href="request_model.html">Request a Model</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+    </nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
+  </header>
+  <div id="menu-overlay">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="explore_brain_nav.html">Brain Regions</a>
+    <a href="brain_3d.html">3D Model</a>
+    <a href="games_nav.html">Labs &amp; Games</a>
+    <a href="request_model.html">Request a Model</a>
+    <a href="contact.html">Contact</a>
+    <a href="resources.html">For Teachers</a>
+    <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+  </div>
+
+  <main>
+<section class="lab-hero">
+      <a class="lab-back" href="games_nav.html">← Labs &amp; Games</a>
+      <h1>Follow the signal.</h1>
+      <p>No region works alone. Pick something you do every day and ride along as one signal crosses the brain, stop by stop.</p>
+    </section>
+
+    <section class="lab">
+      <div class="tour-pick" id="tours" role="group" aria-label="Choose a tour"></div>
+      <div class="lab-split">
+        <div id="stage"><div class="stage-hint">Drag to look around</div></div>
+        <div class="panel">
+          <div class="tour-now" id="count"></div>
+          <div class="steps" id="steps"></div>
+          <div id="step-text" aria-live="polite"><h2 id="s-title"></h2><p id="s-body"></p><p class="small" id="s-link"></p></div>
+          <div class="push">
+            <div class="clock"><b id="clock"></b><span class="small muted" id="clock-note"></span></div>
+            <div class="row" style="margin-top: 16px;">
+              <button class="btn btn-primary btn-small" id="next">Next stop</button>
+              <button class="btn btn-secondary btn-small" id="back">Back</button>
+              <button class="btn btn-secondary btn-small" id="play" aria-pressed="false">Play all</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-block lab-cols">
+        <div><h3>What the colors mean</h3><p>The gold line is the path of the signal. The teal region is the one working at that moment. The rest of the brain is turned to glass so you can see inside.</p></div>
+        <div><h3>What we simplified</h3><p>Real brains do not pass a baton. Many areas are active at once, and signals run backward as well as forward. The tours show the main route, in order.</p></div>
+        <div><h3>About the times</h3><p>Visual cortex starts responding about 56 ms after a flash, and frontal areas by about 80 ms (<a href="https://doi.org/10.1007/s00221-001-0906-7" target="_blank" rel="noopener">Foxe &amp; Simpson, 2002</a>). Other times are rounded, typical values.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85rem;">
+        <span>&copy; 2026 NeuroPrint. All rights reserved.</span>
+        <span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+<script src="np-progress.js"></script>
+  <script type="module">
+import { createBrain, byId, THREE } from './brain-engine.js';
+
+/* p: where the signal goes. r: regions lit. cam: where to look from. t: clock text */
+const TOURS = {
+  catch: { name: 'Catch a ball', steps: [
+    { h: 'Light hits the eyes', b: 'A ball is flying at you. Light from it lands on the retina at the back of each eye, and nerve cells there turn it into electrical signals.', p: [-31, 2, -72], cam: [-0.75, 0.2, -0.65], t: '0 ms', n: 'the ball comes into view' },
+    { h: 'A relay in the middle', b: 'The optic nerves carry the signal to the thalamus, deep in the center of the brain. Nearly every sense checks in here on its way to the cortex.', p: [-20, 14, 24], cam: [-0.9, 0.3, -0.3], t: '40 ms', n: 'roughly' },
+    { h: 'The brain sees', b: 'At the very back, the occipital lobe picks out edges, color and motion. Up to this point, you have not “seen” anything yet.', p: [-11, 16, 99], r: ['occipital'], cam: [-0.7, 0.3, 0.65], t: '56 ms', n: 'first response in visual cortex' },
+    { h: 'Where is it going?', b: 'The parietal lobe works out where the ball is, how fast it is moving and where your hand is right now. It turns a picture into a place.', p: [-40, 66, 60], r: ['parietal'], cam: [-0.75, 0.55, 0.38], t: '100 ms', n: 'roughly' },
+    { h: 'Make a plan', b: 'The frontal lobe lines up a movement: reach up, open the hand, close it at the right moment.', p: [-38, 74, -12], r: ['frontal'], cam: [-0.8, 0.55, -0.25], t: '150 ms', n: 'roughly' },
+    { h: 'Launch', b: 'The hand area of the left motor cortex fires. That is the side that moves your right hand.', p: [-41.7, 78.8, 32.6], r: [{ id: 'motor', side: 'L' }], cam: [-0.75, 0.66, 0.05], t: '180 ms', n: 'roughly' },
+    { h: 'Smooth it out', b: 'The cerebellum gets a copy of the plan, compares it with what your arm is actually doing and corrects the timing on the fly.', p: [30, -22, 62], r: ['cerebellum'], cam: [0.35, -0.05, 0.93], t: 'ongoing', n: 'corrections continue during the reach' },
+    { h: 'Down and across', b: 'The command runs through the brainstem, crosses to the other side in the medulla and heads down the spinal cord. Muscles in your right arm pull. You caught it.', p: [3, -58, 28], r: ['brainstem'], cam: [-0.6, -0.1, -0.8], t: '200+ ms', n: 'a fast reaction, start to finish' }
+  ] },
+  hot: { name: 'Burn a finger', steps: [
+    { h: 'The hand moves first', b: 'Your right finger touches a hot pan. The alarm reaches the spinal cord, and the cord itself orders the arm to pull back. The brain has not been told yet.', p: [0, -58, 28], cam: [-0.8, -0.05, -0.5], t: 'reflex', n: 'no brain needed' },
+    { h: 'Up through the brainstem', b: 'A second copy of the message climbs toward the brain. Your heart rate jumps as the brainstem reacts.', p: [-2, -8, 20], r: ['brainstem'], cam: [-0.88, -0.05, -0.4], t: 'next', n: 'sharp pain signals arrive first' },
+    { h: 'Sorted by the thalamus', b: 'The signal has crossed sides on the way up. The left thalamus passes it on to the cortex.', p: [-11, 28, 18], cam: [-0.92, 0.3, -0.2], t: '', n: '' },
+    { h: 'It is my finger', b: 'The left somatosensory cortex tells you exactly where it hurts: right hand, index finger. Its map of the body is that precise.', p: [-45.3, 77, 31], r: [{ id: 'somatosensory', side: 'L' }], cam: [-0.72, 0.66, 0.2], t: '', n: '' },
+    { h: 'And it feels bad', b: 'Knowing where pain is and minding it are two different jobs. A strip along the inner wall of the frontal lobe adds the “ow”.', p: [-5, 60, -14], r: ['frontal'], cam: [-0.7, 0.6, -0.4], t: '', n: '' },
+    { h: 'Remember this pan', b: 'Inside the temporal lobe, the amygdala and hippocampus tag the moment as important. You will be more careful next time.', p: [-25, 2, 8], r: ['temporal'], cam: [-0.95, 0, -0.3], t: '', n: '' },
+    { h: 'Do something useful', b: 'The prefrontal cortex takes over: turn off the stove, put the finger under cool running water.', p: [-40, 54, -52], r: ['prefrontal'], cam: [-0.75, 0.3, -0.6], t: 'seconds later', n: 'thinking is slower than a reflex' }
+  ] },
+  read: { name: 'Read a word aloud', steps: [
+    { h: 'See the shapes', b: 'The word “tiger” is in front of you. To the occipital lobe it is only lines and curves.', p: [-11, 14, 99], r: ['occipital'], cam: [-0.72, 0.2, 0.65], t: '', n: '' },
+    { h: 'Recognize a word', b: 'On the underside of the left temporal lobe is a patch that becomes tuned to letters when you learn to read. It spots a familiar word.', p: [-43, -5, 56], r: [{ id: 'temporal', side: 'L' }], cam: [-0.9, -0.25, 0.35], t: '', n: '' },
+    { h: 'Get the meaning', b: 'Farther up, around Wernicke’s area, the word connects to what you know: large, striped, dangerous.', p: [-61, 22, 42], r: [{ id: 'temporal', side: 'L' }], cam: [-0.97, 0.15, 0.15], t: '', n: '' },
+    { h: 'Plan the sounds', b: 'A bundle of fibers carries the word forward to Broca’s area in the left frontal lobe, which works out the sequence of sounds.', p: [-50, 35, -26], r: [{ id: 'frontal', side: 'L' }], cam: [-0.94, 0.2, -0.28], t: '', n: '' },
+    { h: 'Move the mouth', b: 'The lower motor cortex runs the lips, tongue and jaw. These take up a surprising amount of space on the map.', p: [-55, 53, -8], r: ['motor'], cam: [-0.92, 0.35, -0.1], t: '', n: '' },
+    { h: 'Say it', b: 'Nerves leaving the brainstem drive the muscles of the face and throat, while the cerebellum keeps the timing crisp. “Tiger.”', p: [0, -14, 18], r: ['brainstem', 'cerebellum'], cam: [-0.88, -0.15, 0.3], t: 'about half a second', n: 'from seeing to speaking' }
+  ] },
+  song: { name: 'Recognize a song', steps: [
+    { h: 'Air becomes signal', b: 'Vibrations in the air move tiny hair cells in the inner ear, which turn them into nerve signals.', p: [-70, -6, 16], cam: [-0.95, 0, -0.2], t: '', n: '' },
+    { h: 'Both ears compared', b: 'The brainstem compares what arrives at each ear. A gap of less than a thousandth of a second tells you where the speaker is.', p: [-3, -8, 22], r: ['brainstem'], cam: [-0.85, -0.05, -0.45], t: '', n: '' },
+    { h: 'Hear the notes', b: 'The primary auditory cortex, on the upper surface of the temporal lobe, separates pitch and rhythm.', p: [-55, 27, 18], r: ['temporal'], cam: [-0.95, 0.25, 0], t: '', n: '' },
+    { h: 'I know this one', b: 'The hippocampus, deep inside the temporal lobe, helps link the melody to where you were the last time you heard it.', p: [-27, 2, 18], r: ['temporal'], cam: [-0.94, -0.05, -0.2], t: '', n: '' },
+    { h: 'And I love it', b: 'Reward circuits deep in the brain release dopamine. The best part of a song can give you chills.', p: [-9, 15, -14], cam: [-0.8, 0.2, -0.55], t: '', n: '' },
+    { h: 'Tap along', b: 'Motor areas join in even if you sit still. Rhythm and movement are tightly linked.', p: [-38, 80, 2], r: ['frontal', 'motor'], cam: [-0.78, 0.6, -0.1], t: '', n: '' }
+  ] },
+  resist: { name: 'Resist your phone', steps: [
+    { h: 'Buzz', b: 'You are doing homework. Your phone buzzes, and the temporal lobe recognizes the sound at once.', p: [-56, 26, 18], r: ['temporal'], cam: [-0.95, 0.2, -0.05], t: '', n: '' },
+    { h: 'It could be good', b: 'Reward circuits deep in the brain have learned that a buzz sometimes means something fun. Now you want to look.', p: [-9, 15, -14], cam: [-0.85, 0.15, -0.5], t: '', n: '' },
+    { h: 'The hand gets ready', b: 'Movement areas in the frontal lobe begin preparing the reach before you have decided anything.', p: [-38, 74, -12], r: ['frontal'], cam: [-0.8, 0.55, -0.25], t: '', n: '' },
+    { h: 'Hold on', b: 'The prefrontal cortex keeps the real goal in mind: finish this page. It sends a stop signal.', p: [-42, 50, -52], r: ['prefrontal'], cam: [-0.75, 0.25, -0.62], t: '', n: '' },
+    { h: 'Nothing happens', b: 'The plan is cancelled before the motor cortex launches it. Your hand never moves. Holding back is something your brain does, not something it fails to do.', p: [-38, 72, -4], r: [{ id: 'prefrontal' }, { id: 'motor', color: 0xb3533f }], cam: [-0.85, 0.42, -0.32], t: '', n: '' }
+  ] },
+  lefthand: { name: 'Name what your left hand feels', steps: [
+    { h: 'Touch, without looking', b: 'Your left hand is under the table holding something small and jagged. Signals run up the spinal cord and cross over.', p: [2, -58, 28], cam: [0.75, -0.05, -0.6], t: '', n: '' },
+    { h: 'Felt on the right', b: 'The hand area of the right somatosensory cortex feels the shape: a ring at one end, teeth along the other.', p: [55.9, 70, 35.5], r: [{ id: 'somatosensory', side: 'R' }], cam: [0.75, 0.62, 0.15], t: '', n: '' },
+    { h: 'It has to cross', b: 'In most people, the areas for speech are on the left. The message crosses the corpus callosum to get there.', p: [0, 47, 26], r: ['callosum'], cam: [0.35, 0.9, 0.2], t: 'milliseconds', n: 'to cross the bridge' },
+    { h: 'Find the word', b: 'The left temporal lobe matches the shape to a name: key.', p: [-60, 20, 40], r: [{ id: 'temporal', side: 'L' }], cam: [-0.95, 0.2, 0.15], t: '', n: '' },
+    { h: 'Say it', b: 'The left frontal lobe turns the name into speech. “It’s a key.” Cut the bridge, and this step never happens. The split-brain lab shows you why.', p: [-50, 35, -24], r: [{ id: 'frontal', side: 'L' }], cam: [-0.93, 0.22, -0.28], link: ['split_brain.html', 'Open the split-brain lab'], t: '', n: '' }
+  ] }
+};
+const $ = id => document.getElementById(id);
+let brain = null, tour = 'catch', step = 0, timer = null, seen = new Set();
+
+/* ---------- drawing the path ---------- */
+const GOLD = 0xffc24d;
+let trail, head, halo, segs = [], growing = null;
+function glowTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, 'rgba(255,240,205,1)'); r.addColorStop(.25, 'rgba(255,200,95,.75)'); r.addColorStop(1, 'rgba(255,180,60,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+}
+function setupPath() {
+  trail = new THREE.Group(); brain.scene.add(trail);
+  halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), depthTest: false, depthWrite: false, transparent: true }));
+  halo.scale.setScalar(26); halo.renderOrder = 50; halo.visible = false; brain.scene.add(halo);
+  brain.tickers.add((dt, now) => {
+    if (growing) {
+      growing.k = Math.min(1, growing.k + dt / 1000);
+      const e = 1 - Math.pow(1 - growing.k, 3), n = growing.mesh.geometry.index.count;
+      growing.mesh.geometry.setDrawRange(0, Math.floor(n * e / 3) * 3);
+      halo.position.copy(growing.curve.getPointAt(e));
+      if (growing.k === 1) growing = null;
+    }
+    if (halo.visible && !brain.reduceMotion) halo.scale.setScalar(26 + Math.sin(now / 260) * 4);
+  });
+}
+/* bend each hop through the inside of the brain, the way long fibers run */
+function hop(a, b) {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), core = new THREE.Vector3((A.x + B.x) / 3, 32, 18);
+  const pull = Math.min(.7, A.distanceTo(B) / 170);
+  return new THREE.CubicBezierCurve3(A, A.clone().lerp(core, pull), B.clone().lerp(core, pull), B);
+}
+function drawTo(i, animate) {
+  segs.forEach(m => { trail.remove(m); m.geometry.dispose(); m.material.dispose(); });
+  segs = []; growing = null;
+  const st = TOURS[tour].steps;
+  for (let k = 1; k <= i; k++) {
+    const curve = hop(st[k - 1].p, st[k].p), current = k === i;
+    const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 60, current ? 1.15 : .75, 8), new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: current ? 1 : .42, depthTest: false }));
+    m.renderOrder = 40; trail.add(m); segs.push(m);
+    if (current && animate && !brain.reduceMotion) { m.geometry.setDrawRange(0, 0); growing = { mesh: m, curve, k: 0 }; }
+  }
+  halo.visible = true;
+  halo.position.set(...st[growing ? i - 1 : i].p);
+}
+
+/* ---------- steps ---------- */
+function show(i, animate = true) {
+  const T = TOURS[tour], s = T.steps[i]; step = i;
+  $('count').textContent = `${T.name}: stop ${i + 1} of ${T.steps.length}`;
+  $('s-title').textContent = s.h; $('s-body').textContent = s.b;
+  const reg = (s.r || []).map(x => (typeof x === 'string' ? x : x.id));
+  $('s-link').innerHTML = (s.link ? `<a href="${s.link[0]}">${s.link[1]}</a><br>` : '') + reg.map(id => `<a href="${byId[id].href}">About the ${byId[id].name.toLowerCase()}</a>`).join('<br>');
+  $('clock').textContent = s.t || ''; $('clock-note').textContent = s.n || '';
+  document.querySelector('.clock').style.visibility = s.t ? 'visible' : 'hidden';
+  [...$('steps').children].forEach((b, k) => { b.className = k < i ? 'done' : ''; k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+  $('back').disabled = i === 0;
+  $('next').textContent = i === T.steps.length - 1 ? 'Start again' : 'Next stop';
+  if (i === T.steps.length - 1) { seen.add(tour); NPPassport.finish('tours'); stop(); }
+  if (brain) { brain.highlight(s.r || [], { glass: true }); brain.flyTo(s.cam, { ms: 1200 }); drawTo(i, animate); }
+}
+function pick(id) {
+  tour = id; stop();
+  [...$('tours').children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === id)));
+  $('steps').innerHTML = '';
+  TOURS[id].steps.forEach((s, k) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Stop ${k + 1}: ${s.h}`);
+    b.addEventListener('click', () => { stop(); show(k); }); $('steps').appendChild(b);
+  });
+  show(0);
+}
+const next = () => show(step === TOURS[tour].steps.length - 1 ? 0 : step + 1);
+function stop() { clearTimeout(timer); timer = null; $('play').textContent = 'Play all'; $('play').setAttribute('aria-pressed', 'false'); }
+function run() { timer = setTimeout(() => { next(); if (timer !== null && step < TOURS[tour].steps.length - 1) run(); }, 2600 + TOURS[tour].steps[step].b.length * 38); }
+$('next').addEventListener('click', () => { stop(); next(); });
+$('back').addEventListener('click', () => { stop(); show(step - 1); });
+$('play').addEventListener('click', () => {
+  if (timer !== null) return stop();
+  $('play').textContent = 'Pause'; $('play').setAttribute('aria-pressed', 'true');
+  if (step === TOURS[tour].steps.length - 1) { timer = 0; show(0); }
+  run();
+});
+for (const id in TOURS) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.t = id; b.textContent = TOURS[id].name;
+  b.addEventListener('click', () => { history.replaceState(null, '', '#' + id); pick(id); }); $('tours').appendChild(b);
+}
+const wanted = () => (TOURS[location.hash.slice(1)] ? location.hash.slice(1) : 'catch');
+pick(wanted());
+window.addEventListener('hashchange', () => pick(wanted()));
+try { brain = await createBrain($('stage'), { fit: 1.02 }); setupPath(); show(step); } catch (e) { if (!e.handled) throw e; }
+  </script>
+</body>
+</html>

@@ -9,6 +9,31 @@
     content="NeuroPrint brings neuroscience to life through 3D-printed brain models with scannable QR regions, interactive games, and classroom resources.">
   <link rel="icon" type="image/png" href="resized_logo.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="labs.css">
+  <script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+  } }
+  </script>
+  <style>
+    .hero-live { position: relative; }
+    .hero-model { display: none; }
+    @media (min-width: 1000px) {
+      .hero-model { display: block; position: absolute; right: 20px; top: 70px; width: 48%; opacity: 0; transition: opacity 0.8s ease; }
+      .hero-model.ready { opacity: 1; }
+      #hero-brain.brain-stage { height: 430px; min-height: 0; background: none; border-radius: 0; }
+      .hero-model a { display: block; text-align: center; font: 700 1.05rem 'Outfit', sans-serif; margin-top: 2px; min-height: 1.75em; }
+    }
+  </style>
+  <link rel="canonical" href="https://neuroprint.info/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="NeuroPrint | Interactive Brain Models for Education">
+  <meta property="og:description" content="NeuroPrint brings neuroscience to life through 3D-printed brain models with scannable QR regions, interactive games, and classroom resources.">
+  <meta property="og:url" content="https://neuroprint.info/">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body>
@@ -23,10 +48,10 @@
       <a href="about.html">About</a>
       <a href="explore_brain_nav.html">Brain Regions</a>
       <a href="brain_3d.html">3D Model</a>
-      <a href="games_nav.html">Games</a>
+      <a href="games_nav.html">Labs &amp; Games</a>
       <a href="request_model.html">Request a Model</a>
       <a href="contact.html">Contact</a><a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a></nav>
-    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()">☰</button>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
   </header>
 
   <div id="menu-overlay">
@@ -34,7 +59,7 @@
     <a href="about.html">About</a>
     <a href="explore_brain_nav.html">Brain Regions</a>
     <a href="brain_3d.html">3D Model</a>
-    <a href="games_nav.html">Games</a>
+    <a href="games_nav.html">Labs &amp; Games</a>
     <a href="request_model.html">Request a Model</a>
     <a href="contact.html">Contact</a>
     <a href="resources.html">For Teachers</a>
@@ -44,7 +69,8 @@
   <main>
 
     <!-- HERO — left-aligned, asymmetric, educational focus -->
-    <section class="hero">
+    <section class="hero hero-live">
+      <div class="hero-model" id="hero-model"><div id="hero-brain"></div><a href="brain_3d.html" id="hero-name">Open the 3D model</a></div>
       <p
         style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-neuro); margin-bottom: 20px;">
         Neuroscience Education Project</p>
@@ -237,6 +263,20 @@
       </div>
     </section>
 
+    <!-- LABS -->
+    <section class="section" style="padding-top: 0;">
+      <div class="section-header">
+        <h2 class="section-title">Seven hands-on labs.</h2>
+        <p class="section-subtitle">Trace a signal, solve a patient case, or run an experiment on yourself. They work with the printed model or without it.</p>
+      </div>
+      <div class="lab-list">
+          <a class="lab-card" href="signal_tours.html"><span class="art"><img src="lab-tours.webp" alt="" width="720" height="480" loading="lazy"></span><span class="txt"><h3>Signal Tours</h3><p>Follow a signal through the brain while you catch a ball or say a word.</p><span class="meta">Six tours</span></span></a>
+          <a class="lab-card" href="case_files.html"><span class="art"><img src="lab-cases.webp" alt="" width="720" height="480" loading="lazy"></span><span class="txt"><h3>Case Files</h3><p>Read the symptoms. Mark the damage on the brain.</p><span class="meta">Ten cases</span></span></a>
+          <a class="lab-card" href="split_brain.html"><span class="art"><img src="lab-split.webp" alt="" width="720" height="480" loading="lazy"></span><span class="txt"><h3>Split-Brain Lab</h3><p>Cut the bridge between the halves and predict what happens.</p><span class="meta">Five experiments</span></span></a>
+      </div>
+      <p style="margin-top: 26px;"><a href="games_nav.html" style="font-weight: 700;">See all labs, quizzes and flashcards</a></p>
+    </section>
+
     <!-- FOR TEACHERS — spacious editorial -->
     <div style="background: #f4f1ec; padding: 0;">
       <div class="section">
@@ -327,7 +367,7 @@
           <a href="about.html">About</a>
           <a href="explore_brain_nav.html">Brain Regions</a>
           <a href="brain_3d.html">3D Model</a>
-          <a href="games_nav.html">Games</a>
+          <a href="games_nav.html">Labs &amp; Games</a>
           <a href="resources.html">For Teachers</a>
           <a href="contact.html">Contact</a>
           <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
@@ -342,6 +382,26 @@
   </footer>
 
   <script src="main.js"></script>
+  <script type="module">
+    /* Live model in the hero: wide screens only, after everything else has loaded. */
+    if (matchMedia('(min-width: 1000px)').matches && !(navigator.connection && navigator.connection.saveData)) {
+      const idle = window.requestIdleCallback || (f => setTimeout(f, 300));
+      const go = () => idle(async () => {
+        const wrap = document.getElementById('hero-model'), name = document.getElementById('hero-name');
+        try {
+          const { createBrain, REGIONS } = await import('./brain-engine.js');
+          const brain = await createBrain(document.getElementById('hero-brain'), { zoom: false, spin: true, fit: 0.84, onPick: p => { if (p.href) location.href = p.href; } });
+          wrap.classList.add('ready');
+          const show = REGIONS.filter(r => r.href && !r.interior); let i = 0;
+          const next = () => { const r = show[i++ % show.length]; brain.highlight(r.id === 'frontal' ? ['prefrontal', 'frontal', 'motor'] : [r.id]); name.textContent = r.name; name.href = r.href; };
+          brain.highlight([]);
+          if (brain.reduceMotion) next();
+          else { setTimeout(next, 900); setInterval(() => { if (!document.hidden && !wrap.matches(':hover')) next(); }, 3600); }
+        } catch (e) { wrap.remove(); if (!e.handled) throw e; }
+      });
+      document.readyState === 'complete' ? go() : addEventListener('load', go);
+    }
+  </script>
 </body>
 
 </html>

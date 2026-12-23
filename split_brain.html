@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Split-Brain Lab | NeuroPrint</title>
+  <meta name="description" content="Run the famous split-brain experiments yourself. Show a picture to one half of the brain, cut the corpus callosum, and predict what the person says and what each hand does.">
+  <link rel="canonical" href="https://neuroprint.info/split_brain.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="Split-Brain Lab | NeuroPrint">
+  <meta property="og:description" content="Run the famous split-brain experiments yourself. Show a picture to one half of the brain, cut the corpus callosum, and predict what the person says and what each hand does.">
+  <meta property="og:url" content="https://neuroprint.info/split_brain.html">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="resized_logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="labs.css">
+<style>
+  .sb { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(310px, 1fr); gap: 24px; align-items: start; }
+  .sb-stage { background: radial-gradient(circle at 50% 55%, var(--stage-top), var(--bg-navy) 72%); border-radius: 8px; padding: 10px; }
+  .sb-stage svg { width: 100%; height: auto; max-height: 78vh; display: block; }
+  .sb-stage text { font-family: 'Outfit', sans-serif; font-weight: 600; fill: #c4cbd8; font-size: 16px; }
+  .hemi { fill: #cdb0aa; stroke: #7d625f; stroke-width: 2; transition: fill .4s; }
+  .hemi.left { fill: #f0c46b; } .hemi.right { fill: #69c6cd; } .hemi.both { fill: url(#mix); }
+  .fold { fill: none; stroke: rgba(80, 52, 50, .42); stroke-width: 2.4; stroke-linecap: round; }
+  .wire { fill: none; stroke: rgba(255, 255, 255, .17); stroke-width: 2.5; }
+  .cc i, .cc path { stroke: #f1e2c8; stroke-width: 5; fill: none; transition: opacity .3s; }
+  .is-cut .cc path { opacity: 0; } .cutline { opacity: 0; stroke: #ff8d74; stroke-width: 4; stroke-dasharray: 9 8; } .is-cut .cutline { opacity: 1; }
+  .tray rect { fill: rgba(255, 255, 255, .06); stroke: rgba(255, 255, 255, .2); } .pick { fill: rgba(255, 255, 255, .06); stroke: transparent; stroke-width: 3; }
+  .pick.on { fill: rgba(255, 255, 255, .2); stroke: #fff; }
+  .hand { fill: #d9beb8; } .bubble rect { fill: #fdfcfa; } .sb-stage .bubble text { fill: #0c1222; font-size: 18px; font-weight: 700; } .bubble path { fill: #fdfcfa; }
+  .q { margin: 0 0 16px; border: 0; } .q legend { font: 700 1rem 'Outfit', sans-serif; color: var(--text-navy); margin-bottom: 8px; }
+  .q .chip.is-right { background: #e3f3ee; border-color: var(--good); color: var(--good); opacity: 1; } .q .chip.is-wrong { background: #fbeae6; border-color: var(--bad); color: var(--bad); opacity: 1; }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 18px; } .steps i { height: 8px; border-radius: 2px; background: var(--border-subtle); } .steps i.ok { background: var(--good); } .steps i.half { background: #7dbba6; } .steps i.no { background: var(--bad); } .steps i.cur { background: var(--amber); }
+  .free { display: grid; gap: 14px; } .free .lbl { font: 700 .92rem 'Outfit', sans-serif; color: var(--text-navy); margin-bottom: 6px; }
+  @media (max-width: 900px) { .sb { grid-template-columns: 1fr; } .sb-stage svg { max-height: 66vh; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo-container"><img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img"><span class="logo-text">NeuroPrint</span></div>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="explore_brain_nav.html">Brain Regions</a>
+      <a href="brain_3d.html">3D Model</a>
+      <a href="games_nav.html" class="active">Labs &amp; Games</a>
+      <a href="request_model.html">Request a Model</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+    </nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
+  </header>
+  <div id="menu-overlay">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="explore_brain_nav.html">Brain Regions</a>
+    <a href="brain_3d.html">3D Model</a>
+    <a href="games_nav.html">Labs &amp; Games</a>
+    <a href="request_model.html">Request a Model</a>
+    <a href="contact.html">Contact</a>
+    <a href="resources.html">For Teachers</a>
+    <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+  </div>
+
+  <main>
+<section class="lab-hero">
+      <a class="lab-back" href="games_nav.html">← Labs &amp; Games</a>
+      <h1>Two halves, no bridge.</h1>
+      <p>In the 1960s, a few people with severe epilepsy had the bridge between their brain halves cut to stop seizures from spreading. The experiments that followed won a Nobel Prize. Run five of them, and predict each result before you see it.</p>
+    </section>
+
+    <section class="lab">
+      <div class="sb">
+        <div class="sb-stage">
+          <svg id="s" viewBox="0 0 560 690" role="img" aria-labelledby="s-t s-d">
+            <title id="s-t">A person seen from above, looking at a screen</title>
+            <desc id="s-d">The left half of the screen feeds the right half of the brain, and the right half feeds the left. Each half of the brain controls the opposite hand.</desc>
+            <defs>
+              <linearGradient id="mix" x1="0" x2="1" y1="0" y2="1"><stop offset=".42" stop-color="#f0c46b"/><stop offset=".58" stop-color="#69c6cd"/></linearGradient>
+              <symbol id="i-key" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="24" r="8.5"/><path d="M24 24h18v8M34 24v6"/></g></symbol>
+              <symbol id="i-apple" viewBox="0 0 48 48"><path fill="currentColor" d="M24 16c-3-3-15-4-15 9 0 10 7 17 11 17 2 0 2.500-1 4-1s2 1 4 1c4 0 11-7 11-17 0-13-12-12-15-9z"/><path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M24 15c0-4 2-8 6-9"/></symbol>
+              <symbol id="i-spoon" viewBox="0 0 48 48"><ellipse cx="33" cy="14" rx="8" ry="10.500" transform="rotate(42 33 14)" fill="currentColor"/><path d="M27 21 9 41" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+              <symbol id="i-ball" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="4.500"/><path d="M11 15c9 4 9 14 1 19M37 15c-9 4-9 14-1 19" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+            </defs>
+            <g id="screen"><rect x="50" y="12" width="460" height="104" rx="6" fill="#f5f3ee"/><path d="M280 54v20M270 64h20" stroke="#0c1222" stroke-width="3"/><g id="scr-items"></g></g>
+            <text id="screen-note" x="280" y="138" text-anchor="middle"></text>
+            <!-- head -->
+            <path d="M280 158c10 0 15 14 20 24 80 14 128 84 128 176 0 106-62 182-148 182s-148-76-148-182c0-92 48-162 128-176 5-10 10-24 20-24z" fill="#26324d" stroke="#3b4a6b" stroke-width="2"/>
+            <circle cx="236" cy="206" r="13" fill="#fdfcfa"/><circle cx="324" cy="206" r="13" fill="#fdfcfa"/><circle cx="236" cy="201" r="6" fill="#0c1222"/><circle cx="324" cy="201" r="6" fill="#0c1222"/>
+            <!-- hemispheres -->
+            <path id="hL" class="hemi" d="M268 246c-42-8-78 14-94 58-14 38-13 92 2 132 14 40 44 72 78 74 12 0 15-8 15-20V262c0-9 1-14-1-16z"/>
+            <path id="hR" class="hemi" d="M292 246c42-8 78 14 94 58 14 38 13 92-2 132-14 40-44 72-78 74-12 0-15-8-15-20V262c0-9-1-14 1-16z"/>
+            <g class="fold"><path d="M252 270c-18 4-22 18-40 18M184 312c18-6 26 8 44 2M252 326c-12 0-16 8-28 6M172 356c18-6 32 6 50 0M176 398c16 6 26-6 44 0M250 400c-14 2-18 12-30 12M192 440c14-8 24 4 40-2M250 452c-12 6-14 20-28 22"/><path d="M308 270c18 4 22 18 40 18M376 312c-18-6-26 8-44 2M308 326c12 0 16 8 28 6M388 356c-18-6-32 6-50 0M384 398c-16 6-26-6-44 0M310 400c14 2 18 12 30 12M368 440c-14-8-24 4-40-2M310 452c12 6 14 20 28 22"/></g>
+            <g class="cc"><path d="M256 338q24-9 48 0M254 352q26-9 52 0M254 366q26-9 52 0M254 380q26-9 52 0M256 394q24-9 48 0"/></g>
+            <path class="cutline" d="M280 236V512"/>
+            <!-- wires -->
+            <g class="wire" id="wires">
+              <path id="w-LV" d="M160 88 C190 150 226 170 236 206 C250 240 270 238 286 250 C312 290 330 400 322 478"/>
+              <path id="w-LV2" d="M160 88 C230 130 310 160 324 206 C326 236 316 246 312 262 C330 320 342 420 322 478"/>
+              <path id="w-RV" d="M400 88 C370 150 334 170 324 206 C310 240 290 238 274 250 C248 290 230 400 238 478"/>
+              <path id="w-RV2" d="M400 88 C330 130 250 160 236 206 C234 236 244 246 248 262 C230 320 218 420 238 478"/>
+              <path id="w-LT" d="M78 548 C96 480 150 500 280 520 C330 500 372 400 352 338"/>
+              <path id="w-RT" d="M482 548 C464 480 410 500 280 520 C230 500 188 400 208 338"/>
+              <path id="w-R2L" d="M322 440 C330 380 300 366 280 366 C260 366 230 380 238 440"/>
+              <path id="w-L2R" d="M238 440 C230 380 260 366 280 366 C300 366 330 380 322 440"/>
+              <path id="w-say" d="M238 440 C200 400 184 340 200 300 C220 240 262 220 280 172"/>
+              <path id="w-lh" d="M322 440 C360 400 370 360 352 330 C330 400 330 520 280 536 C200 552 110 500 78 548"/>
+              <path id="w-rh" d="M238 440 C200 400 190 360 208 330 C230 400 230 520 280 536 C360 552 450 500 482 548"/>
+            </g>
+            <g id="talk"><ellipse cx="197" cy="318" rx="17" ry="13" fill="none" stroke="#0c1222" stroke-width="2.500"/><text x="118" y="292" text-anchor="end" font-size="15">Speech</text><path d="M122 290 180 312" stroke="#c4cbd8" stroke-width="1.500"/></g>
+            <text x="150" y="246" text-anchor="end">Left half</text><text x="410" y="246">Right half</text>
+            <!-- hands -->
+            <g class="hand"><path id="hand-l" d="M58 590c-8-14-12-34-8-46 2-6 8-5 8 1l1-14c0-6 8-6 9 0l1-5c1-6 9-6 9 0v7c2-5 9-4 9 2l-1 14c4-6 11-3 9 3-3 12-8 26-12 38z"/><path id="hand-r" d="M502 590c8-14 12-34 8-46-2-6-8-5-8 1l-1-14c0-6-8-6-9 0l-1-5c-1-6-9-6-9 0v7c-2-5-9-4-9 2l1 14c-4-6-11-3-9 3 3 12 8 26 12 38z"/></g>
+            <text x="106" y="584">Left hand</text><text x="454" y="584" text-anchor="end">Right hand</text>
+            <g id="inhand"></g><g class="tray" id="trays"></g>
+            <g class="bubble" id="bubble" visibility="hidden"><rect x="14" y="152" width="176" height="46" rx="8"/><path d="M186 166 262 166 186 186z"/><text id="bubble-t" x="102" y="181" text-anchor="middle"></text></g>
+            <g id="dots"></g>
+          </svg>
+        </div>
+        <div class="panel">
+          <div id="guided">
+            <div class="steps" id="steps" aria-hidden="true"></div>
+            <h2 id="t-h"></h2><p id="t-p"></p>
+            <form id="qs"></form>
+            <div id="out" aria-live="polite"></div>
+            <div class="row"><button class="btn btn-primary" id="run" disabled>Run the experiment</button><button class="btn btn-primary" id="next" hidden>Next experiment</button></div>
+          </div>
+          <div id="freeplay" hidden>
+            <h2 id="end-h">Your turn to design it</h2><p id="end-p"></p>
+            <div class="free">
+              <div><div class="lbl">Corpus callosum</div><div class="seg" data-k="cut"><button data-v="" aria-pressed="false">Connected</button><button data-v="1" aria-pressed="true">Cut</button></div></div>
+              <div><div class="lbl">Sense</div><div class="seg" data-k="mode"><button data-v="look" aria-pressed="true">Look</button><button data-v="touch" aria-pressed="false">Touch, eyes closed</button></div></div>
+              <div><div class="lbl">Left side gets</div><div class="row" data-k="L"></div></div>
+              <div><div class="lbl">Right side gets</div><div class="row" data-k="R"></div></div>
+              <button class="btn btn-primary" id="frun" style="justify-self: start;">Run it</button>
+              <div id="fout" aria-live="polite"></div>
+              <button class="chip" id="restart" style="justify-self: start;">Start the five experiments again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-block lab-cols">
+        <div><h3>Why it works this way</h3><p>Each half of your brain sees the opposite side of the world and runs the opposite hand. In most people, speech is handled mainly by the left half. The <a href="corpus_callosum.html">corpus callosum</a> normally shares everything within a few hundredths of a second.</p></div>
+        <div><h3>What daily life was like</h3><p>Surprisingly normal. Eyes and heads move, so both halves usually see everything. The split shows up only when a test sends information to one side for a moment (<a href="https://doi.org/10.1038/nrn1723" target="_blank" rel="noopener">Gazzaniga, 2005</a>).</p></div>
+        <div><h3>The story is still changing</h3><p>In a 2017 study, two patients could report that something had appeared, and where, on either side and with either hand. What they could not do was compare the two sides. The split may be in perception more than in the person (<a href="https://doi.org/10.1093/brain/aww358" target="_blank" rel="noopener">Pinto and others, 2017</a>).</p></div>
+        <div><h3>So are you left-brained or right-brained?</h3><p>Neither. Some jobs lean to one side, but scans of more than a thousand people found no sign that anyone uses one half more overall (<a href="https://doi.org/10.1371/journal.pone.0071275" target="_blank" rel="noopener">Nielsen and others, 2013</a>).</p></div>
+      </div>
+      <p class="lab-note" style="margin-top: 40px;">What we simplified: real patients varied, some could move both hands from one half, and results depended on how much of the bridge was cut. The wiring here shows the main routes only.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85rem;">
+        <span>&copy; 2026 NeuroPrint. All rights reserved.</span>
+        <span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+<script src="np-progress.js"></script>
+  <script>
+(function () {
+  const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, svg = $('s');
+  const ITEMS = ['key', 'apple', 'spoon', 'ball'], COL = { L: '#f0b03c', R: '#2fb7c2' }, INK = { L: '#a86c00', R: '#0a7782' };
+  const use = (it, x, y, s, c) => `<g style="color:${c}"><use href="#i-${it}" x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}"/></g>`;
+  const the = it => (it === 'apple' ? 'an apple' : 'a ' + it);
+  $('trays').innerHTML = [['l', 14], ['r', 306]].map(([h, x]) => `<rect x="${x}" y="606" width="240" height="66" rx="6"/>` + ITEMS.map((it, i) => `<rect class="pick" data-pick="${h}-${it}" x="${x + 6 + i * 58}" y="612" width="54" height="54" rx="5"/>${use(it, x + 33 + i * 58, 639, 40, '#e6eaf2')}`).join('')).join('');
+
+  const nothing = m => (m === 'look' ? '“I saw nothing.”' : '“I don’t know.”');
+  /* What each output shows. Left side of the world goes to the right half, and the other way round. */
+  function result(t) {
+    const rightHalf = t.cut ? [t.L].filter(Boolean) : [t.L, t.R].filter(Boolean), leftHalf = t.cut ? [t.R].filter(Boolean) : [t.L, t.R].filter(Boolean);
+    return { say: leftHalf, lh: rightHalf, rh: leftHalf };
+  }
+  const EXP = [
+    { cut: false, mode: 'look', L: 'key', R: null, h: 'A connected brain', p: 'A key flashes on the left for a tenth of a second, too fast to look at it directly. The bridge is intact.', ask: ['say', 'lh'],
+      why: 'The left side of the screen goes to the right half. The bridge passes it to the left half, which has the words. Everything matches.' },
+    { cut: true, mode: 'look', L: null, R: 'spoon', h: 'Cut, and shown on the right', p: 'Now the bridge is cut. A spoon flashes on the right side.', ask: ['say', 'lh'],
+      why: 'The right side goes to the left half, so naming it is easy. But the left hand answers to the right half, which never saw a thing.' },
+    { cut: true, mode: 'look', L: 'key', R: null, h: 'Cut, and shown on the left', p: 'Same person. This time a key flashes on the left side.', ask: ['say', 'lh'],
+      why: 'This is the result that made the experiment famous. The half that talks saw nothing, and says so. The other half saw a key, and the left hand goes and finds it.' },
+    { cut: true, mode: 'touch', L: 'ball', R: null, h: 'Eyes closed', p: 'No screen. A ball is placed in the left hand, out of sight, then mixed back in with the other objects.', ask: ['say', 'lh'],
+      why: 'Touch crosses over too. The right half felt the ball, so the left hand can find it again, but the person cannot name what they are holding.' },
+    { cut: true, mode: 'look', L: 'key', R: 'apple', h: 'Both sides at once', p: 'A key flashes on the left and an apple on the right, at the same moment.', ask: ['say', 'lh'],
+      why: 'Two halves, two different answers. When patients were asked why the left hand chose that, the talking half often made up a reason on the spot. Gazzaniga called it the interpreter.' }
+  ];
+  let i = 0, picks = {}, scores = [], busy = false, token = 0;
+
+  function setup(t) {
+    token++; svg.classList.toggle('is-cut', !!t.cut); $('hL').className.baseVal = $('hR').className.baseVal = 'hemi'; $('dots').innerHTML = ''; $('bubble').setAttribute('visibility', 'hidden');
+    svg.querySelectorAll('.pick.on').forEach(p => p.classList.remove('on')); $('scr-items').innerHTML = ''; $('inhand').innerHTML = '';
+    $('screen').style.opacity = t.mode === 'touch' ? .18 : 1; $('screen-note').textContent = t.mode === 'touch' ? 'Eyes closed' : 'They stare at the cross';
+  }
+  const wait = ms => new Promise(r => setTimeout(r, calm ? Math.min(ms, 60) : ms));
+  function travel(id, col, ms, upTo = 1) {
+    if (calm) return Promise.resolve();
+    const p = $(id), n = p.getTotalLength(), d = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); d.setAttribute('r', 8); d.setAttribute('fill', col); d.setAttribute('stroke', '#fff'); d.setAttribute('stroke-width', 2.5); $('dots').appendChild(d);
+    const my = token, t0 = performance.now();
+    return new Promise(res => (function f(now) { const k = Math.min(1, Math.max(0, (now - t0) / ms)); const q = p.getPointAtLength(n * upTo * k); d.setAttribute('cx', q.x); d.setAttribute('cy', q.y); if (my !== token) { d.remove(); return res(); } if (k < 1) return requestAnimationFrame(f); if (upTo === 1) d.remove(); else { d.setAttribute('fill', '#ff8d74'); d.setAttribute('r', 10); } res(); })(t0));
+  }
+  function know(h, sides) { $(h).className.baseVal = 'hemi ' + (sides.length === 2 ? 'both' : sides[0] === 'L' ? 'left' : sides[0] === 'R' ? 'right' : ''); }
+  async function play(t) {
+    setup(t); const my = token, sides = ['L', 'R'].filter(k => t[k]); const ok = () => my === token;
+    await wait(250); if (!ok()) return false;
+    if (t.mode === 'look') $('scr-items').innerHTML = sides.map(k => use(t[k], k === 'L' ? 160 : 400, 64, 70, INK[k])).join('');
+    else $('inhand').innerHTML = sides.map(k => use(t[k], k === 'L' ? 112 : 448, 550, 42, COL[k])).join('');
+    await wait(500); if (!ok()) return false;
+    await Promise.all(sides.flatMap(k => t.mode === 'look' ? [travel('w-' + k + 'V', COL[k], 1300), travel('w-' + k + 'V2', COL[k], 1300)] : [travel('w-' + k + 'T', COL[k], 1300)])); if (!ok()) return false;
+    if (t.mode === 'look') $('scr-items').innerHTML = '';
+    know('hR', t.L ? ['L'] : []); know('hL', t.R ? ['R'] : []); await wait(250);
+    await Promise.all(sides.map(k => travel(k === 'L' ? 'w-R2L' : 'w-L2R', COL[k], 750, t.cut ? .42 : 1))); if (!ok()) return false;
+    if (!t.cut) { know('hR', sides); know('hL', sides); } await wait(250);
+    const r = result(t), side = it => (it === t.L ? 'L' : 'R');
+    await Promise.all([r.say.length ? travel('w-say', COL[side(r.say[0])], 900) : 0, r.lh.length ? travel('w-lh', COL[side(r.lh[0])], 1100) : 0, r.rh.length ? travel('w-rh', COL[side(r.rh[0])], 1100) : 0]); if (!ok()) return false;
+    $('bubble-t').textContent = r.say.length ? '“' + (r.say.length > 1 ? 'Key and apple'.replace('Key', cap(r.say[0])).replace('apple', r.say[1]) : cap(the(r.say[0]))) + '.”' : nothing(t.mode).replace(/^“|”$/g, m => m);
+    $('bubble').setAttribute('visibility', 'visible');
+    [['l', r.lh], ['r', r.rh]].forEach(([h, l]) => l.forEach(it => svg.querySelector(`[data-pick="${h}-${it}"]`).classList.add('on')));
+    return true;
+  }
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+
+  /* ---------- guided ---------- */
+  function bars() { $('steps').innerHTML = EXP.map((_, k) => `<i class="${scores[k] != null ? ['no', 'half', 'ok'][scores[k]] : k === i ? 'cur' : ''}"></i>`).join(''); }
+  function options(t, k) {
+    const items = [t.L, t.R].filter(Boolean);
+    return k === 'say' ? [...items.map(it => [it, `“${cap(the(it))}.”`]), ['', nothing(t.mode)]] : [...items.map(it => [it, `Picks the ${it}`]), ['', 'Only guesses']];
+  }
+  function show() {
+    const t = EXP[i]; picks = {}; setup(t); bars(); $('guided').hidden = false; $('freeplay').hidden = true;
+    $('t-h').textContent = t.h; $('t-p').textContent = t.p; $('out').innerHTML = ''; $('run').hidden = false; $('run').disabled = true; $('next').hidden = true;
+    $('qs').innerHTML = t.ask.map(k => `<fieldset class="q" data-q="${k}"><legend>${k === 'say' ? 'What will they say?' : 'What will the left hand do?'}</legend><div class="row">${options(t, k).map(([v, s]) => `<button type="button" class="chip" aria-pressed="false" data-v="${v}">${s}</button>`).join('')}</div></fieldset>`).join('');
+  }
+  $('qs').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b || busy || !$('next').hidden) return; const f = b.closest('fieldset'); f.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === b))); picks[f.dataset.q] = b.dataset.v; $('run').disabled = Object.keys(picks).length < 2; });
+  $('qs').addEventListener('submit', e => e.preventDefault());
+  $('run').addEventListener('click', async () => {
+    const t = EXP[i]; busy = true; $('run').disabled = true; const done = await play(t); busy = false; if (!done) return;
+    const r = result(t), n = t.ask.filter(k => { const right = r[k][0] || ''; const f = document.querySelector(`[data-q="${k}"]`); f.querySelectorAll('.chip').forEach(c => { const mine = c.getAttribute('aria-pressed') === 'true'; c.setAttribute('aria-pressed', 'false'); c.disabled = true; if (c.dataset.v === right) c.classList.add('is-right'); else if (mine) c.classList.add('is-wrong'); }); return picks[k] === right; }).length;
+    scores[i] = n; bars(); $('out').innerHTML = `<div class="verdict ${n === 2 ? 'good' : n ? '' : 'bad'}"><strong>${['Not what you expected.', 'Half right.', 'You called it.'][n]}</strong><p>${t.why}</p></div>`;
+    $('run').hidden = true; $('next').hidden = false; $('next').textContent = i === EXP.length - 1 ? 'Design your own' : 'Next experiment'; $('next').focus({ preventScroll: true });
+  });
+  $('next').addEventListener('click', () => { if (++i < EXP.length) return show(); NPPassport.finish('split'); const s = scores.reduce((a, b) => a + b, 0); $('end-p').textContent = `You predicted ${s} of 10 results. Now set up any version you like and see what happens.`; free(); });
+
+  /* ---------- free play ---------- */
+  const F = { cut: '1', mode: 'look', L: 'key', R: '' };
+  for (const k of ['L', 'R']) document.querySelector(`[data-k="${k}"]`).innerHTML = [['', 'Nothing'], ...ITEMS.map(x => [x, cap(x)])].map(([v, s]) => `<button class="chip" data-v="${v}" aria-pressed="${F[k] === v}">${s}</button>`).join('');
+  const T = () => ({ cut: !!F.cut, mode: F.mode, L: F.L || null, R: F.R || null });
+  function free() { $('guided').hidden = true; $('freeplay').hidden = false; $('fout').innerHTML = ''; setup(T()); }
+  $('freeplay').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const g = b.closest('[data-k]'); g.querySelectorAll('button').forEach(c => c.setAttribute('aria-pressed', String(c === b))); F[g.dataset.k] = b.dataset.v; $('fout').innerHTML = ''; $('frun').disabled = !F.L && !F.R; setup(T()); });
+  $('frun').addEventListener('click', async () => {
+    const t = T(); $('fout').innerHTML = ''; if (!await play(t)) return; const r = result(t), list = a => (a.length ? 'the ' + a.join(' and the ') : 'nothing, only guesses');
+    $('fout').innerHTML = `<div class="verdict"><strong>They say: ${r.say.length ? r.say.map(the).join(' and ') : nothing(t.mode)}</strong><p>Left hand picks ${list(r.lh)}. Right hand picks ${list(r.rh)}.</p></div>`;
+  });
+  $('restart').addEventListener('click', () => { i = 0; scores = []; show(); });
+  show(); window.__split = { result, EXP };
+})();
+  </script>
+</body>
+</html>

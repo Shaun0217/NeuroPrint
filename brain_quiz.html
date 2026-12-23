@@ -1,38 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Brain Anatomy Quiz - NeuroPrint</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brain Anatomy Quiz | NeuroPrint</title>
+  <meta name="description" content="Test yourself on ten brain regions and how neurons work. Pick a topic and a level, get an explanation after every answer, and review what you missed.">
+  <link rel="canonical" href="https://neuroprint.info/brain_quiz.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="Brain Anatomy Quiz | NeuroPrint">
+  <meta property="og:description" content="Test yourself on ten brain regions and how neurons work. Pick a topic and a level, get an explanation after every answer, and review what you missed.">
+  <meta property="og:url" content="https://neuroprint.info/brain_quiz.html">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="resized_logo.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="labs.css">
+<style>
+  .qz { max-width: 820px; } .opts { display: grid; gap: 22px; } .opts .lbl { font: 700 .98rem 'Outfit', sans-serif; color: var(--text-navy); margin-bottom: 8px; }
+  #q { font: 700 clamp(1.300rem, 3vw, 1.700rem)/1.35 'Outfit', sans-serif; color: var(--text-navy); margin: 18px 0 20px; outline: 0; }
+  .ans { display: grid; gap: 10px; margin-bottom: 18px; } .ans button { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; text-align: left; padding: 14px 16px; border: 1px solid #d6cfc6; border-radius: 6px; background: var(--bg-white); font: 500 1.040rem/1.4 'Inter', sans-serif; color: var(--text-navy); cursor: pointer; }
+  .ans button b { width: 30px; height: 30px; border-radius: 4px; background: var(--border-subtle); display: grid; place-items: center; font: 700 .9rem 'Outfit', sans-serif; } .ans button:not(:disabled):hover { border-color: var(--accent-neuro); }
+  .ans .ok { border-color: var(--good); background: #e3f3ee; } .ans .ok b { background: var(--good); color: #fff; } .ans .no { border-color: var(--bad); background: #fbeae6; } .ans .no b { background: var(--bad); color: #fff; } .ans button:disabled { cursor: default; } .ans button:disabled:not(.ok):not(.no) { opacity: .55; }
+  .top { display: flex; justify-content: space-between; gap: 16px; font-size: .92rem; margin-bottom: 8px; }
+  .rows { display: grid; gap: 10px; margin: 8px 0 28px; } .rows div { display: grid; grid-template-columns: 190px 1fr 48px; gap: 14px; align-items: center; font-size: .96rem; } .rows .track { height: 10px; }
+  .miss { list-style: none; display: grid; gap: 18px; margin: 10px 0 26px; } .miss li { border-left: 4px solid var(--bad); padding-left: 16px; } .miss b { font-family: 'Outfit', sans-serif; color: var(--text-navy); display: block; } .miss p { font-size: .96rem; margin-top: 2px; }
+  @media (max-width: 600px) { .rows div { grid-template-columns: 130px 1fr 40px; } }
+</style>
 </head>
 <body>
-
-  <!-- Glassmorphic Header -->
   <header>
-    <div class="logo-container">
-      <img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img">
-      <span class="logo-text">NeuroPrint</span>
-    </div>
+    <div class="logo-container"><img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img"><span class="logo-text">NeuroPrint</span></div>
     <nav class="desktop-nav">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="explore_brain_nav.html">Brain Regions</a>
       <a href="brain_3d.html">3D Model</a>
-      <a href="games_nav.html">Games</a>
+      <a href="games_nav.html" class="active">Labs &amp; Games</a>
       <a href="request_model.html">Request a Model</a>
-      <a href="contact.html">Contact</a><a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a></nav>
-    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()">☰</button>
+      <a href="contact.html">Contact</a>
+      <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+    </nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
   </header>
-
-  <!-- Mobile Drawer Menu Overlay -->
   <div id="menu-overlay">
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
     <a href="explore_brain_nav.html">Brain Regions</a>
     <a href="brain_3d.html">3D Model</a>
-    <a href="games_nav.html">Games</a>
+    <a href="games_nav.html">Labs &amp; Games</a>
     <a href="request_model.html">Request a Model</a>
     <a href="contact.html">Contact</a>
     <a href="resources.html">For Teachers</a>
@@ -40,346 +56,65 @@
   </div>
 
   <main>
-    <section class="hero" style="height: 250px;">
-      <h1 class="gradient-text">Anatomy Quiz</h1>
-      <p>Challenge your neurological diagnostic skills and test your knowledge of structural anatomy.</p>
-    </section>
-
-    <section class="section" style="max-width: 700px; display: flex; flex-direction: column; align-items: center;">
-      
-      <!-- Homepage / Gate Container -->
-      <div class="quiz-card glass-panel" id="home-container" style="text-align: center; padding: 50px 40px; width: 100%;">
-        <h2 style="font-size: 2rem; margin-bottom: 15px;">Synaptic Diagnostic Exam</h2>
-        <p style="color: var(--text-secondary); margin-bottom: 35px;">Complete a series of randomized questions reviewing lobes, neurotransmitters, neurons, and autonomic functions.</p>
-        <button class="btn btn-primary" onclick="startQuiz()">Begin Diagnostic</button>
+<section class="lab-hero"><a class="lab-back" href="games_nav.html">← Labs &amp; Games</a><h1>Anatomy quiz.</h1><p>Every answer comes with a reason, whether you got it right or not. Questions you miss are saved, so you can come back for them.</p></section>
+    <section class="lab"><div class="panel qz">
+      <div id="menu" class="opts">
+        <div><div class="lbl" id="l1">Topic</div><div class="row" id="topic" role="group" aria-labelledby="l1"></div></div>
+        <div><div class="lbl" id="l2">Level</div><div class="seg" id="tier" role="group" aria-labelledby="l2"><button data-v="1" aria-pressed="true">Foundations</button><button data-v="2" aria-pressed="false">Advanced</button><button data-v="0" aria-pressed="false">Both</button></div></div>
+        <div><div class="lbl" id="l3">Length</div><div class="seg" id="len" role="group" aria-labelledby="l3"><button data-v="10" aria-pressed="true">10</button><button data-v="20" aria-pressed="false">20</button><button data-v="99" aria-pressed="false">All</button></div></div>
+        <div class="row"><button class="btn btn-primary" id="go">Start</button><button class="btn btn-secondary" id="redo" hidden></button></div><p class="small" id="info" aria-live="polite"></p>
       </div>
-
-      <!-- Live Quiz Container -->
-      <div class="quiz-card glass-panel" id="quiz-container" style="display: none; width: 100%;">
-        <div class="quiz-meta">
-          <span id="progress-text">Question 1 of 31</span>
-          <span style="color: var(--accent-cyan);" id="score-text">Current Score: 0</span>
-        </div>
-        
-        <div class="quiz-progress-container">
-          <div class="quiz-progress-bar" id="progress-bar"></div>
-        </div>
-
-        <h2 class="quiz-question" id="question-text">Which part of the brain controls vision?</h2>
-        
-        <div class="quiz-options" id="quiz-form">
-          <!-- Choice rows will be injected dynamically -->
-        </div>
-
-        <div style="display: flex; gap: 15px; justify-content: flex-end;">
-          <button class="btn btn-secondary" onclick="returnHome()">Exit</button>
-          <button class="btn btn-primary" id="next-btn" onclick="checkAnswer()">Next Pathway</button>
-          <button class="btn btn-primary" id="finish-btn" onclick="finishQuiz()" style="display: none;">Submit Diagnostic</button>
-        </div>
-      </div>
-
-      <!-- Result Screen -->
-      <div class="quiz-card glass-panel" id="result-container" style="display: none; text-align: center; padding: 50px 40px; width: 100%;">
-        <div style="font-size: 4rem; margin-bottom: 20px;" id="result-badge">🏆</div>
-        <h2 style="font-size: 2.2rem; margin-bottom: 15px;" id="result-rank-title">Synaptic Mastermind</h2>
-        <p style="color: var(--text-secondary); margin-bottom: 30px;" id="result-feedback">Perfect! You're a brain expert!</p>
-        
-        <div class="glass-panel" style="padding: 20px; max-width: 300px; margin: 0 auto 40px; border-color: rgba(6, 182, 212, 0.2);">
-          <span style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Final Scorecard</span>
-          <span style="font-size: 2.5rem; font-weight: 800; font-family: 'Outfit', sans-serif;" id="result-score-text" class="gradient-text">31 / 31</span>
-        </div>
-
-        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-          <button class="btn btn-secondary" id="redo-btn" onclick="redoQuiz()">Retake Exam</button>
-          <button class="btn btn-primary" id="home-btn" onclick="returnHome()">Back to Home</button>
-        </div>
-      </div>
-
-    </section>
+      <div id="play" hidden><div class="top muted"><span id="n"></span><span id="s"></span></div><div class="track"><i id="bar" style="width: 0;"></i></div><h2 id="q" tabindex="-1"></h2><div class="ans" id="ans"></div><div id="why" aria-live="polite"></div><div class="row"><button class="btn btn-primary" id="next" hidden></button><button class="chip" id="quit">End quiz</button></div></div>
+      <div id="end" hidden><h2 id="e-h" tabindex="-1" style="outline: 0;"></h2><div class="figures" style="margin: 8px 0 20px;"><div><b id="e-s"></b><span>correct</span></div><div><b id="e-p"></b><span>percent</span></div><div><b id="e-r"></b><span>longest streak</span></div></div><h3>By topic</h3><div class="rows" id="e-t"></div><div id="e-m"></div><div class="row"><button class="btn btn-primary" id="again">Another round</button><button class="btn btn-secondary" id="e-redo" hidden>Retry what I missed</button><a class="btn btn-secondary" href="flashcards.html">Study with flashcards</a></div></div>
+    </div>
+    <div class="lab-block lab-cols"><div><h3>Teaching this?</h3><p>The <a href="quiz_maker.html">quiz maker</a> prints any mix of these questions in up to four versions, with an answer key.</p></div><div><h3>Prefer a brain to a list?</h3><p><a href="find_it.html">Find It</a> asks you to tap the region on the 3D model instead.</p></div></div></section>
   </main>
 
-  <!-- Glassmorphic Footer -->
   <footer>
-    <p>&copy; 2026 NeuroPrint | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85rem;">
+        <span>&copy; 2026 NeuroPrint. All rights reserved.</span>
+        <span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a></span>
+      </div>
+    </div>
   </footer>
 
   <script src="main.js"></script>
+<script src="np-data.js"></script>
+  <script src="np-progress.js"></script>
   <script>
-    const questions = [
-      {
-        question: "Which part of the brain controls vision?",
-        options: ["Frontal lobe", "Parietal lobe", "Occipital lobe", "Temporal lobe"],
-        correctAnswer: "Occipital lobe"
-      },
-      {
-        question: "What part of the brain is responsible for balance?",
-        options: ["Cerebellum", "Brain stem", "Hippocampus", "Thalamus"],
-        correctAnswer: "Cerebellum"
-      },
-      {
-        question: "Which part of the neuron receives incoming signals?",
-        options: ["Axon", "Dendrite", "Synapse", "Myelin sheath"],
-        correctAnswer: "Dendrite"
-      },
-      {
-        question: "Which neurotransmitter is associated with reward?",
-        options: ["Dopamine", "Serotonin", "GABA", "Glutamate"],
-        correctAnswer: "Dopamine"
-      },
-      {
-        question: "What lobe is involved in decision making?",
-        options: ["Temporal", "Frontal", "Parietal", "Occipital"],
-        correctAnswer: "Frontal"
-      },
-      {
-        question: "Which part connects the brain to the spinal cord?",
-        options: ["Cerebellum", "Brain stem", "Amygdala", "Thalamus"],
-        correctAnswer: "Brain stem"
-      },
-      {
-        question: "Which brain structure is crucial for forming new memories?",
-        options: ["Cerebellum", "Amygdala", "Hippocampus", "Thalamus"],
-        correctAnswer: "Hippocampus"
-      },
-      {
-        question: "What is the main function of the amygdala?",
-        options: ["Hearing", "Emotion", "Balance", "Vision"],
-        correctAnswer: "Emotion"
-      },
-      {
-        question: "Which lobe processes touch and spatial awareness?",
-        options: ["Temporal", "Parietal", "Frontal", "Occipital"],
-        correctAnswer: "Parietal"
-      },
-      {
-        question: "What does the myelin sheath do?",
-        options: ["Store neurotransmitters", "Transmit impulses", "Protect the brain", "Speed up signal transmission"],
-        correctAnswer: "Speed up signal transmission"
-      },
-      {
-        question: "Which part of the brain regulates heart rate and breathing?",
-        options: ["Cerebellum", "Medulla oblongata", "Hypothalamus", "Thalamus"],
-        correctAnswer: "Medulla oblongata"
-      },
-      {
-        question: "Which brain region regulates hunger and body temperature?",
-        options: ["Hypothalamus", "Cerebellum", "Pons", "Thalamus"],
-        correctAnswer: "Hypothalamus"
-      },
-      {
-        question: "Which neurotransmitter plays a role in mood and sleep?",
-        options: ["Dopamine", "Serotonin", "Acetylcholine", "Glutamate"],
-        correctAnswer: "Serotonin"
-      },
-      {
-        question: "What structure relays sensory signals to the cerebral cortex?",
-        options: ["Hypothalamus", "Thalamus", "Midbrain", "Amygdala"],
-        correctAnswer: "Thalamus"
-      },
-      {
-        question: "Which side of the brain is typically more involved in logic and language?",
-        options: ["Right", "Left", "Both equally", "Neither"],
-        correctAnswer: "Left"
-      },
-      {
-        question: "What is the gap between two neurons called?",
-        options: ["Axon", "Dendrite", "Node", "Synapse"],
-        correctAnswer: "Synapse"
-      },
-      {
-        question: "Which brain part is most associated with motor coordination?",
-        options: ["Cerebellum", "Thalamus", "Frontal lobe", "Occipital lobe"],
-        correctAnswer: "Cerebellum"
-      },
-      {
-        question: "Which brain wave type is most active during deep sleep?",
-        options: ["Alpha", "Beta", "Delta", "Theta"],
-        correctAnswer: "Delta"
-      },
-      {
-        question: "Which part of the brain is responsible for processing sound?",
-        options: ["Occipital lobe", "Frontal lobe", "Temporal lobe", "Parietal lobe"],
-        correctAnswer: "Temporal lobe"
-      },
-      {
-        question: "What type of cell supports and insulates neurons?",
-        options: ["Microglia", "Astrocyte", "Oligodendrocyte", "Glial cell"],
-        correctAnswer: "Glial cell"
-      },
-      {
-        question: "What does the corpus callosum do?",
-        options: ["Connects brain to spinal cord", "Processes memory", "Joins left and right hemispheres", "Regulates breathing"],
-        correctAnswer: "Joins left and right hemispheres"
-      },
-      {
-        question: "Which part of the brain is associated with fear responses?",
-        options: ["Hippocampus", "Amygdala", "Pons", "Cerebrum"],
-        correctAnswer: "Amygdala"
-      },
-      {
-        question: "What is neuroplasticity?",
-        options: ["Growth of neurons", "The brain’s ability to reorganize itself", "Brain degeneration", "Formation of the spinal cord"],
-        correctAnswer: "The brain’s ability to reorganize itself"
-      },
-      {
-        question: "Which structure controls voluntary muscle movements?",
-        options: ["Frontal lobe", "Cerebellum", "Motor cortex", "Thalamus"],
-        correctAnswer: "Motor cortex"
-      },
-      {
-        question: "What are the wrinkles on the brain’s surface called?",
-        options: ["Sulci", "Gyri", "Neurons", "Cortex"],
-        correctAnswer: "Gyri"
-      },
-      {
-        question: "Which part of the brain is involved in language comprehension?",
-        options: ["Broca’s area", "Wernicke’s area", "Temporal pole", "Occipital lobe"],
-        correctAnswer: "Wernicke’s area"
-      },
-      {
-        question: "Which brain region is associated with speech production?",
-        options: ["Temporal lobe", "Wernicke’s area", "Broca’s area", "Brain stem"],
-        correctAnswer: "Broca’s area"
-      },
-      {
-        question: "What is the outermost layer of the brain called?",
-        options: ["White matter", "Cortex", "Medulla", "Spinal cord"],
-        correctAnswer: "Cortex"
-      },
-      {
-        question: "Which of these protects the brain from toxins in the blood?",
-        options: ["Skull", "CSF", "Blood-brain barrier", "Meninges"],
-        correctAnswer: "Blood-brain barrier"
-      },
-      {
-        question: "Which neurotransmitter is most associated with muscle contraction?",
-        options: ["Dopamine", "Serotonin", "GABA", "Acetylcholine"],
-        correctAnswer: "Acetylcholine"
-      },
-      {
-        question: "Which part of the brain helps regulate the sleep-wake cycle?",
-        options: ["Pineal gland", "Cerebellum", "Pons", "Medulla"],
-        correctAnswer: "Pineal gland"
-      }
-    ];
-
-    let shuffledQuestions = [];
-    let currentQuestionIndex = 0;
-    let score = 0;
-    let selectedOptionValue = null;
-
-    function startQuiz() {
-      shuffledQuestions = [...questions].sort(() => Math.random() - 0.5);
-      currentQuestionIndex = 0;
-      score = 0;
-      selectedOptionValue = null;
-      
-      document.getElementById("home-container").style.display = "none";
-      document.getElementById("result-container").style.display = "none";
-      document.getElementById("quiz-container").style.display = "block";
-      document.getElementById("finish-btn").style.display = "none";
-      document.getElementById("next-btn").style.display = "inline-block";
-      
-      loadQuestion();
-    }
-
-    function loadQuestion() {
-      selectedOptionValue = null;
-      const current = shuffledQuestions[currentQuestionIndex];
-      
-      // Question Titles & Progress Metrics
-      document.getElementById("question-text").innerText = current.question;
-      document.getElementById("progress-text").innerText = `Question ${currentQuestionIndex + 1} of ${shuffledQuestions.length}`;
-      document.getElementById("score-text").innerText = `Score: ${score}`;
-      
-      // Update visual Progress Bar width
-      const progressPercent = (currentQuestionIndex / shuffledQuestions.length) * 100;
-      document.getElementById("progress-bar").style.width = `${progressPercent}%`;
-
-      // Render custom glowing choice items
-      const form = document.getElementById("quiz-form");
-      form.innerHTML = '';
-      
-      current.options.forEach(opt => {
-        const optionRow = document.createElement('div');
-        optionRow.className = 'quiz-option';
-        optionRow.innerHTML = `
-          <div class="quiz-option-indicator"></div>
-          <span class="quiz-option-text">${opt}</span>
-        `;
-        
-        optionRow.addEventListener('click', () => {
-          document.querySelectorAll('.quiz-option').forEach(el => el.classList.remove('selected'));
-          optionRow.classList.add('selected');
-          selectedOptionValue = opt;
-        });
-        
-        form.appendChild(optionRow);
-      });
-    }
-
-    function checkAnswer() {
-      if (!selectedOptionValue) {
-        // Replaces retro window.alert with custom glassmorphic alert
-        showCustomAlert("Input Needed", "Please select a brain cell pathway option before navigating forward!", "Continue Quiz");
-        return;
-      }
-
-      if (selectedOptionValue === shuffledQuestions[currentQuestionIndex].correctAnswer) {
-        score++;
-      }
-
-      currentQuestionIndex++;
-      if (currentQuestionIndex < shuffledQuestions.length) {
-        loadQuestion();
-      } else {
-        // Render Progress bar to 100% on final step
-        document.getElementById("progress-bar").style.width = '100%';
-        document.getElementById("next-btn").style.display = "none";
-        document.getElementById("finish-btn").style.display = "inline-block";
-      }
-    }
-
-    function finishQuiz() {
-      const total = shuffledQuestions.length;
-      const percentage = (score / total) * 100;
-      
-      let badge = "🌱";
-      let rank = "Synaptic Explorer";
-      let feedback = "Don't worry! Keep learning and try again!";
-      
-      if (percentage === 100) {
-        badge = "🏆";
-        rank = "Synaptic Mastermind";
-        feedback = "Outstanding! Perfect performance on all diagnostic fields!";
-      } else if (percentage >= 80) {
-        badge = "🧠";
-        rank = "Cerebrum Specialist";
-        feedback = "Exceptional! High neurological literacy.";
-      } else if (percentage >= 50) {
-        badge = "🔬";
-        rank = "Neuron Apprentice";
-        feedback = "Good effort! Keep studying to lock in pathways.";
-      }
-
-      document.getElementById("quiz-container").style.display = "none";
-      document.getElementById("result-container").style.display = "block";
-      
-      document.getElementById("result-badge").innerText = badge;
-      document.getElementById("result-rank-title").innerText = rank;
-      document.getElementById("result-feedback").innerText = feedback;
-      document.getElementById("result-score-text").innerText = `${score} / ${total}`;
-    }
-
-    function redoQuiz() {
-      startQuiz();
-    }
-
-    function returnHome() {
-      document.getElementById("quiz-container").style.display = "none";
-      document.getElementById("result-container").style.display = "none";
-      document.getElementById("home-container").style.display = "block";
-    }
+(function () {
+  const $ = id => document.getElementById(id), KEY = 'neuroprint.quiz.missed.v1', Q = NP.QUESTIONS, T = NP.TOPICS;
+  let missed = []; try { missed = JSON.parse(localStorage.getItem(KEY) || '[]').filter(q => Q.some(x => x.q === q)); } catch (e) { /* none */ }
+  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(missed)); } catch (e) { /* not saved */ } };
+  const opt = { topic: 'all', tier: 1, len: 10 }, want = new URLSearchParams(location.search).get('topic'); if (T[want]) opt.topic = want;
+  let run = [], i = 0, log = [], open = false;
+  $('topic').innerHTML = [['all', 'Everything'], ...Object.entries(T).map(([k, t]) => [k, t.name])].map(([k, n]) => `<button class="chip" data-v="${k}" aria-pressed="${k === opt.topic}">${n}</button>`).join('');
+  const pool = () => Q.filter(q => (opt.topic === 'all' || q.topic === opt.topic) && (!opt.tier || q.tier === opt.tier));
+  function menu() { show('menu'); const n = pool().length; $('info').textContent = `${Math.min(n, opt.len)} question${n === 1 ? '' : 's'}${opt.len < 99 && n < opt.len ? '. That is all there are for this topic and level.' : '.'}`; $('redo').hidden = !missed.length; $('redo').textContent = `Review ${missed.length} I missed`; }
+  function show(v) { ['menu', 'play', 'end'].forEach(k => { $(k).hidden = k !== v; }); }
+  for (const g of ['topic', 'tier', 'len']) $(g).onclick = e => { const b = e.target.closest('button'); if (!b) return; $(g).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); opt[g] = g === 'topic' ? b.dataset.v : +b.dataset.v; menu(); };
+  /* spread topics out when the round covers everything */
+  function draw(list, n) { const by = {}; NP.shuffle(list).forEach(q => (by[q.topic] = by[q.topic] || []).push(q)); const out = [], ks = NP.shuffle(Object.keys(by)); while (out.length < n && ks.some(k => by[k].length)) for (const k of ks) if (by[k].length && out.length < n) out.push(by[k].pop()); return NP.shuffle(out); }
+  function start(list) { run = list; i = 0; log = []; show('play'); ask(); }
+  $('go').onclick = () => start(draw(pool(), opt.len)); $('redo').onclick = $('e-redo').onclick = () => start(NP.shuffle(Q.filter(q => missed.includes(q.q))));
+  $('again').onclick = menu; $('quit').onclick = () => (log.length ? finish() : menu());
+  function ask() { const q = run[i]; open = true; $('n').textContent = `Question ${i + 1} of ${run.length}`; $('s').textContent = log.length ? `${log.filter(l => l.ok).length} correct` : ''; $('bar').style.width = i / run.length * 100 + '%'; $('q').textContent = q.q; $('why').innerHTML = ''; $('next').hidden = true;
+    $('ans').innerHTML = NP.shuffle(q.a.map((t, k) => [t, k])).map(([t, k], n) => `<button data-k="${k}"><b>${'ABCD'[n]}</b><span>${t}</span></button>`).join(''); $('q').focus({ preventScroll: true }); }
+  function answer(b) { if (!open || !b) return; open = false; const q = run[i], ok = b.dataset.k === '0'; log.push({ q, ok }); $('ans').querySelectorAll('button').forEach(x => { x.disabled = true; if (x.dataset.k === '0') x.className = 'ok'; else if (x === b) x.className = 'no'; });
+    missed = missed.filter(m => m !== q.q); if (!ok) missed.push(q.q); store();
+    $('why').innerHTML = `<div class="verdict ${ok ? 'good' : 'bad'}"><strong>${ok ? 'Correct.' : 'Not quite.'}</strong><p>${q.why} <a href="${T[q.topic].href}">${q.topic === 'neurons' ? 'Try it in the Neuron Lab' : 'Read about the ' + T[q.topic].name.toLowerCase()}</a></p></div>`;
+    $('s').textContent = `${log.filter(l => l.ok).length} correct`; $('bar').style.width = (i + 1) / run.length * 100 + '%'; $('next').hidden = false; $('next').textContent = i === run.length - 1 ? 'See results' : 'Next question'; $('next').focus({ preventScroll: true }); }
+  $('ans').onclick = e => answer(e.target.closest('button')); $('next').onclick = () => (++i < run.length ? ask() : finish());
+  addEventListener('keydown', e => { if ($('play').hidden || !open || e.metaKey || e.ctrlKey || e.altKey) return; const k = 'abcd'.indexOf(e.key.toLowerCase()), n = '1234'.indexOf(e.key), w = k >= 0 ? k : n; if (w >= 0) { e.preventDefault(); answer($('ans').children[w]); } });
+  function finish() { show('end'); const n = log.length, s = log.filter(l => l.ok).length, p = Math.round(s / n * 100); let r = 0, m = 0; log.forEach(l => { r = l.ok ? r + 1 : 0; m = Math.max(m, r); });
+    $('e-s').textContent = `${s}/${n}`; $('e-p').textContent = p; $('e-r').textContent = m; $('e-h').textContent = p === 100 ? 'Every one right.' : p >= 80 ? 'You know this well.' : p >= 50 ? 'Good base. Some gaps to fill.' : 'Now you know what to study.';
+    const by = {}; log.forEach(l => { const b = by[l.q.topic] = by[l.q.topic] || [0, 0]; b[1]++; if (l.ok) b[0]++; });
+    $('e-t').innerHTML = Object.entries(by).map(([k, [a, b]]) => `<div><a href="${T[k].href}">${T[k].name}</a><span class="track"><i style="width: ${a / b * 100}%;"></i></span><span>${a}/${b}</span></div>`).join('');
+    const bad = log.filter(l => !l.ok); $('e-m').innerHTML = bad.length ? '<h3>What you missed</h3><ul class="miss">' + bad.map(({ q }) => `<li><b>${q.q}</b><p><strong>${q.a[0]}.</strong> ${q.why}</p></li>`).join('') + '</ul>' : ''; $('e-redo').hidden = !bad.length;
+    if (n >= 5) NPPassport.finish('quiz'); $('e-h').focus({ preventScroll: true }); scrollTo({ top: 0 }); }
+  menu();
+})();
   </script>
 </body>
 </html>

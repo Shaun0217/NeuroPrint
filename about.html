@@ -7,6 +7,18 @@
   <meta name="description" content="NeuroPrint is a student-led neuroscience education project combining 3D-printed brain models with interactive digital learning.">
   <link rel="icon" type="image/png" href="resized_logo.png">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .founder { display: grid; grid-template-columns: auto 1fr; gap: 50px; align-items: start; max-width: 750px; }
+    @media (max-width: 620px) { .founder { grid-template-columns: 1fr; gap: 24px; } .founder .btn { padding-left: 18px; padding-right: 18px; } }
+  </style>
+  <link rel="canonical" href="https://neuroprint.info/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="About | NeuroPrint">
+  <meta property="og:description" content="NeuroPrint is a student-led neuroscience education project combining 3D-printed brain models with interactive digital learning.">
+  <meta property="og:url" content="https://neuroprint.info/about.html">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -20,10 +32,10 @@
       <a href="about.html" class="active">About</a>
       <a href="explore_brain_nav.html">Brain Regions</a>
       <a href="brain_3d.html">3D Model</a>
-      <a href="games_nav.html">Games</a>
+      <a href="games_nav.html">Labs &amp; Games</a>
       <a href="request_model.html">Request a Model</a>
       <a href="contact.html">Contact</a><a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a></nav>
-    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()">☰</button>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
   </header>
 
   <div id="menu-overlay">
@@ -31,7 +43,7 @@
     <a href="about.html">About</a>
     <a href="explore_brain_nav.html">Brain Regions</a>
     <a href="brain_3d.html">3D Model</a>
-    <a href="games_nav.html">Games</a>
+    <a href="games_nav.html">Labs &amp; Games</a>
     <a href="request_model.html">Request a Model</a>
     <a href="contact.html">Contact</a>
     <a href="resources.html">For Teachers</a>
@@ -110,7 +122,7 @@
         <p style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-neuro); margin-bottom: 12px;">The Team</p>
         <h2 class="section-title">Meet the founder</h2>
       </div>
-      <div style="display: grid; grid-template-columns: auto 1fr; gap: 50px; align-items: start; max-width: 750px;">
+      <div class="founder">
         <img src="about_image.jpg" alt="Shaun Hafez" style="width: 130px; height: 130px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border-subtle);">
         <div>
           <h3 style="font-size: 1.6rem; margin-bottom: 4px;">Shaun Hafez</h3>

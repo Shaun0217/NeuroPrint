@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neuron Lab | NeuroPrint</title>
+  <meta name="description" content="Fire a simulated neuron built on the Hodgkin-Huxley equations, block its channels, race a signal down an axon with and without myelin, and add up inputs at a synapse.">
+  <link rel="canonical" href="https://neuroprint.info/neuron_lab.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="Neuron Lab | NeuroPrint">
+  <meta property="og:description" content="Fire a simulated neuron built on the Hodgkin-Huxley equations, block its channels, race a signal down an axon with and without myelin, and add up inputs at a synapse.">
+  <meta property="og:url" content="https://neuroprint.info/neuron_lab.html">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="resized_logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="labs.css">
+<style>
+  .bench { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 24px; }
+  .scope { background: var(--bg-navy); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .scope canvas { width: 100%; display: block; border-radius: 4px; }
+  #v { height: 300px; flex: 1.7 1 300px; min-height: 0; } #mem { height: 170px; flex: 1 1 170px; min-height: 0; }
+  .knobs { display: grid; gap: 16px; }
+  .goals { list-style: none; display: grid; gap: 8px; margin-top: 20px; }
+  .goals li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: .95rem; line-height: 1.5; }
+  .goals li::before { content: ""; width: 20px; height: 20px; margin-top: 2px; border: 2px solid var(--border-subtle); border-radius: 4px; background: var(--bg-white); }
+  .goals li.done::before { content: "✓"; background: var(--good); border-color: var(--good); color: #fff; font: 700 14px/16px 'Outfit', sans-serif; text-align: center; }
+  .goals b { font-family: 'Outfit', sans-serif; } .goals span { color: var(--text-muted-light); }
+  .goals li:not(.done) .after { display: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; color: #c4cbd8; font-size: .84rem; padding: 0 4px; }
+  .legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 7px; border-radius: 2px; }
+  #race { width: 100%; height: 230px; display: block; border-radius: 8px; background: var(--bg-navy); }
+  #sum { width: 100%; height: 200px; display: block; border-radius: 4px; }
+  .syn { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+  .syn button { text-align: left; padding: 12px 14px; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-white); cursor: pointer; font: 700 .95rem 'Outfit', sans-serif; color: var(--text-navy); }
+  .syn button small { display: block; font: 400 .84rem 'Inter', sans-serif; color: var(--text-muted-light); }
+  .syn button:active { transform: scale(.98); } .syn .inh { border-left: 4px solid var(--bad); } .syn .exc { border-left: 4px solid var(--accent-neuro); }
+  @media (max-width: 900px) { .bench { grid-template-columns: 1fr; } #v { height: 230px; flex: none; } #mem { flex: none; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo-container"><img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img"><span class="logo-text">NeuroPrint</span></div>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="explore_brain_nav.html">Brain Regions</a>
+      <a href="brain_3d.html">3D Model</a>
+      <a href="games_nav.html" class="active">Labs &amp; Games</a>
+      <a href="request_model.html">Request a Model</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+    </nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
+  </header>
+  <div id="menu-overlay">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="explore_brain_nav.html">Brain Regions</a>
+    <a href="brain_3d.html">3D Model</a>
+    <a href="games_nav.html">Labs &amp; Games</a>
+    <a href="request_model.html">Request a Model</a>
+    <a href="contact.html">Contact</a>
+    <a href="resources.html">For Teachers</a>
+    <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+  </div>
+
+  <main>
+<section class="lab-hero">
+      <a class="lab-back" href="games_nav.html">← Labs &amp; Games</a>
+      <h1>Fire a neuron.</h1>
+      <p>This one runs on the equations that won Hodgkin and Huxley a Nobel Prize. Push it, block its channels, and find out what makes it spike.</p>
+    </section>
+
+    <section class="lab">
+      <div class="bench">
+        <div class="scope">
+          <canvas id="v" role="img" aria-label="Live plot of the voltage inside the neuron over time"></canvas>
+          <div class="legend"><span><i style="background:#ffc24d"></i>Voltage inside the cell</span><span><i style="background:#5b6b8c"></i>Your push</span></div>
+          <canvas id="mem" role="img" aria-label="Cell membrane with sodium and potassium channels opening and closing"></canvas>
+          <div class="legend"><span><i style="background:#2cc3d2"></i>Sodium rushes in</span><span><i style="background:#ef8b6b"></i>Potassium flows out</span></div>
+        </div>
+        <div class="panel">
+          <div class="row" style="margin-bottom: 18px;">
+            <button class="btn btn-primary" id="push">Push once</button>
+            <button class="btn btn-secondary" id="hold" aria-pressed="false">Keep pushing</button>
+          </div>
+          <div class="knobs">
+            <div class="slider"><label for="amp">Push strength</label><output id="amp-o"></output><input type="range" id="amp" min="0" max="30" step="0.5" value="4"></div>
+            <div class="slider"><label for="na">Sodium channels working</label><output id="na-o"></output><input type="range" id="na" min="0" max="100" step="5" value="100"></div>
+            <div class="slider"><label for="k">Potassium channels working</label><output id="k-o"></output><input type="range" id="k" min="0" max="100" step="5" value="100"></div>
+          </div>
+          <ol class="goals" id="goals">
+            <li data-g="threshold"><div><b>Find the threshold.</b> <span>Give a push that fails, then one that fires. <em class="after">All or nothing: there is no half spike.</em></span></div></li>
+            <li data-g="train"><div><b>Make it fire five times in a row.</b> <span><em class="after">A steady push gives a steady rhythm. A stronger one gives a faster rhythm, not taller spikes.</em></span></div></li>
+            <li data-g="refractory"><div><b>Push again too soon.</b> <span>Right after a spike, with the same push. <em class="after">It ignored you. The sodium channels had not reset yet: the refractory period.</em></span></div></li>
+            <li data-g="toxin"><div><b>Silence it.</b> <span>Turn sodium channels most of the way down until a push of 25 or more cannot start a spike. <em class="after">Pufferfish poison works this way.</em></span></div></li>
+            <li data-g="wide"><div><b>Stretch a spike.</b> <span>Turn potassium channels down to a third or less, then push. <em class="after">Without potassium leaving, the voltage is slow to come back down.</em></span></div></li>
+          </ol>
+          <div class="push small muted"><span id="status" aria-live="polite">At rest.</span> <button class="chip" id="reset" style="margin-left: 8px;">Reset</button></div>
+        </div>
+      </div>
+
+      <div class="lab-block">
+        <h2>Race: bare axon against myelinated axon</h2>
+        <p>Two signals start together. One axon is bare. The other is wrapped in myelin, so its signal jumps from gap to gap. Time is slowed down five times.</p>
+        <canvas id="race" role="img" aria-label="Two axons with a signal travelling along each"></canvas>
+        <div class="lab-cols" style="margin-top: 20px; align-items: end;">
+          <div class="slider"><label for="len">Length of the axon</label><output id="len-o"></output><input type="range" id="len" min="0.1" max="2" step="0.1" value="1"><small id="len-n"></small></div>
+          <div class="slider"><label for="my">Myelin intact</label><output id="my-o"></output><input type="range" id="my" min="0" max="100" step="5" value="100"><small id="my-n"></small></div>
+          <div><button class="btn btn-primary" id="go">Start the race</button></div>
+        </div>
+        <div id="race-out" aria-live="polite" style="margin-top: 18px;"></div>
+      </div>
+
+      <div class="lab-block">
+        <h2>Will it fire? Adding up inputs</h2>
+        <p>A neuron listens to thousands of others at once. Each input nudges the voltage a little, then fades. Tap inputs quickly, or several at a time, and try to reach threshold. Then try it with the inhibitory input in the mix.</p>
+        <div class="scope"><canvas id="sum" role="img" aria-label="Voltage of the receiving neuron as inputs arrive"></canvas></div>
+        <div class="syn" id="syn">
+          <button class="exc" data-w="5">Input A<small>Excitatory, +5 mV</small></button>
+          <button class="exc" data-w="5">Input B<small>Excitatory, +5 mV</small></button>
+          <button class="exc" data-w="8">Input C<small>Excitatory, +8 mV</small></button>
+          <button class="inh" data-w="-8">Input D<small>Inhibitory, −8 mV</small></button>
+        </div>
+        <p id="sum-out" class="small" aria-live="polite" style="margin-top: 14px; min-height: 3.2em;">Nothing yet. One input alone is not enough.</p>
+      </div>
+
+      <div class="lab-block lab-cols">
+        <div><h3>Where the model comes from</h3><p>The top simulation solves the equations from <a href="https://doi.org/10.1113/jphysiol.1952.sp004764" target="_blank" rel="noopener">Hodgkin &amp; Huxley, 1952</a>, measured in the giant axon of the squid. Human neurons have more kinds of channels, but the principle is the same.</p></div>
+        <div><h3>What we simplified</h3><p>The race uses round numbers: 1 m/s for a bare axon and 60 m/s for a myelinated one. Real speeds vary with thickness. The summation model uses fixed step sizes.</p></div>
+        <div><h3>Try it without a screen</h3><p>Lab D in the <a href="resources.html">Teacher Guide</a> turns your class into a chain of neurons, with a myelinated round.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85rem;">
+        <span>&copy; 2026 NeuroPrint. All rights reserved.</span>
+        <span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+<script src="np-progress.js"></script>
+  <script>
+(function () {
+  const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fit(c) { const d = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return [g, w, h]; }
+  const font = (s, w = 500) => `${w} ${s}px Inter, sans-serif`;
+
+  /* ================= 1. Hodgkin-Huxley ================= */
+  const vtrap = (x, y) => (Math.abs(x / y) < 1e-6 ? y * (1 - x / y / 2) : x / (Math.exp(x / y) - 1));
+  function HH() {
+    const s = { V: -65, m: .0529, h: .5961, n: .3177, gNa: 120, gK: 36 };
+    s.step = (dt, I) => {
+      const u = s.V + 65;
+      const am = .1 * vtrap(25 - u, 10), bm = 4 * Math.exp(-u / 18), ah = .07 * Math.exp(-u / 20), bh = 1 / (Math.exp((30 - u) / 10) + 1), an = .01 * vtrap(10 - u, 10), bn = .125 * Math.exp(-u / 80);
+      s.m += dt * (am * (1 - s.m) - bm * s.m); s.h += dt * (ah * (1 - s.h) - bh * s.h); s.n += dt * (an * (1 - s.n) - bn * s.n);
+      s.oNa = s.m ** 3 * s.h; s.oK = s.n ** 4;
+      s.iNa = s.gNa * s.oNa * (s.V - 50); s.iK = s.gK * s.oK * (s.V + 77);
+      s.V += dt * (I - s.iNa - s.iK - .3 * (s.V + 54.387));
+    };
+    return s;
+  }
+  const cell = HH(), DT = .01, WIN = 60, SPEED = 11;            // ms per step, ms on screen, ms simulated per real second
+  let t = 0, trace = [], pulseUntil = -1, pulseAmp = 0, holding = false, up = false, upAt = 0, spikes = [], pushes = [], acc = 0;
+  const amp = () => +$('amp').value;
+  for (let i = 0; i < 3000; i++) cell.step(DT, 0);
+  const done = {};
+  function goal(g) { if (done[g]) return; done[g] = 1; document.querySelector(`[data-g="${g}"]`).classList.add('done'); if (Object.keys(done).length >= 3) NPPassport.finish('neuron'); }
+  function labels() { $('amp-o').textContent = amp(); $('na-o').textContent = $('na').value + '%'; $('k-o').textContent = $('k').value + '%'; cell.gNa = 120 * $('na').value / 100; cell.gK = 36 * $('k').value / 100; }
+  ['amp', 'na', 'k'].forEach(i => $(i).addEventListener('input', labels)); labels();
+  $('push').addEventListener('click', () => { if (t < pulseUntil) return; pulseUntil = t + 1; pulseAmp = amp(); pushes.push({ t, a: amp(), fired: false, judged: false, since: spikes.length ? t - spikes[spikes.length - 1] : 1e9, na: +$('na').value }); });
+  $('hold').addEventListener('click', () => { holding = !holding; $('hold').setAttribute('aria-pressed', String(holding)); $('hold').textContent = holding ? 'Stop pushing' : 'Keep pushing'; spikes = []; });
+  $('reset').addEventListener('click', () => { $('amp').value = 4; $('na').value = $('k').value = 100; if (holding) $('hold').click(); labels(); Object.assign(cell, { V: -65, m: .0529, h: .5961, n: .3177 }); trace = []; spikes = []; pushes = []; $('status').textContent = 'At rest.'; });
+  function sim(ms) {
+    acc += ms; let k = 0;
+    while (acc >= DT) {
+      acc -= DT; t += DT; const I = (t < pulseUntil ? pulseAmp : 0) + (holding ? amp() : 0);
+      cell.step(DT, I);
+      if (!up && cell.V > 0) { up = true; upAt = t; spikes.push(t); const p = pushes[pushes.length - 1]; if (p && t - p.t < 12) p.fired = true; $('status').textContent = 'Spike.'; if (holding && spikes.length >= 5) goal('train'); }
+      if (up && cell.V < -20) { up = false; if (t - upAt > 1.9 && +$('k').value < 100) goal('wide'); }
+      if (++k % 12 === 0) trace.push([t, cell.V, I]);
+    }
+    while (trace.length && trace[0][0] < t - WIN) trace.shift();
+    for (const p of pushes) if (!p.judged && (p.fired || t - p.t > 9)) {
+      p.judged = true;
+      if (!p.fired && !holding) {
+        $('status').textContent = p.since < 14 ? 'Too soon. No spike.' : 'Not enough. No spike.';
+        if (p.since < 14 && p.a >= 7 && p.na === 100) goal('refractory');
+        if (p.a >= 25 && p.na < 100 && p.since > 14) goal('toxin');
+      }
+      const j = pushes.filter(q => q.judged && q.na === 100 && q.since > 14);
+      if (j.some(q => q.fired) && j.some(q => !q.fired && q.a > 0)) goal('threshold');
+    }
+    if (pushes.length > 30) pushes.splice(0, 15);
+  }
+  function drawV() {
+    const [g, w, h] = fit($('v')); g.clearRect(0, 0, w, h);
+    const L = 62, R = w - 10, T = 14, B = h - 26, X = q => L + (q - (t - WIN)) / WIN * (R - L), Y = v => B - (v + 90) / 145 * (B - T);
+    g.font = font(12); g.textAlign = 'right'; g.textBaseline = 'middle';
+    for (const v of [50, 0, -50, -65]) { g.strokeStyle = v === -65 ? 'rgba(255,255,255,.26)' : 'rgba(255,255,255,.09)'; g.setLineDash(v === -65 ? [4, 5] : []); g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(R, Y(v)); g.stroke(); g.fillStyle = '#a5aebf'; if (v !== -50) g.fillText((v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + ' mV', L - 6, Y(v)); }
+    g.setLineDash([]); g.textAlign = 'left'; g.fillText('rest', L + 6, Y(-65) + 11);
+    g.fillStyle = 'rgba(120,140,180,.55)'; for (const p of trace) if (p[2] > 0) g.fillRect(X(p[0]), B + 4, 1.4, 6);
+    g.strokeStyle = '#ffc24d'; g.lineWidth = 2.4; g.lineJoin = 'round'; g.beginPath(); trace.forEach((p, i) => (i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])))); g.stroke();
+    if (trace.length) { g.fillStyle = '#ffe3a8'; g.beginPath(); g.arc(X(t), Y(cell.V), 4.5, 0, 7); g.fill(); }
+    g.lineWidth = 1; g.fillStyle = '#a5aebf'; g.textAlign = 'right'; g.fillText(`${WIN} ms shown, slowed about ${Math.round(1000 / SPEED)} times`, R, h - 6);
+  }
+  const ions = [];
+  function drawM(dt) {
+    const [g, w, h] = fit($('mem')); g.clearRect(0, 0, w, h);
+    const y = h * .5, N = Math.max(8, Math.floor(w / 62)), gap = w / N, th = 26;
+    g.fillStyle = 'rgba(217,190,184,.24)'; g.fillRect(0, y - th / 2, w, th);
+    g.fillStyle = 'rgba(217,190,184,.6)'; for (let x = 5; x < w; x += 10) { g.beginPath(); g.arc(x, y - th / 2, 3.4, 0, 7); g.arc(x, y + th / 2, 3.4, 0, 7); g.fill(); }
+    g.font = font(12); g.fillStyle = '#a5aebf'; g.textAlign = 'left'; g.fillText('Outside the cell', 6, 14); g.fillText('Inside the cell', 6, h - 8);
+    for (let i = 0; i < N; i++) {
+      const na = i % 2 === 0, x = gap * (i + .5), idx = Math.floor(i / 2), tot = Math.ceil(N / 2);
+      const works = idx < Math.round(tot * (na ? $('na').value : $('k').value) / 100), o = works ? Math.min(1, na ? cell.oNa * 3.6 : cell.oK * 2.6) : 0, col = na ? '#2cc3d2' : '#ef8b6b';
+      g.globalAlpha = works ? 1 : .3; g.fillStyle = col; const s = 2 + o * 8;
+      g.beginPath(); g.roundRect(x - s - 7, y - th / 2 - 5, 7, th + 10, 3); g.roundRect(x + s, y - th / 2 - 5, 7, th + 10, 3); g.fill();
+      if (!works) { g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(x - 9, y - 9); g.lineTo(x + 9, y + 9); g.moveTo(x + 9, y - 9); g.lineTo(x - 9, y + 9); g.stroke(); }
+      g.globalAlpha = 1;
+      if (!calm && o > .07 && Math.random() < o * dt / 26 && ions.length < 260) ions.push({ x: x + (Math.random() - .5) * s, y: na ? y - 44 - Math.random() * 14 : y + 44 + Math.random() * 14, v: na ? 1 : -1, c: col, a: 0 });
+    }
+    for (let i = ions.length - 1; i >= 0; i--) { const p = ions[i]; p.a += dt; p.y += p.v * dt * .11; if (Math.abs(p.y - y) > 16) p.x += Math.sin(p.a / 90 + i) * .5; const al = Math.min(1, p.a / 150) * Math.max(0, 1 - Math.max(0, p.a - 550) / 350); if (al <= 0 && p.a > 200) { ions.splice(i, 1); continue; } g.globalAlpha = al; g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, 3.2, 0, 7); g.fill(); }
+    g.globalAlpha = 1;
+  }
+
+  /* ================= 2. Myelin race ================= */
+  let race = null;
+  const speedM = () => { const f = $('my').value / 100; return f === 0 ? 1 : f < .35 ? 0 : 1 + 59 * Math.pow(f, 1.6); };
+  function raceLabels() {
+    const L = +$('len').value, f = +$('my').value;
+    $('len-o').textContent = L.toFixed(1) + ' m'; $('my-o').textContent = f + '%';
+    $('len-n').textContent = L <= .2 ? 'About the distance across your brain.' : L <= .7 ? 'About elbow to spine.' : L <= 1.2 ? 'About your lower back to your big toe.' : 'Longer than in people. Try a giraffe’s leg.';
+    $('my-n').textContent = f === 100 ? 'Healthy.' : f >= 35 ? 'Patchy, as in multiple sclerosis. The signal slows.' : f > 0 ? 'Too patchy. The signal dies before the next gap.' : 'No myelin, and channels spread along the whole axon.';
+  }
+  ['len', 'my'].forEach(i => $(i).addEventListener('input', () => { raceLabels(); race = null; $('race-out').innerHTML = ''; })); raceLabels();
+  $('go').addEventListener('click', () => { race = { t: 0, L: +$('len').value, v: speedM(), said: false }; $('race-out').innerHTML = ''; });
+  const ms = x => (x >= 1000 ? (x / 1000).toFixed(1) + ' s' : x < 10 ? x.toFixed(1) + ' ms' : Math.round(x) + ' ms');
+  function drawRace(dt) {
+    const [g, w, h] = fit($('race')); g.clearRect(0, 0, w, h); const x0 = 70, x1 = w - 46, f = $('my').value / 100;
+    if (race) { race.t += dt / 1000 / 5; if (!race.said && race.t > race.L / 1) { race.said = true; const a = race.L * 1000, b = race.L / race.v * 1000; $('race-out').innerHTML = `<div class="verdict"><strong>Bare axon: ${ms(a)}. ${race.v ? 'Myelinated axon: ' + ms(b) + '.' : 'Damaged axon: the signal never arrived.'}</strong><p>${race.v > 1 ? `The myelinated signal was ${Math.round(race.v)} times faster.` : race.v ? 'Without myelin there is no advantage.' : 'When myelin is badly damaged, a signal can fail completely. That is why symptoms in multiple sclerosis can include numbness and weakness.'}</p></div>`; } }
+    [[h * .3, 1, 'Bare'], [h * .74, race ? race.v : speedM(), 'Myelinated']].forEach(([y, v, name], row) => {
+      g.fillStyle = '#d9beb8'; g.beginPath(); g.arc(40, y, 17, 0, 7); g.fill(); g.fillRect(40, y - 3, x1 - 40, 6);
+      for (const a of [-1, 0, 1]) { g.strokeStyle = '#d9beb8'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(x1, y); g.lineTo(x1 + 18, y + a * 14); g.stroke(); g.beginPath(); g.moveTo(30, y); g.lineTo(12, y + a * 20); g.stroke(); }
+      const n = Math.max(5, Math.round((x1 - x0) / 74)), seg = (x1 - x0) / n;
+      if (row) for (let i = 0; i < n; i++) { const keep = f >= .999 || ((i * 7919) % 97) / 97 < f; g.fillStyle = `rgba(244,236,214,${keep ? .95 : .13})`; g.beginPath(); g.roundRect(x0 + i * seg + 4, y - 11, seg - 8, 22, 9); g.fill(); }
+      g.font = font(13, 600); g.fillStyle = '#e6eaf2'; g.textAlign = 'left'; g.fillText(name, 66, y - 26);
+      if (race) {
+        const lim = v ? 1 : .28, p = Math.min(lim, race.t * (v || 40) / race.L); let x = x0 + p * (x1 - x0);
+        if (row && v > 1) x = x0 + Math.min(n, Math.floor(p * n)) * seg;
+        const dead = !v && p >= lim, q = g.createRadialGradient(x, y, 0, x, y, 26); q.addColorStop(0, dead ? 'rgba(179,83,63,.9)' : 'rgba(255,214,130,1)'); q.addColorStop(1, 'rgba(255,190,70,0)'); g.fillStyle = q; g.beginPath(); g.arc(x, y, 26, 0, 7); g.fill();
+        g.fillStyle = '#ffe3a8'; g.textAlign = 'right'; g.fillText(dead ? 'signal lost' : p >= 1 ? 'arrived at ' + ms(race.L / v * 1000) : ms(race.t * 1000), x1 + 10, y - 26);
+      }
+    });
+  }
+
+  /* ================= 3. Summation ================= */
+  let sv = -70, st = 0, str = [], fired = 0, flash = 0, sSpike = 0, lastIn = [];
+  const REST = -70, THR = -55, TAU = 900;                       // decay in real milliseconds, slowed for playing
+  $('syn').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || sSpike > 0) return; const w = +b.dataset.w; sv = Math.max(-85, sv + w);
+    lastIn.push({ t: st, w, id: b.textContent[6] }); lastIn = lastIn.filter(i => st - i.t < 1500);
+    if (sv >= THR) { sSpike = 260; fired++; const ids = new Set(lastIn.map(i => i.id)), inh = lastIn.some(i => i.w < 0); $('sum-out').textContent = `Fired. ${ids.size > 1 ? 'Inputs from different places added together: spatial summation.' : 'One input fired so fast that its nudges piled up: temporal summation.'}${inh ? ' It got there in spite of the inhibitory input.' : ''}`; }
+    else $('sum-out').textContent = w < 0 ? 'Inhibited. The voltage moved away from threshold.' : `${Math.ceil(THR - sv)} mV short of threshold, and fading.`;
+  });
+  function drawSum(dt) {
+    st += dt; if (sSpike > 0) { sSpike -= dt; if (sSpike <= 0) { sv = -78; lastIn = []; } } else sv += (REST - sv) * (1 - Math.exp(-dt / TAU));
+    const shown = sSpike > 0 ? (sSpike > 150 ? 35 : -40) : sv; str.push([st, shown]); while (str[0][0] < st - 7000) str.shift();
+    const [g, w, h] = fit($('sum')); g.clearRect(0, 0, w, h); const L = 48, R = w - 12, Y = v => h - 16 - (v + 88) / 132 * (h - 30), X = q => L + (q - st + 7000) / 7000 * (R - L);
+    g.font = font(12); g.textBaseline = 'middle';
+    [[THR, 'threshold −55 mV', '#ef8b6b'], [REST, 'rest −70 mV', '#a5aebf']].forEach(([v, s, c]) => { g.strokeStyle = c; g.globalAlpha = .6; g.setLineDash([5, 5]); g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(R, Y(v)); g.stroke(); g.globalAlpha = 1; g.setLineDash([]); g.fillStyle = c; g.textAlign = 'left'; g.fillText(s, L + 6, Y(v) + (v === THR ? -10 : 12)); });
+    g.strokeStyle = '#ffc24d'; g.lineWidth = 2.4; g.lineJoin = 'round'; g.beginPath(); str.forEach((p, i) => (i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])))); g.stroke(); g.lineWidth = 1;
+  }
+
+  /* ---------- run only what is on screen ---------- */
+  const vis = {}; const io = new IntersectionObserver(es => es.forEach(e => { vis[e.target.id] = e.isIntersecting; })); ['v', 'mem', 'race', 'sum'].forEach(i => io.observe($(i)));
+  let last = performance.now();
+  (function loop(now) { const dt = Math.min(50, now - last); last = now; if (!document.hidden) { if (vis.v || vis.mem) { sim(dt / 1000 * SPEED); drawV(); drawM(dt); } if (vis.race) drawRace(dt); if (vis.sum) drawSum(dt); } requestAnimationFrame(loop); })(last);
+  window.__neuron = { cell, HH };
+})();
+  </script>
+</body>
+</html>

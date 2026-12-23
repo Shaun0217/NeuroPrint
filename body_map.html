@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Body Map | NeuroPrint</title>
+  <meta name="description" content="Touch a body part and see where it lands on the brain. Stretch the body to match the space each part takes up in the cortex, then test your own skin with a paperclip.">
+  <link rel="canonical" href="https://neuroprint.info/body_map.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="Body Map | NeuroPrint">
+  <meta property="og:description" content="Touch a body part and see where it lands on the brain. Stretch the body to match the space each part takes up in the cortex, then test your own skin with a paperclip.">
+  <meta property="og:url" content="https://neuroprint.info/body_map.html">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="resized_logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="labs.css">
+  <script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+  } }
+  </script>
+<style>
+  #stage { scroll-margin-top: 90px; }
+  #fig { width: 100%; height: 400px; display: block; touch-action: manipulation; }
+  #fig [data-part] { cursor: pointer; }
+  #fig .out { stroke: #8d6c67; fill: none; stroke-linecap: round; stroke-linejoin: round; } #fig .in { stroke: #e6cfca; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  #fig .fil { fill: #e6cfca; stroke: #8d6c67; stroke-width: 2; stroke-linejoin: round; } #fig .lip { fill: #c98a86; stroke: #8d6c67; stroke-width: 1.5; } #fig .ton { fill: #e59a94; stroke: #a05c58; stroke-width: 1.2; } #fig .eye { fill: #0c1222; pointer-events: none; }
+  #fig [data-part]:hover .in { stroke: #f0ddd9; } #fig [data-part]:hover .fil { fill: #f0ddd9; }
+  #fig .sel .in { stroke: #e9b44c; } #fig .sel .fil, #fig .sel .lip, #fig .sel .ton { fill: #e9b44c; }
+  #fig .hit { fill: transparent; stroke: none; }
+  .fig-sides { display: flex; justify-content: space-between; font-size: .84rem; color: var(--text-muted-light); margin: 2px 0 10px; }
+  .parts { display: flex; flex-wrap: wrap; gap: 6px; } .parts .chip { padding: 6px 11px; min-height: 38px; font-size: .84rem; }
+  #say { min-height: 6.4em; margin-top: 14px; }
+  .mm { display: grid; gap: 14px; max-width: 760px; }
+  .mm div { display: grid; grid-template-columns: 130px 84px 1fr; gap: 14px; align-items: center; }
+  .mm label { font: 700 .98rem 'Outfit', sans-serif; color: var(--text-navy); } .mm input { width: 84px; padding: 9px 10px; font: 600 1rem 'Inter', sans-serif; border: 1px solid #cfc8bf; border-radius: 6px; background: var(--bg-white); }
+  .mm .b { height: 22px; background: var(--border-subtle); border-radius: 3px; overflow: hidden; } .mm .b i { display: block; height: 100%; width: 0; background: var(--accent-neuro); transition: width .3s ease; }
+  .todo { padding-left: 1.2em; display: grid; gap: 8px; max-width: 66ch; margin-bottom: 26px; color: var(--text-muted-light); line-height: 1.65; }
+  @media (max-width: 600px) { .mm div { grid-template-columns: 92px 76px 1fr; gap: 10px; } .mm input { width: 76px; } #fig { height: 360px; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo-container"><img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img"><span class="logo-text">NeuroPrint</span></div>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="explore_brain_nav.html">Brain Regions</a>
+      <a href="brain_3d.html">3D Model</a>
+      <a href="games_nav.html" class="active">Labs &amp; Games</a>
+      <a href="request_model.html">Request a Model</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+    </nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
+  </header>
+  <div id="menu-overlay">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="explore_brain_nav.html">Brain Regions</a>
+    <a href="brain_3d.html">3D Model</a>
+    <a href="games_nav.html">Labs &amp; Games</a>
+    <a href="request_model.html">Request a Model</a>
+    <a href="contact.html">Contact</a>
+    <a href="resources.html">For Teachers</a>
+    <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+  </div>
+
+  <main>
+<section class="lab-hero">
+      <a class="lab-back" href="games_nav.html">← Labs &amp; Games</a>
+      <h1>Your body, drawn by your brain.</h1>
+      <p>Two strips of cortex hold a map of your whole body: one for moving, one for feeling. Tap a body part to find it on the brain, or tap a strip to find the body part.</p>
+    </section>
+
+    <section class="lab">
+      <div class="lab-split">
+        <div id="stage"><div class="stage-hint">Drag to turn, tap the lit strip</div><div class="stage-tools"><button id="top">From above</button><button id="lft">Left side</button><button id="rgt">Right side</button></div></div>
+        <div class="panel">
+          <div class="seg" id="mode" style="align-self: start; margin-bottom: 10px;"><button data-m="somatosensory" aria-pressed="true">Feeling</button><button data-m="motor" aria-pressed="false">Moving</button></div>
+          <svg id="fig" role="img" aria-label="A person facing you. Each body part can be chosen here or with the buttons below."></svg>
+          <div class="fig-sides"><span>Their right</span><span>Their left</span></div>
+          <div class="slider"><label for="mo">Stretch the body</label><output id="mo-o"></output><input type="range" id="mo" min="0" max="100" value="0"><small>Slide right to size each part by the space it gets in the brain.</small></div>
+          <div id="say" aria-live="polite"></div>
+          <details class="small"><summary style="cursor: pointer; font-weight: 600; margin-bottom: 8px;">Choose with buttons</summary><div class="parts" id="parts"></div></details>
+          <div class="push row"><button class="btn btn-primary btn-small" id="quiz">Quiz me on six spots</button><span id="score" class="small muted"></span></div>
+        </div>
+      </div>
+
+      <div class="lab-block">
+        <h2>Measure your own map</h2>
+        <p>Skin that gets a lot of brain can tell two close points apart. Skin that gets little cannot. You need a paperclip, a ruler and a partner.</p>
+        <ol class="todo">
+          <li>Bend the paperclip into a U with two blunt tips. Your partner closes their eyes.</li>
+          <li>Touch both tips to the skin at the same moment, gently. Ask: one point or two? Slip in some single touches to keep it honest.</li>
+          <li>Start wide and move the tips closer. Write down the smallest gap that still feels like two.</li>
+        </ol>
+        <div class="mm" id="mm"></div>
+        <p id="mm-out" class="small" aria-live="polite" style="margin: 18px 0 14px; max-width: 66ch;">Fill in at least two places to compare them.</p>
+        <button class="btn btn-secondary btn-small" id="copy">Copy my results</button>
+      </div>
+
+      <div class="lab-block lab-cols">
+        <div><h3>Why the hands are huge</h3><p>The map is sized by how much detail a part needs, not by how big it is. Fingertips and lips are packed with touch sensors and need fine control, so they get far more cortex than your whole back.</p></div>
+        <div><h3>What scientists expect you to find</h3><p>A study that tested eleven places on the body found the finest touch at the fingertips. The palm was coarser, and the forearm and shoulder coarser again (<a href="https://doi.org/10.1002/ana.24179" target="_blank" rel="noopener">Mancini and others, 2014</a>).</p></div>
+        <div><h3>The movement map got an update</h3><p>Textbooks show one unbroken figure. In 2023, detailed scans found gaps between the foot, hand and mouth areas. The spots in the gaps seem to help plan and coordinate the whole body (<a href="https://doi.org/10.1038/s41586-023-05964-2" target="_blank" rel="noopener">Gordon and others, 2023</a>).</p></div>
+      </div>
+      <p class="lab-note" style="margin-top: 40px;">What we simplified: the stretched body is a drawing, not a measurement, and the dots show the usual order along each strip. The exact spots differ from person to person.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85rem;">
+        <span>&copy; 2026 NeuroPrint. All rights reserved.</span>
+        <span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+<script src="np-progress.js"></script>
+  <script type="module">
+import { THREE, createBrain } from './brain-engine.js';
+const $ = id => document.getElementById(id), AMBER = 0xe9b44c;
+const PARTS = {
+  foot: { n: 'Foot', s: 1, somatosensory: 'It sits at the very top and down in the gap between the two halves.', motor: 'Wiggling your toes starts at the very top, down in the gap between the halves.' },
+  leg: { n: 'Leg', s: 1, somatosensory: 'A long leg, but a small patch. You rarely need fine touch on your shin.', motor: 'Big muscles, simple commands, small patch.' },
+  trunk: { n: 'Trunk', s: 0, somatosensory: 'Your whole back and belly share a small area near the top.', motor: 'Holding yourself upright takes little of this strip. Other pathways handle most of it.' },
+  arm: { n: 'Arm', s: 1, somatosensory: 'It comes just before the hand, but gets much less room.', motor: 'Reaching starts here. The careful part, the grip, is next door.' },
+  hand: { n: 'Hand', s: 1, somatosensory: 'One of the largest areas on the map. Each fingertip has its own patch.', motor: 'One of the largest areas on the map. It is why you can thread a needle.' },
+  face: { n: 'Face', s: 0, somatosensory: 'Below the hand, on the side of the brain.', motor: 'Small muscles, many of them. Every expression you make is planned here.' },
+  lips: { n: 'Lips', s: 0, somatosensory: 'Tiny on you, giant on the map. That is why babies explore with their mouths.', motor: 'Lips need split-second control for speech.' },
+  tongue: { n: 'Tongue', s: 0, somatosensory: 'At the bottom end of the strip. It can find a single hair in your food.', motor: 'At the bottom end of the strip. Speech needs it to move fast and land exactly.' }
+};
+const AT = {
+  motor: { L: { foot: [2.4, 78, 32.2], leg: [-2.6, 92, 39.6], trunk: [-10.5, 93.9, 41.4], arm: [-23.2, 88.4, 39.4], hand: [-41.7, 78.8, 32.6], face: [-53.6, 64.8, 5.4], lips: [-54.8, 60, 2.2], tongue: [-55.7, 53.3, -7.5] },
+           R: { foot: [.9, 78, 37.7], leg: [7, 93, 41.5], trunk: [15, 93, 41.8], arm: [28.4, 88.9, 41.3], hand: [49.1, 77.3, 25.7], face: [58.5, 63, 5], lips: [60, 56, 3.6], tongue: [61.9, 42.9, 3.4] } },
+  somatosensory: { L: { foot: [1.8, 80, 54.1], leg: [-2.4, 88.4, 48.6], trunk: [-9, 88.4, 54], arm: [-20.8, 87.3, 47.8], hand: [-45.3, 77.1, 31.1], face: [-54.8, 66.7, 17.3], lips: [-55.9, 58.6, 5.2], tongue: [-58.6, 45.9, -.9] },
+           R: { foot: [-.9, 78, 52.3], leg: [3, 85, 51.4], trunk: [14, 84, 50.6], arm: [38.5, 74.5, 46.2], hand: [55.9, 70, 35.5], face: [62.3, 60, 19], lips: [63.6, 53, 15.6], tongue: [65.1, 38.7, 12.7] } }
+};
+let mode = 'somatosensory', sel = null, brain = null, quiz = null;
+
+/* ---------- the figure: one drawing, stretched by a single number ---------- */
+const lerp = (a, b, t) => a + (b - a) * t;
+function drawFigure() {
+  const t = $('mo').value / 100, m = mode === 'motor' ? 1 : 0, L = (a, b, c) => lerp(a, m && c !== undefined ? c : b, t);
+  const hr = L(25, 37, 34), tw = L(58, 34, 32), th = L(112, 56, 52), at = L(17, 11), a1 = L(62, 34), a2 = L(56, 32), hs = L(1, 3.5, 3.9), lt = L(25, 12), l1 = L(150, 62), fs = L(1, 1.75, 1.5), ls = L(1, 3.4, 3), ts = L(.9, 2.5, 2.4), an = L(16, 58) * Math.PI / 180;
+  const isSel = (p, s) => sel && sel.part === p && (!PARTS[p].s || sel.side === s) ? ' class="sel"' : '';
+  const g = (p, s, body) => `<g data-part="${p}" data-side="${s}"${isSel(p, s)}>${body}</g>`;
+  const line = (d, w) => `<path class="out" stroke-width="${w + 4}" d="${d}"/><path class="in" stroke-width="${w}" d="${d}"/>`;
+  const hand = () => { const f = [[-7, 13, -11, 26], [-2.4, 15, -4, 31], [2.4, 15, 3, 31], [7, 13, 10, 26], [-8, 5, -17, 12]].map(([a, b, c, d]) => `M${a} ${b}L${c} ${d}`).join(''); return `<path class="out" stroke-width="6.4" d="${f}"/><rect class="fil" x="-9.500" y="-2" width="19" height="19" rx="6" stroke-width="1.3"/><path class="in" stroke-width="4.8" d="${f}"/><rect class="hit" x="-20" y="-6" width="40" height="42"/>`; };
+  let s = '';
+  for (const [side, k] of [['R', -1], ['L', 1]]) {                      // they face you, so their right is on your left
+    const hx = k * tw * .24, ax = k * (tw * .24 + L(10, 14)), ay = th + l1;
+    s += g('foot', side, `<g transform="translate(${ax} ${ay}) scale(${k * fs} ${fs})"><path class="fil" d="M-8-6C-9 4-10 12-6 15h22c6 0 6-7 1-9C10 3 8-1 8-6z"/><path class="out" stroke-width="1.200" d="M12 14v-4M8 14v-4M16 13v-3"/><rect class="hit" x="-12" y="-6" width="36" height="26"/></g>`);
+    s += g('leg', side, line(`M${hx} ${th - 6}L${ax} ${ay - 4}`, lt));
+    const sx = k * (tw / 2 - 2), ex = sx + k * Math.sin(an) * a1, ey = 14 + Math.cos(an) * a1, a = an * L(.7, 1.25), wx = ex + k * Math.sin(a) * a2, wy = ey + Math.cos(a) * a2;
+    s += g('arm', side, line(`M${sx} 14Q${ex} ${ey} ${wx} ${wy}`, at));
+    s += g('hand', side, `<g transform="translate(${wx} ${wy}) rotate(${-k * a * 180 / Math.PI}) scale(${k * hs * (k)} ${hs}) scale(${-k} 1)">${hand()}</g>`);
+  }
+  s += g('trunk', 'M', `<path class="fil" d="M${-tw / 2} 12Q${-tw / 2} 0 ${-tw / 2 + 14} -2L${-6} -8H6L${tw / 2 - 14} -2Q${tw / 2} 0 ${tw / 2} 12L${tw * .43} ${th}Q0 ${th + 10} ${-tw * .43} ${th}Z"/>`);
+  const cy = -12 - hr * 1.12;
+  s += g('face', 'M', `<ellipse class="fil" cx="${-hr * .98}" cy="${cy}" rx="${hr * .18}" ry="${hr * .28}"/><ellipse class="fil" cx="${hr * .98}" cy="${cy}" rx="${hr * .18}" ry="${hr * .28}"/><ellipse class="fil" cx="0" cy="${cy}" rx="${hr}" ry="${hr * 1.2}"/><path class="out" stroke-width="2" d="M0 ${cy - hr * .12}q${-hr * .16} ${hr * .26} ${hr * .06} ${hr * .3}"/><circle class="eye" cx="${-hr * .36}" cy="${cy - hr * .22}" r="${hr * .09}"/><circle class="eye" cx="${hr * .36}" cy="${cy - hr * .22}" r="${hr * .09}"/>`);
+  s += `<g transform="translate(0 ${cy + hr * .62})">` + g('tongue', 'M', `<path class="ton" transform="scale(${ts})" d="M-4.500 1C-5 8-3 11 0 11S5 8 4.500 1z"/>`) + g('lips', 'M', `<path class="lip" transform="scale(${ls})" d="M-8 0C-5-3-2-3.500 0-2 2-3.500 5-3 8 0 5 3.500-5 3.500-8 0zM-7 0H7" stroke-width="${1.6 / ls}"/><rect class="hit" x="${-9 * ls}" y="${-4 * ls}" width="${18 * ls}" height="${8 * ls}"/>`) + '</g>';
+  const f = $('fig'); f.innerHTML = `<g id="man">${s}</g>`; const b = f.firstChild.getBBox(); f.setAttribute('viewBox', `${b.x - 8} ${b.y - 8} ${b.width + 16} ${b.height + 16}`);
+  $('mo-o').textContent = t === 0 ? 'Real body' : t === 1 ? 'Brain’s version' : Math.round(t * 100) + '%';
+}
+$('mo').addEventListener('input', drawFigure);
+
+/* ---------- brain dots ---------- */
+let dots = {}, tags = [];
+function buildDots() {
+  const geo = new THREE.SphereGeometry(1, 20, 14);
+  for (const s of ['L', 'R']) for (const p in PARTS) { const deep = p === 'foot', m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthTest: !deep })); m.renderOrder = 20; brain.scene.add(m); dots[s + p] = m; }
+  placeDots();
+}
+const lit = (p, s) => !!sel && sel.part === p && (!PARTS[p].s || s === (sel.side === 'L' ? 'R' : 'L'));
+function placeDots() {
+  if (!brain) return;
+  tags.forEach(brain.removeLabel); tags = [];
+  for (const s of ['L', 'R']) for (const p in PARTS) {
+    const v = AT[mode][s][p], m = dots[s + p], on = lit(p, s), d = new THREE.Vector3(v[0], v[1] - 30, v[2] - 20).normalize();
+    m.position.set(...v).addScaledVector(d, on ? 2.2 : 1.2); m.scale.setScalar(on ? 5 : 1.9); m.material.color.set(on ? AMBER : 0xffffff); m.material.opacity = on ? 1 : .8; m.visible = on || !sel || !PARTS[sel.part].s || s !== sel.side;
+    if (on && !quiz) { const el = document.createElement('div'); el.className = 'brain-tag'; el.textContent = PARTS[p].n; tags.push(brain.addLabel(el, [v[0] + d.x * 15, v[1] + d.y * 15, v[2] + d.z * 15])); }
+  }
+  const sides = !sel || !PARTS[sel.part].s ? ['L', 'R'] : [sel.side === 'L' ? 'R' : 'L'];
+  brain.highlight(sides.map(s => ({ id: mode, side: s })), { dim: true });
+}
+function aim() {
+  if (!brain || !sel) return;
+  if (!PARTS[sel.part].s) return brain.flyTo(sel.part === 'trunk' ? [-.05, 1, .12] : [-.9, .5, -.05], { ms: 900 });
+  const s = sel.side === 'L' ? 1 : -1; brain.flyTo(sel.part === 'foot' || sel.part === 'leg' ? [s * .3, 1, .2] : [s * .8, .75, .1], { ms: 900 });
+}
+const text = (h, b, c = '') => { $('say').innerHTML = `<div class="verdict ${c}"><strong>${h}</strong><p>${b}</p></div>`; };
+function choose(part, side, { fly = true } = {}) {
+  sel = { part, side: PARTS[part].s ? (side === 'M' ? 'L' : side) : 'M' };
+  drawFigure(); placeDots(); if (fly) aim();
+  const P = PARTS[part]; text(P.s ? `${sel.side === 'L' ? 'Left' : 'Right'} ${P.n.toLowerCase()}, ${sel.side === 'L' ? 'right' : 'left'} side of the brain` : `${P.n}, both sides of the brain`, P[mode]);
+}
+function press(part, side) { quiz ? guess(part, side) : choose(part, side); }
+$('fig').addEventListener('click', e => { const g = e.target.closest('[data-part]'); if (g) press(g.dataset.part, g.dataset.side); });
+$('parts').innerHTML = Object.entries(PARTS).flatMap(([k, p]) => (p.s ? [['L', 'Left '], ['R', 'Right ']] : [['M', '']]).map(([s, w]) => `<button class="chip" data-part="${k}" data-side="${s}">${w ? w + p.n.toLowerCase() : p.n}</button>`)).join('');
+$('parts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) press(b.dataset.part, b.dataset.side); });
+$('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; $('mode').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawFigure(); placeDots(); if (sel && !quiz) choose(sel.part, sel.side, { fly: false }); });
+function onPick(p) {
+  if (quiz) return text('Tap the body, not the brain.', 'Which body part does the glowing spot belong to?');
+  if (p.id !== mode) { const other = mode === 'motor' ? 'somatosensory' : 'motor'; if (p.id === other) { document.querySelector(`[data-m="${other}"]`).click(); } else return text(p.name, 'No body map here. Try the lit strip that runs over the top.'); }
+  let best = null, bd = 1e9; for (const k in AT[mode][p.side]) { const d = p.point.distanceTo(new THREE.Vector3(...AT[mode][p.side][k])); if (d < bd) { bd = d; best = k; } }
+  choose(best, p.side === 'L' ? 'R' : 'L', { fly: false });
+}
+
+/* ---------- quiz ---------- */
+const mix = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+$('quiz').addEventListener('click', () => {
+  if (quiz) { if (!quiz.wait) return; quiz.i++; return quiz.i < 6 ? askSpot() : endQuiz(); }
+  const sided = mix(['foot', 'arm', 'hand', 'leg']), mid = mix(['trunk', 'face', 'tongue', 'lips']);
+  quiz = { i: 0, n: 0, list: mix([...sided.slice(0, 3), 'hand' === sided[3] ? 'hand' : sided[3], ...mid.slice(0, 2)]).map(p => ({ part: p, side: PARTS[p].s ? (Math.random() < .5 ? 'L' : 'R') : 'M' })) };
+  $('stage').scrollIntoView({ block: 'start', behavior: brain && brain.reduceMotion ? 'auto' : 'smooth' }); askSpot();
+});
+function askSpot() {
+  const q = quiz.list[quiz.i]; quiz.wait = false; sel = q; placeDots(); aim(); const keep = sel; sel = null; drawFigure(); sel = keep;
+  text(`Spot ${quiz.i + 1} of 6`, 'A spot on the strip is glowing. Tap the body part it belongs to. Remember which side runs which.'); $('quiz').textContent = 'Waiting for your answer'; $('quiz').disabled = true; $('score').textContent = `${quiz.n} right`;
+}
+function guess(part, side) {
+  if (quiz.wait) return; const q = quiz.list[quiz.i], P = PARTS[q.part], okPart = part === q.part, ok = okPart && (!P.s || side === q.side);
+  quiz.wait = true; if (ok) quiz.n++; sel = q; drawFigure();
+  const nm = P.s ? `${q.side === 'L' ? 'left' : 'right'} ${P.n.toLowerCase()}` : P.n.toLowerCase();
+  text(ok ? 'Yes.' : okPart ? 'Right part, wrong side.' : `It is the ${nm}.`, ok ? `That spot is the ${nm}. ${P[mode]}` : okPart ? `It is the ${nm}. Each half of the brain handles the opposite side of the body.` : P[mode], ok ? 'good' : 'bad');
+  $('quiz').disabled = false; $('quiz').textContent = quiz.i === 5 ? 'See your score' : 'Next spot'; $('score').textContent = `${quiz.n} right`; $('quiz').focus({ preventScroll: true });
+}
+function endQuiz() { const n = quiz.n; quiz = null; sel = null; drawFigure(); placeDots(); NPPassport.finish('body'); $('quiz').textContent = 'Quiz me again'; $('score').textContent = ''; text(`${n} of 6`, n >= 5 ? 'You can read the map.' : 'Two rules help: the map runs from toes at the top to tongue at the bottom, and it is crossed left to right.', n >= 5 ? 'good' : ''); }
+
+/* ---------- two-point test ---------- */
+const PLACES = ['Fingertip', 'Palm', 'Forearm', 'Upper back', 'Calf'], KEY = 'neuroprint.twopoint.v1'; let mm = {}; try { mm = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { /* none */ }
+$('mm').innerHTML = PLACES.map((p, i) => `<div><label for="mm${i}">${p}</label><input id="mm${i}" type="number" inputmode="decimal" min="1" max="120" placeholder="mm" value="${+mm[p] || ''}"><span class="b"><i></i></span></div>`).join('');
+function measure() {
+  const v = PLACES.map((p, i) => ({ p, v: Math.min(120, Math.max(0, parseFloat($('mm' + i).value) || 0)), i })), have = v.filter(x => x.v), max = Math.max(20, ...have.map(x => x.v));
+  v.forEach(x => { $('mm' + x.i).parentNode.querySelector('.b i').style.width = x.v / max * 100 + '%'; mm[x.p] = x.v || undefined; }); try { localStorage.setItem(KEY, JSON.stringify(mm)); } catch (e) { /* not saved */ }
+  if (have.length < 2) { $('mm-out').textContent = 'Fill in at least two places to compare them.'; return; }
+  have.sort((a, b) => a.v - b.v); const a = have[0], b = have[have.length - 1], r = b.v / a.v;
+  $('mm-out').textContent = r < 1.15 ? 'Those are nearly the same. Try again with lighter touches, and mix in more single points.' : `Your ${a.p.toLowerCase()} can separate points ${r.toFixed(1).replace('.0', '')} times closer together than your ${b.p.toLowerCase()} can.${a.p === 'Fingertip' ? ' Fingertips came out best in the published study too.' : ' In the published study fingertips came out best. What might explain your result?'}`;
+}
+$('mm').addEventListener('input', measure); measure();
+$('copy').addEventListener('click', async () => { const s = 'Place\tSmallest gap (mm)\n' + PLACES.map((p, i) => `${p}\t${$('mm' + i).value || ''}`).join('\n'); try { await navigator.clipboard.writeText(s); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Could not copy'; } setTimeout(() => { $('copy').textContent = 'Copy my results'; }, 1600); });
+
+text('Start with your hand.', 'Tap a hand on the figure and watch where it lands. Then stretch the body.'); drawFigure();
+$('top').onclick = () => brain && brain.flyTo([-.02, 1, .1]); $('lft').onclick = () => brain && brain.flyTo([-.9, .42, -.02]); $('rgt').onclick = () => brain && brain.flyTo([.9, .42, -.02]);
+try { brain = await createBrain($('stage'), { fit: 1.02, onPick }); buildDots(); brain.flyTo([-.72, .8, -.1], { ms: 0 }); } catch (e) { if (!e.handled) throw e; document.querySelector('.panel details').open = true; $('stage').querySelector('.stage-tools').hidden = true; }
+window.__body = { get q() { return quiz && quiz.list[quiz.i]; }, ready: !!brain, brain };
+  </script>
+</body>
+</html>

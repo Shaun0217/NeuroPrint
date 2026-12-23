@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perception Lab | NeuroPrint</title>
+  <meta name="description" content="Six quick experiments on yourself. Find your blind spot, race the Stroop test, miss a change in plain sight, and measure how far an illusion bends your judgement.">
+  <link rel="canonical" href="https://neuroprint.info/perception_lab.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="Perception Lab | NeuroPrint">
+  <meta property="og:description" content="Six quick experiments on yourself. Find your blind spot, race the Stroop test, miss a change in plain sight, and measure how far an illusion bends your judgement.">
+  <meta property="og:url" content="https://neuroprint.info/perception_lab.html">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="resized_logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="labs.css">
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; } .jump a { font: 600 .9rem 'Outfit', sans-serif; padding: 9px 14px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--bg-white); color: var(--text-navy); } .jump a.did { border-color: var(--good); color: var(--good); } .jump a.did::after { content: " ✓"; }
+  .exp { scroll-margin-top: 90px; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr); gap: 24px 36px; margin-top: 72px; align-items: start; }
+  .exp h2 { font-size: 1.7rem; margin-bottom: 10px; } .exp p { margin-bottom: 14px; }
+  .arena { position: relative; height: 380px; border: 1px solid var(--border-subtle); border-radius: 8px; background: #fff; overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .arena svg, .arena canvas { width: 100%; height: 100%; display: block; }
+  .arena .mid { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+  .word { font: 800 clamp(2.600rem, 9vw, 4.600rem)/1 'Outfit', sans-serif; }
+  .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; } .keys button { min-height: 54px; } .keys small { display: block; font-weight: 500; opacity: .7; }
+  #card { height: 54px; background: var(--accent-neuro); border-radius: 6px; color: #fff; font: 600 .84rem 'Outfit', sans-serif; display: flex; align-items: center; justify-content: center; margin: 6px 0; max-width: 100%; }
+  #rx { cursor: pointer; border: 0; width: 100%; font: 800 2rem 'Outfit', sans-serif; color: #fff; background: var(--bg-navy); touch-action: manipulation; } #rx.go { background: var(--accent-neuro); }
+  table.res { border-collapse: collapse; width: 100%; max-width: 760px; font-size: .96rem; } .res th, .res td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--border-subtle); vertical-align: top; } .res th { font-family: 'Outfit', sans-serif; color: var(--text-navy); }
+  @media (max-width: 900px) { .exp { grid-template-columns: 1fr; margin-top: 56px; } .exp > div:last-child { order: -1; } .arena { height: 320px; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo-container"><img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img"><span class="logo-text">NeuroPrint</span></div>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="explore_brain_nav.html">Brain Regions</a>
+      <a href="brain_3d.html">3D Model</a>
+      <a href="games_nav.html" class="active">Labs &amp; Games</a>
+      <a href="request_model.html">Request a Model</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+    </nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
+  </header>
+  <div id="menu-overlay">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="explore_brain_nav.html">Brain Regions</a>
+    <a href="brain_3d.html">3D Model</a>
+    <a href="games_nav.html">Labs &amp; Games</a>
+    <a href="request_model.html">Request a Model</a>
+    <a href="contact.html">Contact</a>
+    <a href="resources.html">For Teachers</a>
+    <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+  </div>
+
+  <main>
+<section class="lab-hero">
+      <a class="lab-back" href="games_nav.html">← Labs &amp; Games</a>
+      <h1>Catch your brain guessing.</h1>
+      <p>What you see is not a recording. It is your brain’s best guess, made fast. These six experiments catch it in the act. The test subject is you.</p>
+      <nav class="jump" id="jump" aria-label="Experiments" style="margin-top: 22px;"><a href="#blindspot">Blind spot</a><a href="#stroop">Word against color</a><a href="#change">Missed change</a><a href="#lines">Bent lines</a><a href="#afterimage">Afterimage</a><a href="#reaction">Reaction time</a></nav>
+    </section>
+
+    <section class="lab" style="padding-top: 0;">
+      <div class="exp" id="blindspot" style="margin-top: 20px;">
+        <div><div class="arena" id="bs-a" tabindex="0" aria-label="Blind spot test area. Press Space when the dot disappears, and again when it returns."><svg id="bs"></svg></div>
+          <div class="row" style="margin-top: 12px;"><button class="btn btn-primary" id="bs-go">Start</button><div class="seg" id="bs-eye"><button data-e="R" aria-pressed="true">Right eye</button><button data-e="L" aria-pressed="false">Left eye</button></div><button class="chip" id="bs-fill" aria-pressed="false">Striped background</button></div></div>
+        <div><h2>Find the hole in your vision</h2>
+          <p id="bs-how"></p>
+          <div id="bs-out" aria-live="polite"></div>
+          <details class="small" style="margin-bottom: 14px;"><summary style="cursor: pointer; font-weight: 600;">Set the scale for real measurements</summary>
+            <p style="margin: 10px 0 0;">Hold a bank card or school ID flat against the screen. Slide until the bar is as wide as the card.</p><div id="card">Card width</div>
+            <div class="slider"><label for="cal">Bar width</label><output id="cal-o"></output><input type="range" id="cal" min="180" max="520" value="324"></div>
+            <div class="slider" style="margin-top: 8px;"><label for="dist">Eye to screen</label><output id="dist-o"></output><input type="range" id="dist" min="15" max="60" step="5" value="40"></div></details>
+          <p class="small">The nerve that carries sight to the brain leaves through the back of the eye, and there are no light sensors at that exit. You never notice, because your <a href="occipital.html">visual cortex</a> fills the hole with whatever is around it. Turn on the stripes and try again: the gap fills with stripes.</p></div>
+      </div>
+
+      <div class="exp" id="stroop">
+        <div><div class="arena"><div class="mid"><div class="word" id="st-w" aria-live="off">Ready?</div><div class="muted small" id="st-n"></div></div></div><div class="keys" id="st-k"></div></div>
+        <div><h2>Word against color</h2><p>Name the color of the ink. Ignore what the word says. Be quick, but be right. Twenty words, about a minute.</p>
+          <button class="btn btn-primary" id="st-go">Start</button><div id="st-out" aria-live="polite" style="margin-top: 16px;"></div>
+          <p class="small">Reading is so well practiced that you cannot turn it off. When the word and the ink disagree, your <a href="prefrontal-cortex.html">prefrontal cortex</a> has to hold back the easy answer, and that takes time. The effect is one of the most repeated in psychology (<a href="https://doi.org/10.1037/0033-2909.109.2.163" target="_blank" rel="noopener">MacLeod, 1991</a>).</p></div>
+      </div>
+
+      <div class="exp" id="change">
+        <div><div class="arena"><canvas id="ch" role="img" aria-label="A street scene that keeps switching between two versions"></canvas></div></div>
+        <div><h2>The change you miss</h2><p>Two pictures take turns, with a blank in between. One thing is different. Tap it as soon as you find it. Three streets.</p><p class="small muted">The picture blinks slowly, less than twice a second. Skip this one if blinking screens bother you.</p>
+          <div class="row"><button class="btn btn-primary" id="ch-go">Start</button><button class="chip" id="ch-hint" hidden>Remove the blank</button></div><div id="ch-out" aria-live="polite" style="margin-top: 16px;"></div>
+          <p class="small">Normally a change makes a flicker, and the flicker grabs you. The blank hides it, so you have to search piece by piece. You see much less in detail than it feels like (<a href="https://doi.org/10.1111/j.1467-9280.1997.tb00427.x" target="_blank" rel="noopener">Rensink and others, 1997</a>).</p></div>
+      </div>
+
+      <div class="exp" id="lines">
+        <div><div class="arena"><svg id="ml" viewBox="0 0 600 380" role="img" aria-label="Two horizontal lines with arrowheads"></svg></div><div class="slider" style="margin-top: 12px;"><label for="ml-r">Length of the lower line</label><output></output><input type="range" id="ml-r" min="120" max="380" value="180"></div></div>
+        <div><h2>Lines that lie</h2><p>Drag the slider until both lines look exactly the same length. Trust your eyes. Four rounds.</p>
+          <div class="row"><button class="btn btn-primary" id="ml-ok">They look equal</button><span class="small muted" id="ml-n"></span></div><div id="ml-out" aria-live="polite" style="margin-top: 16px;"></div>
+          <p class="small">This is the Müller-Lyer illusion, from 1889. Scientists still argue about the cause. One idea is that the arrowheads look like the corners of rooms and boxes, so the brain corrects for a distance that is not there. Knowing the answer does not make it go away.</p></div>
+      </div>
+
+      <div class="exp" id="afterimage">
+        <div><div class="arena" id="af"><svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice"><g id="af-g"><rect width="600" height="380" fill="#00a7a0"/><path d="M196 236c-46-6-62-52-34-82 2-46 56-70 92-52 34-32 96-24 114 6 44-4 80 30 72 68 26 34 4 78-40 76-22 26-62 22-76 0-22 18-58 14-70-6-20 8-46 4-58-10z" fill="#ff6fae"/><path d="M340 258c4 26 14 44 28 58h34c-12-20-18-38-18-62z" fill="#ff6fae"/></g><circle cx="300" cy="178" r="5" fill="#111"/></svg><div class="mid" id="af-t" style="justify-content: flex-start; font: 800 1.200rem 'Outfit', sans-serif; color: #0c1222;"></div></div></div>
+        <div><h2>See a color that is not there</h2><p>Stare at the black dot for 20 seconds. Do not let your eyes wander. Then the picture vanishes. Keep looking at the dot, and blink.</p><button class="btn btn-primary" id="af-go">Start 20 seconds</button><div id="af-out" aria-live="polite" style="margin-top: 16px;"></div>
+          <p class="small">Your eyes and brain code color as opposites: red against green, blue against yellow. Stare at one and those cells tire. Take it away and the other side wins for a few seconds.</p></div>
+      </div>
+
+      <div class="exp" id="reaction">
+        <div><button class="arena" id="rx">Tap to start</button></div>
+        <div><h2>How long is now?</h2><p>Wait for the box to turn teal, then hit it. Five tries. You can also press Space.</p><div id="rx-out" aria-live="polite"></div>
+          <p class="small">Most of that time is spent inside your head. Light has to become a nerve signal, reach the back of the brain, turn into a decision and travel down to your finger. Follow the route in <a href="signal_tours.html#catch">Signal Tours</a>.</p></div>
+      </div>
+
+      <div class="lab-block" id="results">
+        <h2>Your results</h2><p>Share these with your class and compare. They stay on this device unless you copy them.</p>
+        <div id="res"></div><div class="row" style="margin-top: 18px;"><button class="btn btn-secondary btn-small" id="copy">Copy my results</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85rem;">
+        <span>&copy; 2026 NeuroPrint. All rights reserved.</span>
+        <span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+<script src="np-progress.js"></script>
+  <script>
+(function () {
+  const $ = id => document.getElementById(id), KEY = 'neuroprint.perception.v1', NAMES = { blindspot: 'Blind spot', stroop: 'Word against color', change: 'Missed change', lines: 'Bent lines', afterimage: 'Afterimage', reaction: 'Reaction time' };
+  const verdict = (h, b, c = '') => `<div class="verdict ${c}"><strong>${h}</strong><p>${b}</p></div>`, mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const mix = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { /* none */ }
+  function paint() {
+    document.querySelectorAll('#jump a').forEach(a => a.classList.toggle('did', !!saved[a.hash.slice(1)]));
+    const k = Object.keys(NAMES).filter(n => saved[n]); $('copy').hidden = !k.length;
+    $('res').innerHTML = k.length ? '<table class="res">' + k.map(n => `<tr><th scope="row">${NAMES[n]}</th><td>${saved[n]}</td></tr>`).join('') + '</table>' : '<p class="muted">Nothing yet. Run any experiment above and it will show up here.</p>';
+  }
+  function save(n, t) { saved[n] = t; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* not saved */ } paint(); if (Object.keys(saved).length >= 3) NPPassport.finish('perception'); }
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText(Object.keys(NAMES).filter(n => saved[n]).map(n => NAMES[n] + '\t' + saved[n]).join('\n')); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Could not copy'; } setTimeout(() => { $('copy').textContent = 'Copy my results'; }, 1600); };
+
+  /* 1. blind spot */
+  (function () {
+    const a = $('bs-a'), s = $('bs'); let eye = 'R', on = false, x = 0, t0, gone = null, raf, stripes = false;
+    if (innerWidth < 700) $('dist').value = 20;
+    const pxmm = () => $('cal').value / 85.6, D = () => $('dist').value * 10, W = () => a.clientWidth - 2, H = () => a.clientHeight - 2;
+    const deg = px => Math.atan(px / pxmm() / D()) * 180 / Math.PI, max = () => W() - 50;
+    function how() { $('bs-how').innerHTML = `Close your <strong>${eye === 'R' ? 'left' : 'right'}</strong> eye. Sit about ${$('dist').value} cm from the screen. Stare at the cross and keep staring while the dot drifts away. Tap the box (or press Space) when the dot disappears, and again when it comes back.`; $('cal-o').textContent = Math.round($('cal').value) + ' px'; $('dist-o').textContent = $('dist').value + ' cm'; $('card').style.width = $('cal').value + 'px'; }
+    function draw() {
+      const w = W(), h = H(), c = eye === 'R' ? 24 : w - 24, d = eye === 'R' ? c + x : c - x, r = Math.max(6, pxmm() * D() * Math.tan(1.1 * Math.PI / 180));
+      let bg = ''; if (stripes) for (let i = 0; i < w; i += 18) bg += `<rect x="${i}" width="9" height="${h}" fill="#b9dfe2"/>`;
+      s.setAttribute('viewBox', `0 0 ${w} ${h}`); s.innerHTML = `${bg}<path d="M${c - 11} ${h / 2}h22M${c} ${h / 2 - 11}v22" stroke="#0c1222" stroke-width="4"/><circle cx="${d}" cy="${h / 2}" r="${r}" fill="#b3361f"/>`;
+    }
+    function step(now) { x = 40 + (now - t0) / 1000 * pxmm() * D() * Math.tan(1.7 * Math.PI / 180); draw(); if (x > max()) return stop(null); raf = requestAnimationFrame(step); }
+    function start() { on = true; gone = null; t0 = performance.now(); $('bs-out').innerHTML = ''; $('bs-go').textContent = 'Stop'; a.focus({ preventScroll: true }); cancelAnimationFrame(raf); raf = requestAnimationFrame(step); }
+    function stop(r) {
+      on = false; cancelAnimationFrame(raf); $('bs-go').textContent = 'Try again';
+      if (!r) { $('bs-out').innerHTML = gone ? verdict('It never came back?', 'Your screen ran out before the far edge. Move a little closer, set the distance to match, and try again.') : verdict('It never vanished?', 'Your eye probably followed the dot. That is normal. Stare hard at the cross, check you closed the correct eye, and try again.'); return; }
+      const [p, q] = r, ok = p > 8 && q < 24 && q - p > 1.5;
+      $('bs-out').innerHTML = verdict(`From ${p.toFixed(0)}° to ${q.toFixed(0)}° away from where you looked`, `That is a gap about ${(q - p).toFixed(0)}° wide. ${ok ? 'Most people’s is centered about 15° out, and wide enough to hide several full moons side by side.' : 'Most people’s is centered about 15° out. Set the scale below to get a closer measurement.'}`, ok ? 'good' : '');
+      save('blindspot', `${eye === 'R' ? 'Right' : 'Left'} eye, ${p.toFixed(1)}° to ${q.toFixed(1)}°`);
+    }
+    function mark() { if (!on) return; if (gone === null) { gone = deg(x); $('bs-out').innerHTML = '<p class="small muted">Got it. Keep staring at the cross. Tap when it returns.</p>'; } else stop([gone, deg(x)]); }
+    $('bs-go').onclick = () => (on ? (on = false, cancelAnimationFrame(raf), $('bs-go').textContent = 'Start') : start());
+    a.addEventListener('pointerdown', mark); a.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); mark(); } });
+    $('bs-eye').onclick = e => { const b = e.target.closest('button'); if (!b) return; eye = b.dataset.e; $('bs-eye').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); how(); draw(); };
+    $('bs-fill').onclick = () => { stripes = !stripes; $('bs-fill').setAttribute('aria-pressed', String(stripes)); draw(); };
+    ['cal', 'dist'].forEach(i => $(i).addEventListener('input', () => { how(); draw(); })); addEventListener('resize', draw); x = 90; how(); draw();
+    window.__bs = { mark, deg: () => deg(x) };
+  })();
+
+  /* 2. Stroop */
+  (function () {
+    const C = [['Red', '#c8281e'], ['Blue', '#1f5fd6'], ['Green', '#17873f'], ['Yellow', '#d9a400']]; let list = [], i = -1, t0 = 0, log = [], lock = false;
+    $('st-k').innerHTML = C.map((c, k) => `<button class="chip" data-k="${k}">${c[0]}<small>${k + 1}</small></button>`).join('');
+    function next() {
+      if (++i >= list.length) return done(); lock = true; $('st-w').textContent = '+'; $('st-w').style.color = '#64748b'; $('st-n').textContent = `${i + 1} of ${list.length}`;
+      setTimeout(() => { const q = list[i]; if (!q) return; $('st-w').textContent = C[q.w][0]; $('st-w').style.color = C[q.c][1]; t0 = performance.now(); lock = false; }, 450);
+    }
+    function hit(k) { if (i < 0 || lock || !list[i]) return; const q = list[i]; log.push({ same: q.w === q.c, ok: k === q.c, t: performance.now() - t0 }); lock = true; next(); }
+    $('st-go').onclick = () => { list = []; for (let k = 0; k < 10; k++) { const c = k % 4; list.push({ w: c, c }); list.push({ w: (c + 1 + (k % 3)) % 4, c }); } list = mix(list); i = -1; log = []; $('st-out').innerHTML = ''; $('st-go').hidden = true; next(); };
+    function done() {
+      list = []; i = -1; $('st-go').hidden = false; $('st-go').textContent = 'Go again'; $('st-w').textContent = 'Done'; $('st-w').style.color = '#0c1222'; $('st-n').textContent = '';
+      const A = log.filter(l => l.same && l.ok && l.t < 4000).map(l => l.t), B = log.filter(l => !l.same && l.ok && l.t < 4000).map(l => l.t), wrong = log.filter(l => !l.ok).length;
+      if (A.length < 5 || B.length < 5) { $('st-out').innerHTML = verdict('Too many slips to measure', 'Slow down a little and try again. The answer is the color of the ink.'); return; }
+      const a = mean(A), b = mean(B), d = Math.round(b - a);
+      $('st-out').innerHTML = `<div class="figures" style="margin-bottom: 14px;"><div><b>${Math.round(a)}</b><span>ms, word matches</span></div><div><b>${Math.round(b)}</b><span>ms, word clashes</span></div></div>` + verdict(d > 20 ? `The clash cost you ${d} ms each time` : 'No clear cost this time', `${d > 20 ? 'That is the price of holding back a habit.' : 'Twenty words is a short test, and results jump around. Try once more.'}${wrong ? ` You also slipped ${wrong} ${wrong === 1 ? 'time' : 'times'}.` : ''}`, d > 20 ? 'good' : '');
+      save('stroop', `${Math.round(a)} ms matching, ${Math.round(b)} ms clashing, ${wrong} wrong`);
+    }
+    $('st-k').onclick = e => { const b = e.target.closest('button'); if (b) hit(+b.dataset.k); };
+    addEventListener('keydown', e => { if (i >= 0 && '1234'.includes(e.key) && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); hit(+e.key - 1); } });
+    window.__st = { get c() { return list[i] && !lock ? list[i].c : -1; } };
+  })();
+
+  /* 3. change blindness */
+  (function () {
+    const c = $('ch'), R = (n => () => (n = (n * 16807) % 2147483647) / 2147483647)(Math.floor(Math.random() * 1e9) + 7); let S = null, on = false, blank = true, phase = 0, timer, t0 = 0, times = [], round = 0, found = true;
+    const PAL = ['#c9836b', '#7fa3b8', '#d9b36c', '#8fae8b', '#b58fa8', '#a9a39a'], pick = a => a[Math.floor(R() * a.length)];
+    function make() {
+      const hs = []; let x = 10; while (x < 590) { const w = 70 + R() * 46; if (x + w > 596) break; const h = 100 + R() * 90, cols = w > 92 ? 3 : 2, rows = Math.floor((h - 34) / 34); hs.push({ x, w, h, c: pick(PAL), roof: pick(['#5b4b52', '#6d3f38', '#3e4f63']), flat: R() < .4, cols, rows, lit: Array.from({ length: cols * rows }, () => R() < .4), chim: R() < .6, door: pick(['#3b2f2f', '#1f5b61', '#7c2f28']) }); x += w + 6; }
+      const s = { hs, clouds: [0, 1, 2].map(i => ({ x: 60 + i * 190 + R() * 60, y: 34 + R() * 40, r: 13 + R() * 8 })), trees: [0, 1, 2, 3].map(i => ({ x: 50 + i * 150 + R() * 70, h: 34 + R() * 18, c: pick(['#4d7a53', '#6b8f4a', '#8a7a36']) })), cars: [0, 1].map(i => ({ x: 80 + i * 280 + R() * 120, c: pick(['#b3361f', '#1f5fd6', '#e8e3da', '#d9a441']) })), birds: [0, 1, 2].map(() => ({ x: 60 + R() * 480, y: 26 + R() * 70 })) };
+      const h = pick(hs), G = 300, opts = [
+        () => { h._c = pick(PAL.filter(p => p !== h.c)); return [h.x + h.w / 2, G - h.h / 2, h.w / 2 + 6, h.h / 2 + 10]; },
+        () => { h._chim = !h.chim; return [h.x + h.w * .75, G - h.h - 26, 30, 34]; },
+        () => { const t = pick(s.trees); t._gone = true; return [t.x, G - t.h / 2, 30, t.h / 2 + 26]; },
+        () => { const k = pick(s.cars); k._c = pick(['#b3361f', '#1f5fd6', '#e8e3da', '#d9a441'].filter(p => p !== k.c)); return [k.x, 330, 46, 28]; },
+        () => { const k = pick(s.clouds); k._dx = 46; return [k.x + 34, k.y, 74, 34]; },
+        () => { const r = 0; h._row = r; return [h.x + h.w / 2, G - h.h + 26, h.w / 2 + 4, 24]; } ];
+      const kinds = make.kinds && make.kinds.length ? make.kinds : (make.kinds = mix([0, 1, 2, 3, 4, 5])); s.hit = opts[kinds.pop()](); return s;
+    }
+    function draw() {
+      const d = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight; if (c.width !== w * d) { c.width = w * d; c.height = h * d; } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.fillStyle = '#c9d3d9'; g.fillRect(0, 0, w, h);
+      if (!S) { g.fillStyle = '#0c1222'; g.font = '700 20px Outfit, sans-serif'; g.textAlign = 'center'; g.fillText('Press Start to begin', w / 2, h / 2); return; }
+      if (phase % 2) return; const B = phase === 2, k = w / 600, oy = (h - 360 * k) / 2; g.fillStyle = '#6f757c'; g.fillRect(0, oy + 300 * k, w, h); g.save(); g.translate(0, oy); g.scale(k, k);
+      for (const q of S.clouds) { const x = q.x + (B && q._dx || 0); g.fillStyle = '#fff'; for (const [a, b, r] of [[-18, 4, .8], [0, -3, 1.1], [18, 3, .85]]) { g.beginPath(); g.arc(x + a, q.y + b, q.r * r, 0, 7); g.fill(); } }
+      g.strokeStyle = '#3a4350'; g.lineWidth = 2; for (const b of S.birds) { g.beginPath(); g.moveTo(b.x - 7, b.y - 3); g.quadraticCurveTo(b.x - 3, b.y - 6, b.x, b.y); g.quadraticCurveTo(b.x + 3, b.y - 6, b.x + 7, b.y - 3); g.stroke(); }
+      for (const q of S.hs) {
+        const top = 300 - q.h; if (B && q._chim !== undefined ? q._chim : q.chim) { g.fillStyle = '#6b4a42'; g.fillRect(q.x + q.w * .68, top - 34, 13, 38); }
+        g.fillStyle = B && q._c || q.c; g.fillRect(q.x, top, q.w, q.h); g.fillStyle = q.roof; if (q.flat) g.fillRect(q.x - 3, top - 8, q.w + 6, 10); else { g.beginPath(); g.moveTo(q.x - 5, top + 1); g.lineTo(q.x + q.w / 2, top - 30); g.lineTo(q.x + q.w + 5, top + 1); g.fill(); }
+        const gw = q.w / q.cols; for (let r = 0; r < q.rows; r++) for (let m = 0; m < q.cols; m++) { if (r === q.rows - 1 && m === 0) { g.fillStyle = q.door; g.fillRect(q.x + gw / 2 - 9, 300 - 32, 18, 32); continue; } let l = q.lit[r * q.cols + m]; if (B && q._row === r) l = !l; g.fillStyle = l ? '#ffe3a0' : '#3d4b5c'; g.fillRect(q.x + gw * m + gw / 2 - 8, top + 14 + r * 34, 16, 20); }
+      }
+      for (const t of S.trees) if (!(B && t._gone)) { g.fillStyle = '#5b4636'; g.fillRect(t.x - 3, 300 - t.h * .6, 6, t.h * .6); g.fillStyle = t.c; g.beginPath(); g.arc(t.x, 300 - t.h, 18, 0, 7); g.fill(); }
+      for (const q of S.cars) { g.fillStyle = B && q._c || q.c; g.beginPath(); g.roundRect(q.x - 36, 322, 72, 18, 6); g.fill(); g.beginPath(); g.roundRect(q.x - 20, 309, 40, 18, 6); g.fill(); g.fillStyle = '#1b2230'; for (const a of [-20, 20]) { g.beginPath(); g.arc(q.x + a, 341, 7.5, 0, 7); g.fill(); } }
+      if (found) { const [x, y, a, b] = S.hit; g.strokeStyle = '#b3361f'; g.lineWidth = 5; g.beginPath(); g.ellipse(x, y, a + 4, b + 4, 0, 0, 7); g.stroke(); }
+      g.restore();
+    }
+    function tick() { phase = blank ? (phase + 1) % 4 : (phase === 0 ? 2 : 0); draw(); timer = setTimeout(tick, phase % 2 ? 160 : blank ? 420 : 580); }
+    function go() { S = make(); found = false; blank = true; phase = 3; on = true; t0 = performance.now(); clearTimeout(timer); tick(); $('ch-go').hidden = true; $('ch-hint').hidden = false; $('ch-out').innerHTML = `<p class="small muted">Street ${round + 1} of 3. Look for one difference.</p>`; }
+    function win(help) {
+      found = true; blank = false; const t = (performance.now() - t0) / 1000; times.push({ t, help }); round++; $('ch-hint').hidden = true; $('ch-go').hidden = false;
+      const m = mean(times.map(x => x.t)); $('ch-out').innerHTML = verdict(`${t.toFixed(1)} seconds`, (help ? 'Without the blank it jumps out at once.' : 'Now watch it without the blank. It could not be more obvious.') + (round === 3 ? ` Your average over three streets: ${m.toFixed(1)} s.` : ''), 'good');
+      $('ch-go').textContent = round === 3 ? 'Three new streets' : 'Next street'; if (round === 3) { save('change', `${m.toFixed(1)} s on average to find it${times.some(x => x.help) ? ', with some help' : ''}`); round = 0; times = []; }
+    }
+    c.addEventListener('pointerdown', e => {
+      if (!S || found) return; const r = c.getBoundingClientRect(), k = r.width / 600, x = (e.clientX - r.left) / k, y = (e.clientY - r.top - (r.height - 360 * k) / 2) / k, [a, b, p, q] = S.hit;
+      if (((x - a) / (p + 14)) ** 2 + ((y - b) / (q + 14)) ** 2 <= 1) win(!blank); else $('ch-out').innerHTML = '<p class="small muted">That part stays the same. Keep looking.</p>';
+    });
+    $('ch-go').onclick = go; $('ch-hint').onclick = () => { blank = false; phase = 0; $('ch-hint').hidden = true; };
+    new IntersectionObserver(e => { clearTimeout(timer); if (e[0].isIntersecting && S) tick(); }).observe(c); addEventListener('resize', draw); document.fonts ? document.fonts.ready.then(draw) : draw(); draw();
+    window.__ch = { get hit() { const r = c.getBoundingClientRect(), k = r.width / 600; return [r.left + S.hit[0] * k, r.top + (r.height - 360 * k) / 2 + S.hit[1] * k]; } };
+  })();
+
+  /* 4. Müller-Lyer */
+  (function () {
+    let n = 0, err = [], done = false; const REF = [240, 220, 260, 230], start = [150, 350, 170, 370];
+    function arrow(cx, y, len, out) { const a = cx - len / 2, b = cx + len / 2, k = out ? -1 : 1; return `<path d="M${a} ${y}H${b}M${a + k * 34} ${y - 26}L${a} ${y}L${a + k * 34} ${y + 26}M${b - k * 34} ${y - 26}L${b} ${y}L${b - k * 34} ${y + 26}" fill="none" stroke="#0c1222" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`; }
+    function draw() { const v = +$('ml-r').value, r = REF[n % 4]; $('ml').innerHTML = arrow(300, 120, r, false) + arrow(300, 260, v, true) + (done ? [300 - r / 2, 300 + r / 2].map(x => `<path d="M${x} 70V310" stroke="#b3361f" stroke-width="2.500" stroke-dasharray="7 6"/>`).join('') : ''); $('ml-n').textContent = done ? '' : `Round ${n + 1} of 4`; }
+    $('ml-r').oninput = () => { if (!done) draw(); };
+    $('ml-ok').onclick = () => {
+      if (done) { done = false; n = 0; err = []; $('ml-r').disabled = false; $('ml-r').value = start[0]; $('ml-out').innerHTML = ''; $('ml-ok').textContent = 'They look equal'; return draw(); }
+      err.push(($('ml-r').value - REF[n]) / REF[n] * 100); if (n < 3) { n++; $('ml-r').value = start[n]; return draw(); }
+      done = true; $('ml-r').disabled = true; $('ml-ok').textContent = 'Start over'; draw(); const m = mean(err), k = Math.abs(m).toFixed(0);
+      $('ml-out').innerHTML = verdict(m < -2 ? `You made it ${k}% too short` : m > 2 ? `You made it ${k}% too long` : 'You were almost exactly right', m < -2 ? 'The outward tails make the lower line look longer than it is, so you cut it down. The dashed lines show the true length.' : m > 2 ? 'Most people err the other way. The dashed lines show the true length.' : 'Fewer people manage that. Did you measure, or do you draw a lot?', m < -2 ? 'good' : '');
+      save('lines', `${m > 0 ? '+' : '−'}${Math.abs(m).toFixed(1)}% error`);
+    };
+    $('ml-r').value = start[0]; draw();
+  })();
+
+  /* 5. afterimage */
+  (function () {
+    let iv; $('af-go').onclick = () => { clearInterval(iv); let k = 20; $('af-g').style.display = ''; $('af-out').innerHTML = ''; $('af-go').disabled = true; $('af-t').textContent = k; iv = setInterval(() => { if (--k > 0) { $('af-t').textContent = k; return; } clearInterval(iv); $('af-g').style.display = 'none'; $('af-t').textContent = 'Keep looking at the dot'; $('af-go').disabled = false; $('af-go').textContent = 'Go again';
+      $('af-out').innerHTML = '<p style="margin-bottom: 8px;">What color is the brain now?</p><div class="row">' + ['Green', 'Pink', 'Blue', 'I see nothing'].map(c => `<button class="chip">${c}</button>`).join('') + '</div>'; }, window.__fast || 1000); };
+    $('af-out').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; const c = b.textContent; $('af-out').innerHTML = c === 'Green' ? verdict('The opposite of pink', 'Nothing on the screen is green. You made that color yourself.', 'good') : c === 'I see nothing' ? verdict('Try once more', 'Turn the brightness up and keep your eyes locked on the dot.') : verdict(`You saw ${c.toLowerCase()}`, 'Most people report a green brain on a reddish background. Screens and eyes differ.'); if (c !== 'I see nothing') save('afterimage', `Saw ${c.toLowerCase()}`); setTimeout(() => { $('af-g').style.display = ''; $('af-t').textContent = ''; }, 1500); };
+  })();
+
+  /* 6. reaction */
+  (function () {
+    const b = $('rx'); let st = 'idle', t0, tm, log = [];
+    function arm() { st = 'wait'; b.classList.remove('go'); b.textContent = 'Wait for teal'; tm = setTimeout(() => { requestAnimationFrame(() => { st = 'go'; b.classList.add('go'); b.textContent = 'Now'; t0 = performance.now(); }); }, 1100 + Math.random() * 2400); }
+    function hit() {
+      if (st === 'idle') { log = []; $('rx-out').innerHTML = ''; return arm(); }
+      if (st === 'wait') { clearTimeout(tm); st = 'early'; b.textContent = 'Too soon. Tap to go on'; return; } if (st === 'early' || st === 'next') return arm();
+      const t = performance.now() - t0; log.push(t); b.classList.remove('go'); if (log.length < 5) { st = 'next'; b.textContent = `${Math.round(t)} ms. Tap for ${log.length + 1} of 5`; return; }
+      st = 'idle'; const m = [...log].sort((x, y) => x - y)[2]; b.textContent = 'Tap to go again'; $('rx-out').innerHTML = `<div class="figures" style="margin-bottom: 14px;"><div><b>${Math.round(m)}</b><span>ms, your middle try</span></div><div><b>${Math.round(Math.min(...log))}</b><span>ms, fastest</span></div></div>` + verdict(m < 220 ? 'Quick' : m < 330 ? 'Right in the usual range' : 'A steady start', `A ball thrown at 20 m/s travels ${(m / 1000 * 20).toFixed(1)} m before you even move. Screens and touchpads add some delay of their own.`); save('reaction', `${Math.round(m)} ms (middle of five)`);
+    }
+    b.addEventListener('pointerdown', e => { e.preventDefault(); b.focus({ preventScroll: true }); hit(); }); b.addEventListener('keydown', e => { if ((e.code === 'Space' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); hit(); } });
+  })();
+  paint(); if (location.hash && $(location.hash.slice(1))) setTimeout(() => $(location.hash.slice(1)).scrollIntoView(), 60);
+})();
+  </script>
+</body>
+</html>

@@ -3,35 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Brain Games | NeuroPrint</title>
-  <meta name="description" content="Test your brain knowledge with the NeuroPrint anatomy quiz and cognitive mini-games.">
+  <title>Labs and Games | NeuroPrint</title>
+  <meta name="description" content="Interactive neuroscience labs built on a real 3D brain: trace signals, solve patient cases, fire a neuron, split a brain, test your own perception, and study with quizzes and flashcards.">
+  <link rel="canonical" href="https://neuroprint.info/games_nav.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="Labs and Games | NeuroPrint">
+  <meta property="og:description" content="Interactive neuroscience labs built on a real 3D brain: trace signals, solve patient cases, fire a neuron, split a brain, test your own perception, and study with quizzes and flashcards.">
+  <meta property="og:url" content="https://neuroprint.info/games_nav.html">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="resized_logo.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="labs.css">
+<style>
+  .pp { display: flex; align-items: center; gap: 14px 28px; flex-wrap: wrap; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding: 16px 0; margin-bottom: 40px; font-size: .96rem; color: var(--text-muted-light); } .pp .track { flex: 1; min-width: 140px; max-width: 320px; } .pp b { color: var(--text-navy); font-family: 'Outfit', sans-serif; }
+  .plain { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0 48px; } .plain a { display: block; padding: 22px 0; border-top: 1px solid var(--border-subtle); color: inherit; font-weight: 400; } .plain h3 { font-size: 1.2rem; margin-bottom: 4px; } .plain a:hover h3 { color: var(--accent-neuro-dark); } .plain p { font-size: .96rem; line-height: 1.6; }
+</style>
 </head>
 <body>
-
   <header>
-    <div class="logo-container">
-      <img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img">
-      <span class="logo-text">NeuroPrint</span>
-    </div>
+    <div class="logo-container"><img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img"><span class="logo-text">NeuroPrint</span></div>
     <nav class="desktop-nav">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="explore_brain_nav.html">Brain Regions</a>
       <a href="brain_3d.html">3D Model</a>
-      <a href="games_nav.html" class="active">Games</a>
+      <a href="games_nav.html" class="active">Labs &amp; Games</a>
       <a href="request_model.html">Request a Model</a>
-      <a href="contact.html">Contact</a><a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a></nav>
-    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()">☰</button>
+      <a href="contact.html">Contact</a>
+      <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+    </nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
   </header>
-
   <div id="menu-overlay">
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
     <a href="explore_brain_nav.html">Brain Regions</a>
     <a href="brain_3d.html">3D Model</a>
-    <a href="games_nav.html">Games</a>
+    <a href="games_nav.html">Labs &amp; Games</a>
     <a href="request_model.html">Request a Model</a>
     <a href="contact.html">Contact</a>
     <a href="resources.html">For Teachers</a>
@@ -39,64 +49,26 @@
   </div>
 
   <main>
-
-    <!-- HERO -->
-    <section class="hero" style="padding-bottom: 50px;">
-      <p style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-neuro); margin-bottom: 20px;">Interactive Learning</p>
-      <h1>Put your brain to the test.</h1>
-      <p>Reinforce what you've learned with a comprehensive anatomy quiz and three cognitive mini-games, each one targeting a different brain system.</p>
+<section class="lab-hero"><h1>Do things to a brain.</h1><p>Seven labs you can work through in class or on your own, most of them on the same 3D brain you can hold. No accounts, no app.</p></section>
+    <section class="lab">
+      <div class="pp" id="pp" hidden><span><b id="pp-n"></b> regions stamped, <b id="pp-l"></b> labs finished</span><span class="track"><i id="pp-b"></i></span><a href="passport.html">Open your passport</a></div>
+      <div class="lab-list">
+        <a class="lab-card wide" href="signal_tours.html"><span class="art"><img src="lab-tours.webp" alt="" width="720" height="480"></span><span class="txt"><h3>Signal Tours</h3><p>Catch a ball. Touch something hot. Say a word you just read. Follow the signal through the brain, stop by stop, with the clock running.</p><span class="meta">Six tours</span></span></a>
+        <a class="lab-card" data-lab="cases" href="case_files.html"><span class="art"><img src="lab-cases.webp" alt="" width="720" height="480" loading="lazy"></span><span class="txt"><h3>Case Files</h3><p>A patient walks in with a strange symptom. Work out where the damage is and mark it on the brain.</p><span class="meta">Ten cases</span></span></a>
+        <a class="lab-card" data-lab="split" href="split_brain.html"><span class="art"><img src="lab-split.webp" alt="" width="720" height="480" loading="lazy"></span><span class="txt"><h3>Split-Brain Lab</h3><p>Cut the bridge between the halves, then predict what the person says and what their left hand does.</p><span class="meta">Five experiments</span></span></a>
+        <a class="lab-card" data-lab="neuron" href="neuron_lab.html"><span class="art"><img src="lab-neuron.webp" alt="" width="720" height="480" loading="lazy"></span><span class="txt"><h3>Neuron Lab</h3><p>Fire a simulated neuron, poison its channels, and race a signal with and without myelin.</p><span class="meta">Three simulations</span></span></a>
+        <a class="lab-card" data-lab="body" href="body_map.html"><span class="art"><img src="lab-body.webp" alt="" width="720" height="480" loading="lazy"></span><span class="txt"><h3>Body Map</h3><p>See your body the way your brain does, with giant hands. Then measure your own skin with a paperclip.</p><span class="meta">3D map, quiz and home experiment</span></span></a>
+        <a class="lab-card" data-lab="perception" href="perception_lab.html"><span class="art"><img src="lab-perception.webp" alt="" width="720" height="480" loading="lazy"></span><span class="txt"><h3>Perception Lab</h3><p>Find your blind spot, miss a change in plain sight, and measure how far an illusion fools you.</p><span class="meta">Six experiments on yourself</span></span></a>
+        <a class="lab-card" data-lab="find" href="find_it.html"><span class="art"><img src="lab-find.webp" alt="" width="720" height="480" loading="lazy"></span><span class="txt"><h3>Find It</h3><p>We name a region, or only its job. You turn the brain and tap it. Two of them hide inside.</p><span class="meta">Ten rounds</span></span></a>
+      </div>
+      <div class="lab-block"><h2>Study</h2><div class="plain" style="margin-top: 22px;">
+        <a href="brain_quiz.html" data-lab="quiz"><h3>Anatomy Quiz</h3><p>74 questions at two levels, with a reason after every answer. It keeps the ones you miss.</p></a>
+        <a href="flashcards.html"><h3>Flashcards</h3><p>67 terms on a schedule that brings back what you are about to forget. Also a searchable glossary.</p></a>
+        <a href="passport.html"><h3>Brain Passport</h3><p>One stamp for each region you scan or visit. Ten stamps earn a certificate to print.</p></a>
+        <a href="brain_games.html"><h3>Mini-Games</h3><p>Four quick games for reaction time, memory, focus and pattern spotting.</p></a>
+      </div></div>
+      <div class="lab-block lab-cols"><div><h3>Using these in class?</h3><p>The <a href="resources.html#labs">teacher page</a> has a short plan for each lab, and the <a href="quiz_maker.html">quiz maker</a> prints quizzes and bingo cards.</p></div><div><h3>Just want to look around?</h3><p>Open the <a href="brain_3d.html">3D model</a>. Turn it, cut it open, and tap any part to see what it is.</p></div></div>
     </section>
-
-    <div style="border-top: 1px solid var(--border-subtle); max-width: 1200px; margin: 0 auto;"></div>
-
-    <!-- GAME CARDS -->
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">Choose your activity</h2>
-        <p class="section-subtitle">The quiz tests recall. The games test performance. Both reinforce learning from different angles.</p>
-      </div>
-
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
-
-        <!-- Quiz card — wider/feature -->
-        <div style="background: var(--bg-navy); border-radius: 8px; padding: 50px 40px; display: flex; flex-direction: column; justify-content: space-between; min-height: 320px;">
-          <div>
-            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-neuro); margin-bottom: 16px;">Knowledge Test</div>
-            <h3 style="color: var(--text-warm); font-size: 1.6rem; margin-bottom: 12px;">Anatomy Quiz</h3>
-            <p style="color: var(--text-muted-dark); font-size: 0.95rem; max-width: 40ch; margin-bottom: 30px;">31 randomized questions covering brain structures, neuron types, and lobe functions. Immediate scoring with explanations.</p>
-          </div>
-          <button class="btn" style="background: var(--accent-neuro); color: var(--text-warm); align-self: flex-start;" onclick="location.href='brain_quiz.html'">Start Quiz →</button>
-        </div>
-
-        <!-- Games card -->
-        <div style="background: var(--bg-white); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 50px 40px; display: flex; flex-direction: column; justify-content: space-between; min-height: 320px;">
-          <div>
-            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-neuro); margin-bottom: 16px;">Cognitive Training</div>
-            <h3 style="font-size: 1.6rem; margin-bottom: 12px;">Mini-Games</h3>
-            <p style="font-size: 0.95rem; max-width: 40ch; margin-bottom: 30px;">Three games targeting reaction time, memory sequencing, and visual focus, each linked to a specific brain region.</p>
-          </div>
-          <button class="btn btn-primary" style="align-self: flex-start;" onclick="location.href='brain_games.html'">Play Now →</button>
-        </div>
-
-      </div>
-
-      <!-- What each game tests — quiet info row -->
-      <div style="margin-top: 50px; padding-top: 40px; border-top: 1px solid var(--border-subtle); display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
-        <div>
-          <div style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--text-navy); margin-bottom: 6px;">Reaction Speed</div>
-          <p style="font-size: 0.85rem;">Tests your brainstem and cerebellum's ability to process and respond to sudden stimuli.</p>
-        </div>
-        <div>
-          <div style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--text-navy); margin-bottom: 6px;">Memory Sequencing</div>
-          <p style="font-size: 0.85rem;">Exercises the hippocampus and prefrontal cortex through pattern recall and ordered repetition.</p>
-        </div>
-        <div>
-          <div style="font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--text-navy); margin-bottom: 6px;">Visual Focus</div>
-          <p style="font-size: 0.85rem;">Engages the occipital lobe and attention networks to locate and click on moving visual targets.</p>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <footer>
@@ -109,5 +81,13 @@
   </footer>
 
   <script src="main.js"></script>
+<script src="np-progress.js"></script>
+  <script>
+(function () {
+  const s = NPPassport.get(), n = NPPassport.count(), L = Object.keys(NPPassport.LABS), m = L.filter(k => s.labs[k]).length; if (!n && !m) return;
+  const $ = id => document.getElementById(id); $('pp').hidden = false; $('pp-n').textContent = n + ' of 10'; $('pp-l').textContent = m + ' of ' + L.length; $('pp-b').style.width = (n + m) / (10 + L.length) * 100 + '%';
+  document.querySelectorAll('[data-lab]').forEach(a => { if (s.labs[a.dataset.lab] && a.querySelector('.meta')) a.querySelector('.meta').textContent = 'Finished'; });
+})();
+  </script>
 </body>
 </html>

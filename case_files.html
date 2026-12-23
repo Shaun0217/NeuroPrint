@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Files | NeuroPrint</title>
+  <meta name="description" content="Ten fictional patients. Examine each one, read the clues, then tap the damaged region on a 3D brain, on the correct side.">
+  <link rel="canonical" href="https://neuroprint.info/case_files.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="Case Files | NeuroPrint">
+  <meta property="og:description" content="Ten fictional patients. Examine each one, read the clues, then tap the damaged region on a 3D brain, on the correct side.">
+  <meta property="og:url" content="https://neuroprint.info/case_files.html">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="resized_logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="labs.css">
+  <script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"
+  } }
+  </script>
+<style>
+  .case-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .case-tabs button { min-width: 46px; }
+  .case-tabs .solved:not([aria-pressed="true"]) { border-color: var(--good); color: var(--good); }
+  .story { font-size: 1.05rem; color: #33415a; }
+  .tests { display: grid; gap: 8px; margin: 6px 0 16px; }
+  .tests button { text-align: left; width: 100%; font: 600 .95rem/1.4 'Outfit', sans-serif; color: var(--text-navy); background: var(--bg-warm); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 12px 14px; cursor: pointer; }
+  .tests button:hover:not(:disabled) { border-color: var(--accent-neuro); }
+  .tests button:disabled { cursor: default; background: var(--bg-white); }
+  .tests button span { display: block; font: 400 .93rem/1.55 'Inter', sans-serif; color: #475569; margin-top: 4px; }
+  .sidekey { position: absolute; top: 12px; left: 16px; z-index: 3; color: #c4cbd8; font-size: .85rem; pointer-events: none; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo-container"><img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img"><span class="logo-text">NeuroPrint</span></div>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="explore_brain_nav.html">Brain Regions</a>
+      <a href="brain_3d.html">3D Model</a>
+      <a href="games_nav.html" class="active">Labs &amp; Games</a>
+      <a href="request_model.html">Request a Model</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+    </nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
+  </header>
+  <div id="menu-overlay">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="explore_brain_nav.html">Brain Regions</a>
+    <a href="brain_3d.html">3D Model</a>
+    <a href="games_nav.html">Labs &amp; Games</a>
+    <a href="request_model.html">Request a Model</a>
+    <a href="contact.html">Contact</a>
+    <a href="resources.html">For Teachers</a>
+    <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+  </div>
+
+  <main>
+<section class="lab-hero">
+      <a class="lab-back" href="games_nav.html">← Labs &amp; Games</a>
+      <h1>Case files.</h1>
+      <p>Before brain scans, neurologists found damage by examining the patient and reasoning backward. Run only the tests you need, then tap the damaged spot. The side matters.</p>
+    </section>
+    <section class="lab">
+      <div class="case-tabs" id="tabs" role="group" aria-label="Choose a case"></div>
+      <div class="lab-split">
+        <div id="stage">
+          <div class="sidekey" id="sidekey" aria-hidden="true"></div>
+          <div class="stage-tools"><button id="flip">See the other side</button><button id="open" aria-pressed="false">Open the model</button></div>
+        </div>
+        <div class="panel">
+          <h2 id="c-title"></h2>
+          <p class="story" id="c-story"></p>
+          <h3>Examine the patient</h3>
+          <div class="tests" id="tests"></div>
+          <div id="said" aria-live="polite"></div>
+          <div class="push row"><button class="btn btn-primary btn-small" id="next" hidden>Next patient</button><button class="btn btn-secondary btn-small" id="reveal" hidden>Show the answer</button><span class="small muted" id="tally"></span></div>
+        </div>
+      </div>
+      <details style="margin-top: 24px;"><summary style="cursor: pointer; font-weight: 600; margin-bottom: 14px;">Answer with buttons instead</summary><div id="buttons"></div></details>
+
+      <div class="lab-block lab-cols">
+        <div><h3>Three rules that solve most cases</h3><p>The cortex works on the opposite side of the body. The cerebellum works on the same side. Language is on the left in most people.</p></div>
+        <div><h3>In class</h3><p>Give each group two cases. They present the symptom, the region and the one test that settled it. It pairs with Lab C in the <a href="resources.html">Teacher Guide</a>.</p></div>
+        <div><h3>Not medical advice</h3><p>These patients are invented and simplified. Real damage rarely stays inside one region. Sudden weakness, numbness, or trouble speaking or seeing is an emergency: call 911 or your local number.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85rem;">
+        <span>&copy; 2026 NeuroPrint. All rights reserved.</span>
+        <span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+<script src="np-progress.js"></script>
+  <script type="module">
+import { createBrain, regionButtons, byId } from './brain-engine.js';
+/* side: 'L' | 'R' | null (either side counts). also: other regions accepted, with a note. */
+const CASES = [
+  { t: 'The dropped coffee', region: 'motor', side: 'R', s: 'Dana, 61, woke up and dropped a mug. The left hand will not grip and the left side of the mouth droops. Thinking and speech are clear.',
+    e: [['Test strength', 'Left arm and left face are weak. The right side is normal.'], ['Test touch with a cotton swab', 'Dana feels it equally well on both hands.'], ['Test vision', 'Normal on both sides.']],
+    y: 'Weak but not numb means the motor strip, not the touch strip behind it. The left body is weak, so the damage is on the right.' },
+  { t: 'Half a page', region: 'occipital', side: 'L', s: 'Marcus, 54, keeps bumping his right shoulder on door frames. When he reads, the ends of the lines are missing.',
+    e: [['Check each eye alone', 'Both eyes are healthy. With either eye covered, everything to the right of center is gone.'], ['Test strength and touch', 'Normal.'], ['Ask him to describe the room', 'He says right away that the right side is missing. He knows something is wrong.']],
+    y: 'The same half is missing from both eyes, so the problem is in the brain, not an eye. The left occipital lobe sees the right half of the world.' },
+  { t: 'The unsteady hand', region: 'cerebellum', side: 'L', s: 'Priya, 38, reaches for a pen with the left hand and overshoots it. Walking feels like being on a boat.',
+    e: [['Test strength', 'Full strength in both arms and both legs.'], ['Finger to nose', 'The right hand is smooth. The left hand wobbles more and more as it gets close.'], ['Walk heel to toe', 'Priya sways and falls toward the left.']],
+    y: 'Strong but uncoordinated points to the cerebellum. It serves its own side of the body, so a clumsy left hand means the left half.' },
+  { t: 'Every day is new', region: 'temporal', side: null, s: 'Leo, 47, had a brain infection last year. He chats easily about childhood, but he introduces himself again each time you walk back in.',
+    e: [['Give him three words to remember', 'He repeats them at once. Five minutes later he does not remember being asked.'], ['Ask about his school years', 'Rich, accurate detail.'], ['Teach him to trace a star in a mirror', 'He improves every day, though he swears he has never done it before.']],
+    y: 'Old memories and new skills are intact, but new events do not stick. That is the hippocampus, inside the temporal lobe. A case like this usually involves both sides, so either side counts. It resembles the famous patient H.M.' },
+  { t: 'Words that won’t come', region: 'frontal', side: 'L', also: ['prefrontal'], s: 'Ruth, 66, knows exactly what she wants to say. What comes out is “Dog… walk… no… ugh.” She is frustrated.',
+    e: [['Ask her to follow instructions', '“Touch your ear, then point to the door.” She does it perfectly.'], ['Ask her to sing Happy Birthday', 'The words come out much more easily.'], ['Test the face and hand', 'The right hand is slightly weak.']],
+    y: 'She understands but cannot produce speech, which is Broca’s aphasia. Broca’s area is low in the left frontal lobe, right where the frontal and prefrontal regions meet on this model.' },
+  { t: 'The one-sided clock', region: 'parietal', side: 'R', s: 'Walt, 70, had a stroke. He dresses only his right arm and says the left one belongs to someone else.',
+    e: [['Ask him to draw a clock', 'All twelve numbers are crowded onto the right half.'], ['Check vision, one side at a time', 'He can see a finger wiggled on the left if nothing else is happening.'], ['Wiggle fingers on both sides at once', 'He reports only the right one.']],
+    y: 'He can see the left side but does not attend to it. That is neglect, and it follows damage to the right parietal lobe.' },
+  { t: 'The key in the pocket', region: 'somatosensory', side: 'L', s: 'Sam, 29, cannot find keys in a right pocket without looking. “I can tell something is there. I just can’t tell what.”',
+    e: [['Test strength', 'Normal in both hands.'], ['Place a coin in each hand, eyes closed', 'Left hand: “a quarter”. Right hand: “something small?”'], ['Touch the right palm at two points', 'Sam feels one touch, not two.']],
+    y: 'Strength is fine but detailed touch is lost in the right hand. That is the left somatosensory cortex, just behind the motor strip.' },
+  { t: 'Not himself', region: 'prefrontal', side: null, s: 'Theo, 24, hit his forehead in a bike crash three months ago. Tests at the hospital looked normal. His family says he is a different person.',
+    e: [['Strength, touch, vision, speech', 'All normal.'], ['Sort cards by a rule, then change the rule', 'He keeps using the old rule and says he knows it is wrong.'], ['Talk to his sister', 'He quit his job on a whim, interrupts everyone and cannot plan a meal.']],
+    y: 'Movement and senses are intact, but planning, flexibility and self-control are not. That is the prefrontal cortex. Either side counts here.' },
+  { t: 'Two minds about it', region: 'callosum', side: null, s: 'Years ago, Joan, 52, had surgery for severe epilepsy. Life is normal, with odd moments: one hand buttons a shirt while the other undoes it.',
+    e: [['Key in the right hand, eyes closed', '“It’s a key.”'], ['Key in the left hand, eyes closed', 'She cannot name it, but the left hand can pick the same key out of a bag.'], ['Test strength and touch', 'Normal in both hands.']],
+    y: 'The right hemisphere feels the key, but the word is on the left, and the two cannot talk. The bridge between them, the corpus callosum, has been cut.' },
+  { t: 'The patient who can’t stay awake', region: 'brainstem', side: null, s: 'Ivy, 45, came in by ambulance: very drowsy, seeing double and choking on water.',
+    e: [['Watch her breathing', 'Irregular, with long pauses.'], ['Check eyes and swallowing', 'The eyes do not move together and the gag reflex is weak.'], ['Test strength', 'Weak on both sides of the body.']],
+    y: 'Wakefulness, breathing, eye movements and swallowing are all run from one small place, where every pathway between brain and body also squeezes through: the brainstem.' }
+];
+const $ = id => document.getElementById(id), KEY = 'neuroprint.cases.v1';
+let brain, n = 0, used = 0, misses = 0, over = false, view = 'L';
+let solved = {}; try { solved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { /* start fresh */ }
+const sideName = { L: 'left', R: 'right' };
+function tabs() {
+  $('tabs').innerHTML = '';
+  CASES.forEach((c, k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (solved[k] ? ' solved' : ''); b.textContent = (k + 1) + (solved[k] ? ' ✓' : ''); b.setAttribute('aria-pressed', String(k === n)); b.setAttribute('aria-label', `Case ${k + 1}: ${c.t}${solved[k] ? ', solved' : ''}`); b.addEventListener('click', () => load(k)); $('tabs').appendChild(b); });
+  $('tally').textContent = `${Object.keys(solved).length} of ${CASES.length} solved`;
+}
+function load(k) {
+  n = k; used = 0; misses = 0; over = false; const c = CASES[k];
+  $('c-title').textContent = c.t; $('c-story').textContent = c.s; $('said').innerHTML = '<p class="small">When you are ready, tap the damaged region on the brain.</p>';
+  $('next').hidden = true; $('reveal').hidden = true; $('tests').innerHTML = '';
+  c.e.forEach(([q, a]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.addEventListener('click', () => { used++; b.disabled = true; const s = document.createElement('span'); s.textContent = a; b.appendChild(s); }); $('tests').appendChild(b); });
+  document.querySelectorAll('#buttons button').forEach(b => { b.className = ''; b.disabled = false; });
+  if (brain) { brain.highlight([]); open(false); }
+  tabs();
+}
+const say = (c, h, b) => { $('said').innerHTML = `<div class="verdict ${c}"><strong>${h}</strong><p>${b}</p></div>`; };
+function answer(p) {
+  if (over) return; const c = CASES[n];
+  const reg = p.id === c.region || (c.also || []).includes(p.id), mid = ['callosum', 'brainstem'].includes(c.region), sideOK = !c.side || mid || p.side === c.side;
+  if (reg && sideOK) return win(c, p.side);
+  misses++;
+  if (p.id === 'deep') say('bad', 'That is the inner wall.', 'The thalamus and ventricles are there. The answer is one of the ten regions.');
+  else if (reg) say('bad', 'Right region, wrong side.', c.region === 'cerebellum' ? 'The cerebellum serves its own side of the body. Which side is clumsy?' : 'The cortex works on the opposite side. Which side of the body, or of the view, is affected?');
+  else say('bad', `Damage to the ${p.name.toLowerCase()} would look different.`, used < c.e.length ? 'Try another test, then look again.' : 'Reread the test results. What still works? That rules regions out.');
+  if (brain && p.id !== 'deep') brain.highlight([{ id: p.id, side: mid || ['callosum', 'brainstem'].includes(p.id) ? undefined : p.side, color: 0xb3533f }], { dim: true });
+  if (misses >= 2) $('reveal').hidden = false;
+}
+function win(c, side, told) {
+  over = true; const name = byId[c.region].name.toLowerCase(), s = c.side ? sideName[c.side] + ' ' : '';
+  if (!told) { solved[n] = 1; try { localStorage.setItem(KEY, JSON.stringify(solved)); } catch (e) { /* not saved */ } if (Object.keys(solved).length >= 5) NPPassport.finish('cases'); }
+  const how = told ? '' : misses ? '' : used === 0 ? ' And no tests at all.' : used < c.e.length ? ` You needed only ${used} test${used > 1 ? 's' : ''}.` : '';
+  say(told ? '' : 'good', (told ? 'It was the ' : 'Yes, the ') + s + name + '.' + how, `${c.y} <a href="${byId[c.region].href}">Read about the ${name}</a>`);
+  if (brain) { if (c.region === 'callosum' || c.region === 'brainstem') open(true); const sd = c.side || (['callosum', 'brainstem'].includes(c.region) ? undefined : null); brain.highlight([{ id: c.region, side: sd || undefined }], { dim: true }); if (!brain.open) { view = c.side || side || 'L'; brain.lookAtRegion(c.region, view); } }
+  $('next').hidden = false; $('next').textContent = n === CASES.length - 1 ? 'Back to the first patient' : 'Next patient'; $('reveal').hidden = true; tabs();
+}
+function open(v) { $('open').setAttribute('aria-pressed', String(v)); $('open').textContent = v ? 'Close the model' : 'Open the model'; $('flip').hidden = v; brain.setOpen(v ? 1 : 0); if (v) { view = 'L'; brain.flyTo([-0.97, 0.1, -0.15], { ms: 900 }); } }
+$('next').addEventListener('click', () => load((n + 1) % CASES.length));
+$('reveal').addEventListener('click', () => win(CASES[n], CASES[n].side, true));
+$('open').addEventListener('click', () => brain && open(!brain.open));
+$('flip').addEventListener('click', () => { if (brain) brain.flyTo([brain.camera.position.x < 0 ? 0.93 : -0.93, 0.2, -0.31]); });
+regionButtons($('buttons'), answer, { sides: true }); load(0);
+try {
+  brain = await createBrain($('stage'), { fit: 1.02, onPick: answer });
+  /* always say which hemisphere is facing the viewer */
+  let last = '';
+  brain.tickers.add(() => { const x = brain.camera.position.x, t = brain.open ? 'Opened: inner face of the right half' : x < -70 ? 'You are looking at the LEFT side' : x > 70 ? 'You are looking at the RIGHT side' : brain.camera.position.z < 0 ? 'From the front: the patient’s right is on your left' : 'From behind: left is on your left'; if (t !== last) { last = t; $('sidekey').textContent = t; } });
+} catch (e) { if (!e.handled) throw e; document.querySelector('details').open = true; document.querySelector('.stage-tools').hidden = true; }
+window.__case = { answer, CASES };
+  </script>
+</body>
+</html>
