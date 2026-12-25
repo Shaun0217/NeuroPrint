@@ -107,6 +107,7 @@
 .track > i { display: block; height: 100%; background: var(--accent-neuro); transition: width 0.3s ease; }
 
 /* ---------- lab directory ---------- */
+.plain a[href] { text-decoration: none; } .plain a h3 { text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: .22em; } .plain a:hover h3 { text-decoration-color: var(--ink); }
 .lab-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
 .lab-card { display: flex; flex-direction: column; background: var(--bg-white); border: 1px solid var(--border-subtle); border-radius: 4px; overflow: hidden; color: inherit; font-weight: 400; }
 .lab-card { text-decoration: none; }

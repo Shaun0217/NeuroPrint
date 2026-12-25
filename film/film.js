@@ -81,9 +81,10 @@ uniform mat4 view,proj;uniform float turn;out vec3 n,p,q;out float a;flat out fl
 void main(){float c=cos(turn+at.w),s=sin(turn+at.w);mat3 r=mat3(c,0,-s,0,1,0,s,0,c);vec4 m=view*vec4(r*(pos-vec3(0,0,14))+vec3(0,0,14)+at.xyz,1.);p=m.xyz;q=pos;n=mat3(view)*(r*nor);a=ao.x;stand=step(63.5,piece);gl_Position=proj*m;}`;
 const CFS = `#version 300 es
 precision highp float;in vec3 n,p,q;in float a;flat in float stand;uniform float amt,near,far;uniform mat4 view;out vec4 o;${LIGHT}
-void main(){vec3 N=normalize(n);if(!gl_FrontFacing)N=-N;float l=q.y*(stand>.5?.7:1.35),w=clamp(1.-fwidth(l)*1.5,0.,1.);N=normalize(N+(mat3(view)*vec3(0,1,0))*sin(l*6.28318)*.15*w);
+void main(){if(amt<.6&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>amt*1.7)discard;   // dissolve in, so a faded model never hides the one in front
+ vec3 N=normalize(n);if(!gl_FrontFacing)N=-N;float l=q.y*(stand>.5?.7:1.35),w=clamp(1.-fwidth(l)*1.5,0.,1.);N=normalize(N+(mat3(view)*vec3(0,1,0))*sin(l*6.28318)*.15*w);
  vec3 c=stand>.5?vec3(.10,.030,.017):vec3(.285,.30,.305);float A=stand>.5?1.:pow(clamp(a*1.12+.02,0.,1.),.7);float fog=1.-smoothstep(near,far,-p.z);
- o=vec4(finish(plastic(N,normalize(-p),c,A)*fog*fog*amt),1.);}`;
+ o=vec4(finish(plastic(N,normalize(-p),c,A)*fog*fog*mix(.35,1.,amt)),1.);}`;
 
 /* ---------- the ten regions, in the order they come apart ---------- */
 export const ORDER = [
@@ -180,7 +181,7 @@ export async function startFilm({ canvas, scenes, crowd = 30, onFrame, onSlow, s
   function where() {                                    // which scene, how far through it, how far towards the next
     if (!boxes.length) return { i: 0, u: 0, e: 0 }; const y = scrollY, vh = innerHeight; let i = 0; while (i < boxes.length - 1 && y >= boxes[i + 1][0]) i++;
     const [top, h] = boxes[i], pin = Math.max(1, h - vh);
-    return { i, u: clamp((y - top) / pin), e: i < boxes.length - 1 ? clamp((y - top - pin) / vh) : 0 };
+    return { i, u: clamp((y - top) / pin), e: i < boxes.length - 1 ? clamp((y - top - pin) / Math.max(1, boxes[i + 1][0] - top - pin)) : 0 };
   }
   function target(at, w) {
     const a = S[at.i](at.i === 0 ? 0 : at.u, w); if (!at.e) return a;
@@ -242,7 +243,7 @@ export async function startFilm({ canvas, scenes, crowd = 30, onFrame, onSlow, s
       const q = use(P.label); gl.bindVertexArray(vLabel); gl.bindTexture(gl.TEXTURE_2D, texture);
       LABELS.forEach(([, half], i) => { const a = seg(s.labels, i, i + 1); if (a <= 0) return; const m = half < 0 ? new Float32Array(ident) : swing(-ang), lift = (1 - a) * 60; m[12] += lift; gl.uniformMatrix4fv(loc(q, 'model'), false, m); gl.drawArrays(gl.TRIANGLES, i * 6, 6); });
     }
-    if (s.crowd > .02 && crowdMesh) {
+    if (s.crowd > .3 && crowdMesh) {
       const q = use(P.crowd); gl.uniform1f(loc(q, 'amt'), seg(s.crowd, .3, 1)); gl.uniform1f(loc(q, 'turn'), turn); gl.uniform1f(loc(q, 'near'), dist * .8); gl.uniform1f(loc(q, 'far'), dist + 1500);
       gl.enable(gl.CULL_FACE); gl.bindVertexArray(crowdMesh.brains); gl.drawElementsInstanced(gl.TRIANGLES, crowdMesh.n, gl.UNSIGNED_INT, 0, crowdMesh.count - 1);
       gl.bindVertexArray(crowdMesh.stands); gl.drawElementsInstanced(gl.TRIANGLES, crowdMesh.s, gl.UNSIGNED_INT, crowdMesh.n * 4, crowdMesh.count); gl.disable(gl.CULL_FACE);
