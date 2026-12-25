@@ -4,7 +4,9 @@ const $=id=>document.getElementById(id),clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const V3=THREE.Vector3,mni=p=>new V3(p[0],p[2],-p[1]);           // scan coordinates to screen axes
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const R=window.REGIONS,J=window.JOURNEYS,byId=Object.fromEntries(R.map(r=>[r.id,r]));
-const canvas=$('gl'),gl=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+const canvas=$('gl');let gl;
+try{gl=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}
+catch(e){$('load').classList.add('no');$('load').querySelector('span').textContent='This browser could not start 3D graphics.';throw e}
 gl.setPixelRatio(Math.min(devicePixelRatio||1,2));gl.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,10,2000),root=new THREE.Group();scene.add(root);
 const CENTER=mni([0,-17,2]);root.position.copy(CENTER).negate();
@@ -185,5 +187,5 @@ function tick(dt){const e=calm?1:1-Math.exp(-dt*7),es=calm?1:1-Math.exp(-dt*5);U
 let hoverN=0;scene.background=null;
 scene.background=new THREE.Color(0x000000);
 window.NP={view,tick,render:()=>gl.render(scene,cam),pickAt,setMode,select,startJourney,step,setGlass,setView,names,startQuiz:k=>{setMode('quiz');startQuiz(k)},quiz:()=>q,nextQ,answerTap,apart:v=>{tApart=v},ff:(s)=>{for(let i=0;i<s*30;i++)tick(1/30);gl.render(scene,cam)}};
-loadGeometry().then(()=>{size();const h=location.hash.slice(1);setMode('explore');if(byId[h])select(h);tick(0);view.dist=fit();$('load').style.opacity=0;setTimeout(()=>$('load').hidden=true,500);NP.ready=1;if(!window.NOLOOP)requestAnimationFrame(frame)}).catch(e=>{$('load').firstElementChild.textContent=typeof DecompressionStream==='undefined'?'This browser is too old for the 3D brain. Try updating it.':'The brain did not load. Refresh to try again.'});
+loadGeometry().then(()=>{size();const h=location.hash.slice(1);setMode('explore');if(byId[h])select(h);tick(0);view.dist=fit();$('load').style.opacity=0;setTimeout(()=>$('load').hidden=true,500);NP.ready=1;if(!window.NOLOOP)requestAnimationFrame(frame)}).catch(e=>{$('load').querySelector('span').textContent=typeof DecompressionStream==='undefined'?'This browser is too old for the 3D brain. Try updating it.':'The brain did not load. Refresh to try again.'});
 }

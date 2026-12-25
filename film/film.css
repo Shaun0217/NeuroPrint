@@ -27,7 +27,7 @@
 .film .s2 { height: 290svh; } .film .s3 { height: 210svh; } .film .s4 { height: 300svh; } .film .s5 { height: 135svh; }
 /* scenes overlap a little, so the change from one to the next takes about half a screen. The empty part of a scene must not block the links under it. */
 .film .s2 { margin-top: -55svh; } .film .s3 { margin-top: -35svh; } .film .s4 { margin-top: -50svh; } .film .s5 { margin-top: -22svh; }
-.film .pin { pointer-events: none; } .film .cap, .film .past, .film .hold { pointer-events: auto; }
+.film .scene, .film .pin { pointer-events: none; } .film .cap, .film .past, .film .hold { pointer-events: auto; }
 .film .still { height: 100lvh; bottom: auto; transition: opacity .7s ease .25s; }
 .film.live .stage canvas { opacity: 1; } .film.live .still { opacity: 0; }
 .film .turns { display: grid; } .film .turns p { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; } .film .turns p.on { opacity: 1; visibility: visible; transition: opacity .35s ease; }
@@ -46,7 +46,7 @@
 @media (max-height: 560px) and (orientation: landscape) { .names a { font-size: .92rem !important; padding: 0 !important; } .film .now { display: none; } .pin { min-height: 0; padding-bottom: 20px; } }
 
 /* ---------- after the film ---------- */
-.next { position: relative; z-index: 2; background: #000; max-width: calc(var(--wide) + 2 * var(--edge)); margin: 0 auto; padding: clamp(56px, 9vw, 120px) var(--edge); outline: 0; scroll-margin-top: var(--head); }
+.next { position: relative; z-index: 2; background: #000; max-width: calc(var(--wide) + 2 * var(--edge)); margin: 0 auto; padding: clamp(56px, 9vw, 120px) var(--edge); outline: 0; }
 .doors a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 40px; align-items: baseline; padding: clamp(18px, 2.6vw, 30px) 0; text-decoration: none; }
 .doors b { font-weight: 400; font-size: clamp(1.7rem, 4vw, 3.1rem); letter-spacing: -.04em; line-height: 1.1; } .doors span { color: var(--soft); font-weight: 350; } .doors a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; }
 .all { margin-top: clamp(52px, 8vw, 100px); } .all h2 { font-size: 1.35rem; letter-spacing: -.02em; } .all ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 30px; margin-top: 14px; } .all a { display: inline-block; padding: 10px 0; }

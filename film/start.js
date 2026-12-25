@@ -26,6 +26,12 @@ function follow() { const vh = innerHeight, y = scrollY; if (root.classList.cont
 
 if (root.classList.contains('film')) {
   follow(); addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow);
+  /* keyboard: when a link inside a scene gets focus, go to where that scene is in place */
+  addEventListener('focusin', e => {
+    const s = e.target.closest('.scene'); if (!s || !e.target.matches(':focus-visible')) return;
+    const top = s.offsetTop + reel.offsetTop, end = top + s.offsetHeight - innerHeight;
+    if (scrollY < top - 2 || scrollY > end + 2) requestAnimationFrame(() => scrollTo(0, scrollY < top ? top : end));
+  });
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => { if (e.matches) location.reload(); });
   const start = async () => {
     if (scrollY > reel.offsetTop + reel.offsetHeight) { addEventListener('scroll', () => load(), { once: true, passive: true }); return; }

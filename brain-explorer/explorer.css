@@ -35,3 +35,4 @@ details summary { cursor: pointer; min-height: 32px; margin-top: 14px; }
   #tools { left: 10px; right: 10px; bottom: 12px; gap: 6px; flex-wrap: nowrap; } .views { display: none; } #pull { flex: 1; min-width: 0; padding: 0 12px; } #pull span { font-size: .92rem; white-space: nowrap; } #apart { width: auto; flex: 1; min-width: 40px; } #tools button { padding: 8px 11px; font-size: .92rem; white-space: nowrap; }
   #ask { top: 66px; padding: 10px 16px 12px; width: max-content; max-width: calc(100vw - 20px); } #score { top: auto; bottom: 72px; left: 10px; grid-auto-flow: column; } #score div { min-width: 92px; padding: 6px 10px; } #score b { font-size: 1.4rem; } #pick { bottom: 140px; }
 }
+#load.no { z-index: 5; } #load.no i { display: none; } #load.no ~ *, main:has(#load.no) :is(#bar [role=tablist], #tools, #card) { visibility: hidden; }

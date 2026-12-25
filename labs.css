@@ -20,7 +20,7 @@
 .lab-band { border-top: 1px solid var(--border-subtle); }
 .lab-band .lab-inner { max-width: 1200px; margin: 0 auto; padding: 56px 40px; }
 .lab-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 40px; }
-.lab-cols h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.lab-cols h3, .lab-cols h2 { font-size: 1.15rem; margin-bottom: 8px; }
 .lab-cols p { font-size: 0.96rem; }
 
 /* ---------- 3D stage ---------- */
@@ -112,19 +112,19 @@
 .lab-card { display: flex; flex-direction: column; background: var(--bg-white); border: 1px solid var(--border-subtle); border-radius: 4px; overflow: hidden; color: inherit; font-weight: 400; }
 .lab-card { text-decoration: none; }
 .lab-card:hover { border-color: var(--line-strong); }
-.lab-card:hover h3 { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.lab-card:hover h2 { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .lab-card .art { height: 210px; overflow: hidden; background: var(--bg-navy); display: block; }
 .lab-card .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .lab-card .txt { display: block; }
 .lab-card .meta { display: block; }
 .lab-card .txt { padding: 20px 22px 22px; }
-.lab-card h3 { font-size: 1.2rem; margin-bottom: 6px; }
+.lab-card h2 { font-weight: 500; line-height: 1.3; letter-spacing: -.01em; font-size: 1.2rem; margin-bottom: 6px; }
 .lab-card p { font-size: 0.94rem; line-height: 1.6; }
 .lab-card .meta { margin-top: 10px; font-size: 0.86rem; color: var(--accent-neuro-dark); font-weight: 450; }
 .lab-card.wide { grid-column: 1 / -1; flex-direction: row; background: var(--bg-navy); border-color: var(--bg-navy); }
 .lab-card.wide .art { flex: 1.1; height: 360px; }
 .lab-card.wide .txt { flex: 1; padding: 40px; align-self: center; }
-.lab-card.wide h3 { color: var(--text-warm); font-size: 1.8rem; }
+.lab-card.wide h2 { color: var(--text-warm); font-size: 1.8rem; }
 .lab-card.wide p { color: var(--soft); font-size: 1.02rem; }
 .lab-card.wide .meta { color: var(--ink); }
 

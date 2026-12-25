@@ -133,12 +133,6 @@ select.form-control { appearance: none; -webkit-appearance: none; padding-right:
 select.form-control option { background: var(--panel); color: var(--ink); }
 .check { display: flex !important; align-items: center; gap: 12px; cursor: pointer; } .check input { width: 22px; height: 22px; accent-color: var(--ink); flex: none; }
 
-/* ---------- parts the mini-games and older pages use ---------- */
-.custom-modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, .72); display: flex; align-items: center; justify-content: center; z-index: 2000; }
-.custom-modal { max-width: 420px; width: 90%; padding: 34px; border-radius: 4px; background: var(--panel); border: 1px solid var(--line-strong); }
-.custom-modal h3 { font-size: 1.4rem; margin-bottom: 10px; } .custom-modal p { margin-bottom: 26px; }
-@keyframes fadeIn { from { opacity: 0; } }
-
 /* ---------- footer ---------- */
 footer { border-top: 1px solid var(--line); padding: 44px var(--edge) 52px; font-size: .95rem; color: var(--soft); }
 .foot { max-width: var(--wide); margin: 0 auto; display: grid; gap: 30px; }
@@ -146,3 +140,5 @@ footer { border-top: 1px solid var(--line); padding: 44px var(--edge) 52px; font
 .foot div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; color: var(--faint); font-size: .9rem; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+.rows > li h2 { font-size: 1.2rem; font-weight: 500; line-height: 1.3; letter-spacing: -.01em; }
