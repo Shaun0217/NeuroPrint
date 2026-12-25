@@ -28,7 +28,7 @@ function toStills() {
   root.className = 'stills'; pins.flat().forEach(e => { e.style.opacity = e.style.pointerEvents = ''; }); document.querySelectorAll('.hold').forEach(h => { h.hidden = true; }); turns.forEach(p => p.classList.add('on'));
   if (inside) scrollTo(0, scenes[k].offsetTop + reel.offsetTop);
 }
-function follow() { if (root.classList.contains('stills')) return; const vh = innerHeight, y = scrollY; if (root.classList.contains('film')) fade(y, vh); let i = 0; scenes.forEach((s, j) => { if (y >= s.offsetTop + reel.offsetTop - 1) i = j; }); const s = scenes[i]; captions(i, Math.max(0, Math.min(1, (y - s.offsetTop - reel.offsetTop) / Math.max(1, s.offsetHeight - vh)))); }
+function follow() { if (root.classList.contains('stills')) return; const vh = innerHeight, y = scrollY; if (root.classList.contains('film')) fade(y, vh); let i = 0; scenes.forEach((s, j) => { if (y >= s.offsetTop + reel.offsetTop - 1) i = j; }); scenes.forEach((s, j) => s.classList.toggle('here', j === i)); const s = scenes[i]; captions(i, Math.max(0, Math.min(1, (y - s.offsetTop - reel.offsetTop) / Math.max(1, s.offsetHeight - vh)))); }
 
 if (root.classList.contains('film')) {
   follow(); addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow);

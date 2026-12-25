@@ -61,7 +61,7 @@
     <div class="reel" id="reel">
       <div class="stage" aria-hidden="true"><canvas id="screen"></canvas></div>
 
-      <section class="scene s1">
+      <section class="scene s1 here">
         <div class="pin">
           <picture class="still"><source media="(max-aspect-ratio: 4/5)" srcset="film/scene-1-tall.webp"><img src="film/scene-1-wide.webp" alt="" width="1800" height="900" fetchpriority="high"></picture>
           <div class="cap">
@@ -184,6 +184,6 @@
 
   <script src="main.js"></script>
   <script src="site-config.js"></script>
-  <script type="module" src="film/start.js"></script>
+  <script type="module" src="film/start.js" onerror="document.documentElement.className='stills'"></script>
 </body>
 </html>

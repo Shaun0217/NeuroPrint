@@ -30,6 +30,8 @@
 .film .s2 { margin-top: -55svh; } .film .s3 { margin-top: -35svh; } .film .s4 { margin-top: -50svh; } .film .s5 { margin-top: -22svh; }
 .film .scene, .film .pin { pointer-events: none; } .film .cap, .film .past, .film .hold { pointer-events: auto; }
 .film .still { height: 100lvh; bottom: auto; transition: opacity .7s ease .25s; }
+/* scenes overlap, so until the 3D is up only the scene you are in shows its picture and words */
+.film .scene:not(.here) :is(.still, .cap) { opacity: 0; }
 .film.live .stage canvas { opacity: 1; } .film.live .still { opacity: 0; }
 .film .turns { display: grid; } .film .turns p { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; } .film .turns p.on { opacity: 1; visibility: visible; transition: opacity .35s ease; }
 .film .cap:focus-within, .film .past:focus, .film .hold:focus { opacity: 1 !important; }
