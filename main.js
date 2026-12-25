@@ -1,101 +1,25 @@
-// NeuroPrint Global Client Interactions
+/* Shared by every page: the phone menu, plus the two dialogs the mini-games use. */
 
-document.addEventListener('DOMContentLoaded', () => {
-  // 1. Header scroll animation (subtle header border/shadow styling)
-  const header = document.querySelector('header');
-  if (header) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 20) {
-        header.style.boxShadow = '0 4px 20px rgba(12, 18, 34, 0.1)';
-      } else {
-        header.style.boxShadow = 'none';
-      }
-    });
-  }
-
-  // 2. Setup intersection observer for counter elements
-  setupCounters();
+function menu(open) {
+  const m = document.getElementById('menu-overlay'), b = document.getElementById('menu-toggle');
+  if (!m || !b) return;
+  m.classList.toggle('active', open);
+  b.setAttribute('aria-expanded', open);
+  b.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+  document.documentElement.style.overflow = open ? 'hidden' : '';
+}
+function toggleMenu() { menu(!document.getElementById('menu-overlay').classList.contains('active')); }
+function closeMenu() { menu(false); }
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.querySelector('#menu-overlay.active')) { menu(false); document.getElementById('menu-toggle').focus(); }
 });
+document.addEventListener('click', e => { if (e.target.closest('#menu-overlay a')) menu(false); });
+matchMedia('(min-width: 1101px)').addEventListener('change', e => { if (e.matches) menu(false); });
 
-// Mobile menu drawer toggle
-function toggleMenu() {
-  const menuOverlay = document.getElementById('menu-overlay');
-  const menuToggle = document.getElementById('menu-toggle');
-
-  if (!menuOverlay || !menuToggle) return;
-
-  // Inject backdrop element once
-  let backdrop = document.getElementById('menu-backdrop');
-  if (!backdrop) {
-    backdrop = document.createElement('div');
-    backdrop.id = 'menu-backdrop';
-    document.body.appendChild(backdrop);
-    backdrop.addEventListener('click', () => closeMenu());
-  }
-
-  const isActive = menuOverlay.classList.contains('active');
-
-  if (isActive) {
-    closeMenu();
-  } else {
-    menuOverlay.classList.add('active');
-    backdrop.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    menuToggle.innerHTML = '✕';
-    menuToggle.setAttribute('aria-expanded', 'true');
-    // Close when any nav link inside the overlay is tapped
-    menuOverlay.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => closeMenu(), { once: true });
-    });
-  }
-}
-
-function closeMenu() {
-  const menuOverlay = document.getElementById('menu-overlay');
-  const menuToggle = document.getElementById('menu-toggle');
-  const backdrop = document.getElementById('menu-backdrop');
-
-  if (menuOverlay) menuOverlay.classList.remove('active');
-  if (backdrop) backdrop.classList.remove('active');
-  document.body.style.overflow = '';
-  if (menuToggle) {
-    menuToggle.innerHTML = '☰';
-    menuToggle.setAttribute('aria-expanded', 'false');
-  }
-}
-
-// Global counters handler using Intersection Observer
-function setupCounters() {
-  const counters = document.querySelectorAll('.counter');
-  if (counters.length === 0) return;
-  
-  const options = { threshold: 0.3 };
-  const observer = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const counter = entry.target;
-        const target = parseInt(counter.getAttribute('data-target') || '0', 10);
-        const suffix = counter.getAttribute('data-suffix') || '';
-        let count = 0;
-        const duration = 1200; // 1.2 seconds for fluid visual counting
-        const stepTime = Math.max(Math.floor(duration / target), 15);
-        
-        const timer = setInterval(() => {
-          count += Math.ceil(target / (duration / stepTime));
-          if (count >= target) {
-            counter.innerText = target.toLocaleString() + suffix;
-            clearInterval(timer);
-          } else {
-            counter.innerText = count.toLocaleString() + suffix;
-          }
-        }, stepTime);
-        
-        observer.unobserve(counter);
-      }
-    });
-  }, options);
-  
-  counters.forEach(counter => observer.observe(counter));
+/* region pages: plain language or scientific detail */
+function showText(type) {
+  document.querySelectorAll('.text-panel').forEach(p => p.classList.toggle('active', p.id === type));
+  document.querySelectorAll('.toggle-buttons button').forEach(b => { const on = b.id === 'btn-' + type; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
 }
 
 // Custom solid museum modal dialog system (Replaces window.alert)

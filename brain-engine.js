@@ -45,7 +45,9 @@ const HOME_DIR = new THREE.Vector3(-0.93, 0.2, -0.31).normalize();
 const FIT_RADIUS = 100;
 const BASE = new THREE.Color(0xd9beb8);
 const DEEP = new THREE.Color(0xb7a9a4);
-const TEAL = new THREE.Color(0x14b3c2);
+/* each region lights up in the same colour it has on the homepage and region pages */
+const TINT = Object.fromEntries(Object.entries({ prefrontal: 0x8a55f0, frontal: 0xff6a45, motor: 0xff3a5e, somatosensory: 0xffb81f, parietal: 0x1fb89c,
+  temporal: 0x35b8f5, occipital: 0xf87cc6, callosum: 0xf4f1ff, cerebellum: 0x69cc45, brainstem: 0xff9410, deep: 0xe8d9c4 }).map(([k, c]) => [k, new THREE.Color(c)]));
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -113,10 +115,10 @@ export async function createBrain(stage, options = {}) {
   controls.autoRotateSpeed = 0.7;
 
   /* lights ride with the camera, so whatever you are looking at is always lit */
-  scene.add(new THREE.HemisphereLight(0xe6eefc, 0x3a2f2a, 1.5));
+  scene.add(new THREE.HemisphereLight(0xf3efe8, 0x17130f, 1.1));
   const rig = new THREE.Group();
   const key = new THREE.DirectionalLight(0xffffff, 2.1);  key.position.set(-0.7, 1.0, 1.0);
-  const rim = new THREE.DirectionalLight(0xa9c8ff, 0.8);  rim.position.set(1.2, 0.2, -0.4);
+  const rim = new THREE.DirectionalLight(0xfff4e4, 1.1);  rim.position.set(1.2, 0.2, -0.4);
   rig.add(key, rim, key.target, rim.target);
   camera.add(rig);
   scene.add(camera);
@@ -279,7 +281,7 @@ export async function createBrain(stage, options = {}) {
       g.r = c.r * k; g.g = c.g * k; g.b = c.b * k; g.a = glass ? 0.3 : 1;
     });
     for (const it of items) {
-      const c = it.color !== undefined ? new THREE.Color(it.color) : TEAL;
+      const c = it.color !== undefined ? new THREE.Color(it.color) : TINT[it.id] || TINT.deep;
       for (const s of it.side ? [it.side] : ['L', 'R']) {
         const g = goal[slot(byId[it.id].index, s)];
         g.r = c.r; g.g = c.g; g.b = c.b; g.a = glass ? 0.92 : 1;

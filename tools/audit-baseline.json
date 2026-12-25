@@ -1,0 +1,1560 @@
+{
+ "routes": {
+  "404.html": {
+   "title": "Page not found | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "r"
+   ]
+  },
+  "about.html": {
+   "title": "About | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay"
+   ]
+  },
+  "blog.html": {
+   "title": "Professional Blog",
+   "ids": []
+  },
+  "body_map.html": {
+   "title": "Body Map | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "stage",
+    "top",
+    "lft",
+    "rgt",
+    "mode",
+    "fig",
+    "mo-o",
+    "mo",
+    "say",
+    "parts",
+    "quiz",
+    "score",
+    "mm",
+    "mm-out",
+    "copy",
+    "man",
+    "mm${i}"
+   ]
+  },
+  "brain-explorer/index.html": {
+   "title": "NeuroPrint brain explorer",
+   "ids": [
+    "gl",
+    "labels",
+    "tab-explore",
+    "tab-signals",
+    "tab-quiz",
+    "score",
+    "ask",
+    "card",
+    "sheet",
+    "pick",
+    "tools",
+    "pull",
+    "apart",
+    "inside",
+    "names",
+    "views",
+    "load"
+   ]
+  },
+  "brain_3d.html": {
+   "title": "3D Brain Model | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "stage",
+    "info",
+    "cut-note",
+    "cut",
+    "labels-btn",
+    "spin-btn",
+    "glass-btn",
+    "reset-btn",
+    "buttons"
+   ]
+  },
+  "brain_games.html": {
+   "title": "Brain Games - NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "reaction-panel",
+    "reaction-box",
+    "reaction-box-text",
+    "reaction-badge",
+    "reaction-result",
+    "memory-panel",
+    "simon-board",
+    "memory-start-gate",
+    "memory-badge",
+    "memory-result",
+    "focus-panel",
+    "focus-board",
+    "focus-start-gate",
+    "focus-badge",
+    "focus-result",
+    "pattern-panel",
+    "pattern-start-gate",
+    "pattern-question-box",
+    "pattern-question-text",
+    "pattern-choices-grid",
+    "pattern-result"
+   ]
+  },
+  "brain_quiz.html": {
+   "title": "Brain Anatomy Quiz | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "menu",
+    "l1",
+    "topic",
+    "l2",
+    "tier",
+    "l3",
+    "len",
+    "go",
+    "redo",
+    "info",
+    "play",
+    "n",
+    "s",
+    "bar",
+    "q",
+    "ans",
+    "why",
+    "next",
+    "quit",
+    "end",
+    "e-h",
+    "e-s",
+    "e-p",
+    "e-r",
+    "e-t",
+    "e-m",
+    "again",
+    "e-redo"
+   ]
+  },
+  "brainstem.html": {
+   "title": "Brainstem | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "btn-simple",
+    "btn-complex",
+    "simple",
+    "complex"
+   ]
+  },
+  "case_files.html": {
+   "title": "Case Files | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "tabs",
+    "stage",
+    "sidekey",
+    "flip",
+    "open",
+    "c-title",
+    "c-story",
+    "tests",
+    "said",
+    "next",
+    "reveal",
+    "tally",
+    "buttons"
+   ]
+  },
+  "cerebellum.html": {
+   "title": "Cerebellum | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "btn-simple",
+    "btn-complex",
+    "simple",
+    "complex"
+   ]
+  },
+  "contact.html": {
+   "title": "Contact | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "name",
+    "email",
+    "phone",
+    "message"
+   ]
+  },
+  "corpus_callosum.html": {
+   "title": "Corpus Callosum | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "btn-simple",
+    "btn-complex",
+    "simple",
+    "complex"
+   ]
+  },
+  "explore_brain_nav.html": {
+   "title": "Brain Regions | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay"
+   ]
+  },
+  "find_it.html": {
+   "title": "Find It | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "stage",
+    "open",
+    "rounds",
+    "intro",
+    "best",
+    "game",
+    "ask",
+    "said",
+    "go",
+    "end",
+    "end-h",
+    "f-score",
+    "f-time",
+    "recap",
+    "again",
+    "menu",
+    "buttons"
+   ]
+  },
+  "flashcards.html": {
+   "title": "Brain Flashcards | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "deck",
+    "dir",
+    "count",
+    "card",
+    "rate",
+    "g1",
+    "g2",
+    "figs",
+    "print",
+    "wipe",
+    "glossary",
+    "find",
+    "gl",
+    "sheet",
+    "g-${g.id}"
+   ]
+  },
+  "frontal-lobe.html": {
+   "title": "Frontal Lobe | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "btn-simple",
+    "btn-complex",
+    "simple",
+    "complex"
+   ]
+  },
+  "fundraisers.html": {
+   "title": "Fundraiser Hub",
+   "ids": []
+  },
+  "games_nav.html": {
+   "title": "Labs and Games | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "pp",
+    "pp-n",
+    "pp-l",
+    "pp-b"
+   ]
+  },
+  "index.html": {
+   "title": "NeuroPrint | Interactive Brain Models for Education",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "hero-model",
+    "hero-brain",
+    "hero-name"
+   ]
+  },
+  "motor_cortex.html": {
+   "title": "Motor Cortex | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "btn-simple",
+    "btn-complex",
+    "simple",
+    "complex"
+   ]
+  },
+  "neuron_lab.html": {
+   "title": "Neuron Lab | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "v",
+    "mem",
+    "push",
+    "hold",
+    "amp-o",
+    "amp",
+    "na-o",
+    "na",
+    "k-o",
+    "k",
+    "goals",
+    "status",
+    "reset",
+    "race",
+    "len-o",
+    "len",
+    "len-n",
+    "my-o",
+    "my",
+    "my-n",
+    "go",
+    "race-out",
+    "sum",
+    "syn",
+    "sum-out"
+   ]
+  },
+  "occipital.html": {
+   "title": "Occipital Lobe | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "btn-simple",
+    "btn-complex",
+    "simple",
+    "complex"
+   ]
+  },
+  "parietal.html": {
+   "title": "Parietal Lobe | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "btn-simple",
+    "btn-complex",
+    "simple",
+    "complex"
+   ]
+  },
+  "passport.html": {
+   "title": "Brain Passport | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "figs",
+    "stamps",
+    "labs",
+    "c-p",
+    "who",
+    "print",
+    "wipe",
+    "cert",
+    "${id}-p${k}"
+   ]
+  },
+  "perception_lab.html": {
+   "title": "Perception Lab | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "jump",
+    "blindspot",
+    "bs-a",
+    "bs",
+    "bs-go",
+    "bs-eye",
+    "bs-fill",
+    "bs-how",
+    "bs-out",
+    "card",
+    "cal-o",
+    "cal",
+    "dist-o",
+    "dist",
+    "stroop",
+    "st-w",
+    "st-n",
+    "st-k",
+    "st-go",
+    "st-out",
+    "change",
+    "ch",
+    "ch-go",
+    "ch-hint",
+    "ch-out",
+    "lines",
+    "ml",
+    "ml-r",
+    "ml-ok",
+    "ml-n",
+    "ml-out",
+    "afterimage",
+    "af",
+    "af-g",
+    "af-t",
+    "af-go",
+    "af-out",
+    "reaction",
+    "rx",
+    "rx-out",
+    "results",
+    "res",
+    "copy"
+   ]
+  },
+  "prefrontal-cortex.html": {
+   "title": "Prefrontal Cortex | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "btn-simple",
+    "btn-complex",
+    "simple",
+    "complex"
+   ]
+  },
+  "privacy.html": {
+   "title": "Privacy Policy - NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay"
+   ]
+  },
+  "quiz_maker.html": {
+   "title": "Quiz and Bingo Maker | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "f",
+    "kind",
+    "ttl",
+    "all",
+    "topics",
+    "tier",
+    "n-o",
+    "n",
+    "v-o",
+    "v",
+    "key",
+    "why",
+    "decks",
+    "c-o",
+    "c",
+    "print",
+    "mix",
+    "csv",
+    "info",
+    "paper"
+   ]
+  },
+  "request_model.html": {
+   "title": "Request a Model | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "name",
+    "email",
+    "phone",
+    "use-type",
+    "school-input",
+    "school-name",
+    "personal-input",
+    "age",
+    "source",
+    "address",
+    "city",
+    "state",
+    "zip",
+    "donate-checkbox",
+    "donation-amount",
+    "donation"
+   ]
+  },
+  "resources.html": {
+   "title": "Teacher Resources | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "labs"
+   ]
+  },
+  "signal_tours.html": {
+   "title": "Signal Tours | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "tours",
+    "stage",
+    "count",
+    "steps",
+    "step-text",
+    "s-title",
+    "s-body",
+    "s-link",
+    "clock",
+    "clock-note",
+    "next",
+    "back",
+    "play"
+   ]
+  },
+  "somatosensory_cortex.html": {
+   "title": "Somatosensory Cortex | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "btn-simple",
+    "btn-complex",
+    "simple",
+    "complex"
+   ]
+  },
+  "split_brain.html": {
+   "title": "Split-Brain Lab | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "s",
+    "s-t",
+    "s-d",
+    "mix",
+    "i-key",
+    "i-apple",
+    "i-spoon",
+    "i-ball",
+    "screen",
+    "scr-items",
+    "screen-note",
+    "hL",
+    "hR",
+    "wires",
+    "w-LV",
+    "w-LV2",
+    "w-RV",
+    "w-RV2",
+    "w-LT",
+    "w-RT",
+    "w-R2L",
+    "w-L2R",
+    "w-say",
+    "w-lh",
+    "w-rh",
+    "talk",
+    "hand-l",
+    "hand-r",
+    "inhand",
+    "trays",
+    "bubble",
+    "bubble-t",
+    "dots",
+    "guided",
+    "steps",
+    "t-h",
+    "t-p",
+    "qs",
+    "out",
+    "run",
+    "next",
+    "freeplay",
+    "end-h",
+    "end-p",
+    "frun",
+    "fout",
+    "restart"
+   ]
+  },
+  "temporal.html": {
+   "title": "Temporal Lobe | NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay",
+    "btn-simple",
+    "btn-complex",
+    "simple",
+    "complex"
+   ]
+  },
+  "terms.html": {
+   "title": "Terms of Service - NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay"
+   ]
+  },
+  "thank-you.html": {
+   "title": "Thank You - NeuroPrint",
+   "ids": [
+    "menu-toggle",
+    "menu-overlay"
+   ]
+  }
+ },
+ "downloads": {
+  "NeuroPrint_Anatomy_Worksheet_Pack.pdf": [
+   "resources.html"
+  ],
+  "NeuroPrint_Teacher_Guide.pdf": [
+   "resources.html"
+  ],
+  "NeuroPrint_Student_Quiz.pdf": [
+   "resources.html"
+  ],
+  "NeuroPrint_Brain_Region_Card.pdf": [
+   "resources.html"
+  ],
+  "NeuroPrint_QR_Region_Labels.pdf": [
+   "resources.html"
+  ]
+ },
+ "forms": {
+  "contact.html": {
+   "action": "https://formspree.io/f/xpwwbagv",
+   "method": "POST",
+   "fields": [
+    {
+     "name": "name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "_replyto",
+     "type": "email",
+     "required": true
+    },
+    {
+     "name": "phone",
+     "type": "tel",
+     "required": false
+    },
+    {
+     "name": "message",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "name": "_redirect",
+     "type": "hidden",
+     "required": false,
+     "value": "thank-you.html"
+    }
+   ]
+  },
+  "request_model.html": {
+   "action": "https://formspree.io/f/xovvodko",
+   "method": "POST",
+   "fields": [
+    {
+     "name": "name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "email",
+     "type": "email",
+     "required": true
+    },
+    {
+     "name": "phone",
+     "type": "tel",
+     "required": true
+    },
+    {
+     "name": "use-type",
+     "type": "select",
+     "required": true
+    },
+    {
+     "name": "school-name",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "age",
+     "type": "number",
+     "required": false
+    },
+    {
+     "name": "source",
+     "type": "select",
+     "required": false
+    },
+    {
+     "name": "address",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "city",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "state",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "zip",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "donate-checkbox",
+     "type": "checkbox",
+     "required": false
+    },
+    {
+     "name": "donation",
+     "type": "number",
+     "required": false
+    }
+   ]
+  }
+ },
+ "external": {
+  "https://theneurodiary.blog": [
+   "404.html",
+   "about.html",
+   "body_map.html",
+   "brain_3d.html",
+   "brain_games.html",
+   "brain_quiz.html",
+   "brainstem.html",
+   "case_files.html",
+   "cerebellum.html",
+   "contact.html",
+   "corpus_callosum.html",
+   "explore_brain_nav.html",
+   "find_it.html",
+   "flashcards.html",
+   "frontal-lobe.html",
+   "games_nav.html",
+   "index.html",
+   "motor_cortex.html",
+   "neuron_lab.html",
+   "occipital.html",
+   "parietal.html",
+   "passport.html",
+   "perception_lab.html",
+   "prefrontal-cortex.html",
+   "privacy.html",
+   "quiz_maker.html",
+   "request_model.html",
+   "resources.html",
+   "signal_tours.html",
+   "somatosensory_cortex.html",
+   "split_brain.html",
+   "temporal.html",
+   "terms.html",
+   "thank-you.html"
+  ],
+  "https://doi.org/10.1002/ana.24179": [
+   "body_map.html"
+  ],
+  "https://doi.org/10.1038/s41586-023-05964-2": [
+   "body_map.html"
+  ],
+  "https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap": [
+   "brain-explorer/index.html"
+  ],
+  "https://sketchfab.com/dgallichan": [
+   "brain_3d.html"
+  ],
+  "http://creativecommons.org/licenses/by/4.0/": [
+   "brain_3d.html"
+  ],
+  "https://sketchfab.com/3d-models/brain-cadd2bde67404c43b2359a6a3281d84a": [
+   "brain_3d.html"
+  ],
+  "https://formspree.io/f/xpwwbagv": [
+   "contact.html"
+  ],
+  "https://doi.org/10.1111/j.1467-9280.2006.01693.x": [
+   "find_it.html"
+  ],
+  "https://doi.org/10.1037/0033-2909.132.3.354": [
+   "flashcards.html"
+  ],
+  "https://doi.org/10.1113/jphysiol.1952.sp004764": [
+   "neuron_lab.html"
+  ],
+  "https://doi.org/10.1037/0033-2909.109.2.163": [
+   "perception_lab.html"
+  ],
+  "https://doi.org/10.1111/j.1467-9280.1997.tb00427.x": [
+   "perception_lab.html"
+  ],
+  "https://formspree.io/f/xovvodko": [
+   "request_model.html"
+  ],
+  "https://doi.org/10.1007/s00221-001-0906-7": [
+   "signal_tours.html"
+  ],
+  "https://doi.org/10.1038/nrn1723": [
+   "split_brain.html"
+  ],
+  "https://doi.org/10.1093/brain/aww358": [
+   "split_brain.html"
+  ],
+  "https://doi.org/10.1371/journal.pone.0071275": [
+   "split_brain.html"
+  ]
+ },
+ "internal": {
+  "404.html": [
+   "/",
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "labs.css",
+   "main.js",
+   "np-data.js",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "about.html": [
+   "about.html",
+   "about_image.jpg",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "blog.html": [
+   "#",
+   "index.html",
+   "privacy.html",
+   "terms.html"
+  ],
+  "body_map.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "labs.css",
+   "main.js",
+   "np-progress.js",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "brain-explorer/index.html": [
+   "brain.js",
+   "content.js",
+   "three.min.js"
+  ],
+  "brain_3d.html": [
+   "about.html",
+   "brain_3d.html",
+   "case_files.html",
+   "contact.html",
+   "corpus_callosum.html",
+   "explore_brain_nav.html",
+   "find_it.html",
+   "games_nav.html",
+   "index.html",
+   "labs.css",
+   "main.js",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "brain_games.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "motor_cortex.html",
+   "occipital.html",
+   "parietal.html",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "brain_quiz.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "find_it.html",
+   "flashcards.html",
+   "games_nav.html",
+   "index.html",
+   "labs.css",
+   "main.js",
+   "np-data.js",
+   "np-progress.js",
+   "privacy.html",
+   "quiz_maker.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "brainstem.html": [
+   "about.html",
+   "brain_3d.html",
+   "cerebellum.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "frontal-lobe.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "np-data.js",
+   "np-progress.js",
+   "privacy.html",
+   "region.js",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "case_files.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "labs.css",
+   "main.js",
+   "np-progress.js",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "cerebellum.html": [
+   "about.html",
+   "brain_3d.html",
+   "brainstem.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "motor_cortex.html",
+   "np-data.js",
+   "np-progress.js",
+   "privacy.html",
+   "region.js",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "contact.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "corpus_callosum.html": [
+   "about.html",
+   "brain_3d.html",
+   "brain_3d.html#callosum",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "np-data.js",
+   "np-progress.js",
+   "occipital.html",
+   "parietal.html",
+   "privacy.html",
+   "region.js",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "temporal.html",
+   "terms.html"
+  ],
+  "explore_brain_nav.html": [
+   "about.html",
+   "brain_3d.html",
+   "brainstem.html",
+   "cerebellum.html",
+   "contact.html",
+   "corpus_callosum.html",
+   "explore_brain_nav.html",
+   "frontal-lobe.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "motor_cortex.html",
+   "occipital.html",
+   "parietal.html",
+   "prefrontal-cortex.html",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "somatosensory_cortex.html",
+   "style.css",
+   "temporal.html",
+   "terms.html"
+  ],
+  "find_it.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "labs.css",
+   "main.js",
+   "np-data.js",
+   "np-progress.js",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "flashcards.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "labs.css",
+   "main.js",
+   "np-data.js",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "frontal-lobe.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "motor_cortex.html",
+   "np-data.js",
+   "np-progress.js",
+   "parietal.html",
+   "prefrontal-cortex.html",
+   "privacy.html",
+   "region.js",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "temporal.html",
+   "terms.html"
+  ],
+  "fundraisers.html": [
+   "index.html",
+   "privacy.html",
+   "terms.html"
+  ],
+  "games_nav.html": [
+   "about.html",
+   "body_map.html",
+   "brain_3d.html",
+   "brain_games.html",
+   "brain_quiz.html",
+   "case_files.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "find_it.html",
+   "flashcards.html",
+   "games_nav.html",
+   "index.html",
+   "lab-body.webp",
+   "lab-cases.webp",
+   "lab-find.webp",
+   "lab-neuron.webp",
+   "lab-perception.webp",
+   "lab-split.webp",
+   "lab-tours.webp",
+   "labs.css",
+   "main.js",
+   "neuron_lab.html",
+   "np-progress.js",
+   "passport.html",
+   "perception_lab.html",
+   "privacy.html",
+   "quiz_maker.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "resources.html#labs",
+   "signal_tours.html",
+   "split_brain.html",
+   "style.css",
+   "terms.html"
+  ],
+  "index.html": [
+   "about.html",
+   "brain_3d.html",
+   "brainstem.html",
+   "case_files.html",
+   "cerebellum.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "frontal-lobe.html",
+   "games_nav.html",
+   "index.html",
+   "lab-cases.webp",
+   "lab-split.webp",
+   "lab-tours.webp",
+   "labs.css",
+   "main.js",
+   "motor_cortex.html",
+   "occipital.html",
+   "parietal.html",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "signal_tours.html",
+   "split_brain.html",
+   "style.css",
+   "temporal.html",
+   "terms.html"
+  ],
+  "motor_cortex.html": [
+   "about.html",
+   "brain_3d.html",
+   "cerebellum.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "frontal-lobe.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "np-data.js",
+   "np-progress.js",
+   "privacy.html",
+   "region.js",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "somatosensory_cortex.html",
+   "style.css",
+   "terms.html"
+  ],
+  "neuron_lab.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "labs.css",
+   "main.js",
+   "np-progress.js",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "occipital.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "np-data.js",
+   "np-progress.js",
+   "parietal.html",
+   "privacy.html",
+   "region.js",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "temporal.html",
+   "terms.html"
+  ],
+  "parietal.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "frontal-lobe.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "np-data.js",
+   "np-progress.js",
+   "occipital.html",
+   "privacy.html",
+   "region.js",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "somatosensory_cortex.html",
+   "style.css",
+   "terms.html"
+  ],
+  "passport.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "labs.css",
+   "main.js",
+   "np-data.js",
+   "np-progress.js",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "perception_lab.html": [
+   "#afterimage",
+   "#blindspot",
+   "#change",
+   "#lines",
+   "#reaction",
+   "#stroop",
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "labs.css",
+   "main.js",
+   "np-progress.js",
+   "occipital.html",
+   "prefrontal-cortex.html",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "signal_tours.html#catch",
+   "style.css",
+   "terms.html"
+  ],
+  "prefrontal-cortex.html": [
+   "about.html",
+   "brain_3d.html",
+   "brain_3d.html#prefrontal",
+   "contact.html",
+   "corpus_callosum.html",
+   "explore_brain_nav.html",
+   "frontal-lobe.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "motor_cortex.html",
+   "np-data.js",
+   "np-progress.js",
+   "privacy.html",
+   "region.js",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "privacy.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "passport.html",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "quiz_maker.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "labs.css",
+   "main.js",
+   "np-data.js",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "request_model.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "resources.html": [
+   "NeuroPrint_Anatomy_Worksheet_Pack.pdf",
+   "NeuroPrint_Brain_Region_Card.pdf",
+   "NeuroPrint_QR_Region_Labels.pdf",
+   "NeuroPrint_Student_Quiz.pdf",
+   "NeuroPrint_Teacher_Guide.pdf",
+   "about.html",
+   "body_map.html",
+   "brain_3d.html",
+   "case_files.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "flashcards.html",
+   "games_nav.html",
+   "index.html",
+   "labs.css",
+   "main.js",
+   "neuron_lab.html",
+   "perception_lab.html",
+   "privacy.html",
+   "quiz_maker.html",
+   "quiz_maker.html#bingo",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "signal_tours.html",
+   "split_brain.html",
+   "style.css",
+   "terms.html"
+  ],
+  "signal_tours.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "labs.css",
+   "main.js",
+   "np-progress.js",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "split_brain.html",
+   "style.css",
+   "terms.html"
+  ],
+  "somatosensory_cortex.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "motor_cortex.html",
+   "np-data.js",
+   "np-progress.js",
+   "parietal.html",
+   "privacy.html",
+   "region.js",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "split_brain.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "corpus_callosum.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "labs.css",
+   "main.js",
+   "np-progress.js",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "temporal.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "corpus_callosum.html",
+   "explore_brain_nav.html",
+   "frontal-lobe.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "np-data.js",
+   "np-progress.js",
+   "occipital.html",
+   "privacy.html",
+   "region.js",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "terms.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ],
+  "thank-you.html": [
+   "about.html",
+   "brain_3d.html",
+   "contact.html",
+   "explore_brain_nav.html",
+   "games_nav.html",
+   "index.html",
+   "main.js",
+   "privacy.html",
+   "request_model.html",
+   "resized_logo.png",
+   "resources.html",
+   "style.css",
+   "terms.html"
+  ]
+ },
+ "files": {
+  "CNAME": "2cf047beccff3841",
+  "NeuroPrint_Anatomy_Worksheet_Pack.pdf": "fe98f9d873a418e9",
+  "NeuroPrint_Brain_Region_Card.pdf": "0e23c679f3dcad1c",
+  "NeuroPrint_QR_Region_Labels.pdf": "6130274c5b692438",
+  "NeuroPrint_Student_Quiz.pdf": "0dbaaf1d3083a60f",
+  "NeuroPrint_Teacher_Guide.pdf": "8c2995b9bb2395a0",
+  "Simple_Cartoon_Brain_Logo.png": "a3951ecfd6148578",
+  "Simple_Cartoon_Brain_Logo_Transparent.png": "053d3f8bac8ff7ba",
+  "about_image.jpg": "0d605663302ddbc5",
+  "brain_games_logo.png": "c82e036314df6c73",
+  "brain_icon.png": "1d6f25aa849f720c",
+  "brain_model.glb": "c73f599e76236ea9",
+  "brain_quiz_logo.png.png": "78c86402469716c1",
+  "brain_regions.txt": "0ac480cd5a339ae7",
+  "digital_sat_k12_student_weekend_142031959_3b674a68-df02-4e6d-954c-6df504c29159.pdf": "09e5521fc3b5adaf",
+  "education_picture.png": "4f4e1d5a5d61d049",
+  "lab-body.webp": "201415da6acde13d",
+  "lab-cases.webp": "a0884c236650a900",
+  "lab-find.webp": "b6101e6eeb4d4a62",
+  "lab-neuron.webp": "53674f6068790bd8",
+  "lab-perception.webp": "deda8a5046b118b7",
+  "lab-split.webp": "dc915927fed207d8",
+  "lab-tours.webp": "72da65578ef5e6c3",
+  "png_qr.png": "4be3afc08fd4f23e",
+  "profile.jpeg": "e3b0c44298fc1c14",
+  "question-mark-brain-like-quiz-600nw-397593346.webp": "c4abe0125ec3ee31",
+  "resized_logo.png": "65049ebab7ae8880",
+  "robots.txt": "ef9ccd7e8440d9bb",
+  "share-card.png": "6759b54b09de6352",
+  "sitemap.xml": "f23c0e77b99c7fb0"
+ }
+}

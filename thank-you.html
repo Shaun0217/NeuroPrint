@@ -2,63 +2,70 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thank You - NeuroPrint</title>
   <meta name="description" content="Your message was sent to NeuroPrint.">
-  <link rel="icon" type="image/png" href="resized_logo.png">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="icon-64.png">
+  <link rel="preload" href="fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="canonical" href="https://neuroprint.info/thank-you.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="Thank You - NeuroPrint">
+  <meta property="og:description" content="Your message was sent to NeuroPrint.">
+  <meta property="og:url" content="https://neuroprint.info/thank-you.html">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
-  <!-- Glassmorphic Header -->
-  <header>
-    <div class="logo-container">
-      <img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img">
-      <span class="logo-text">NeuroPrint</span>
-    </div>
-    <nav class="desktop-nav">
-      <a href="index.html">Home</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <a class="logo-container" href="index.html"><img src="logo-mark.webp" alt="" class="logo-img" width="31" height="34"><span class="logo-text">NeuroPrint</span></a>
+    <nav class="desktop-nav" aria-label="Main">
+      <a href="explore_brain_nav.html">Brain regions</a>
+      <a href="brain-explorer/">Explore in 3D</a>
+      <a href="games_nav.html">Labs</a>
+      <a href="resources.html">Teachers</a>
       <a href="about.html">About</a>
-      <a href="explore_brain_nav.html">Brain Regions</a>
-      <a href="brain_3d.html">3D Model</a>
-      <a href="games_nav.html">Labs &amp; Games</a>
-      <a href="request_model.html">Request a Model</a>
-      <a href="contact.html">Contact</a><a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a></nav>
-    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
+      <a href="press.html">Press</a>
+      <a href="contact.html">Contact</a>
+      <a href="request_model.html" class="nav-cta">Request a model</a>
+    </nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="menu-overlay"><i></i></button>
   </header>
-
-  <!-- Mobile Drawer Menu Overlay -->
-  <div id="menu-overlay">
-    <a href="index.html">Home</a>
+  <nav id="menu-overlay" aria-label="Menu">
+    <a href="request_model.html">Request a model</a>
+    <a href="explore_brain_nav.html">Brain regions</a>
+    <a href="brain-explorer/">Explore in 3D</a>
+    <a href="games_nav.html">Labs</a>
+    <a href="resources.html">Teachers</a>
     <a href="about.html">About</a>
-    <a href="explore_brain_nav.html">Brain Regions</a>
-    <a href="brain_3d.html">3D Model</a>
-    <a href="games_nav.html">Labs &amp; Games</a>
-    <a href="request_model.html">Request a Model</a>
+    <a href="press.html">Press</a>
     <a href="contact.html">Contact</a>
-    <a href="resources.html">For Teachers</a>
     <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
-  </div>
+  </nav>
 
-  <main>
-    <section class="hero" style="height: 300px;">
-      <h1 class="gradient-text">Thank You!</h1>
-      <p>Your message or model request has been successfully dispatched to the NeuroPrint database.</p>
-    </section>
-
-    <section class="section" style="text-align: center; max-width: 600px;">
-      <div class="glass-panel" style="padding: 50px 40px;">
-        <div style="font-size: 4rem; margin-bottom: 20px;">✉️</div>
-        <h2 style="font-size: 1.8rem; margin-bottom: 15px;">Transmission Successful</h2>
-        <p style="color: var(--text-secondary); margin-bottom: 35px; font-size: 1rem; line-height: 1.6;">We appreciate you reaching out. Our development and support teams review incoming queues regularly and will contact you via email as soon as possible.</p>
-        <button class="btn btn-primary" onclick="location.href='index.html'" style="width: 100%;">Return to Home</button>
-      </div>
-    </section>
+  <main id="main">
+    <section class="page-head" style="min-height: 62vh;"><h1>Thank you. We have your message.</h1><p>We read everything that comes in and will reply by email.</p><div class="actions"><a class="btn btn-primary" href="index.html">Go to the homepage</a><a class="btn btn-secondary" href="brain-explorer/">Explore the brain</a></div></section>
   </main>
 
-  <!-- Glassmorphic Footer -->
   <footer>
-    <p>&copy; 2026 NeuroPrint | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></p>
+    <div class="foot">
+      <nav aria-label="Footer">
+        <a href="explore_brain_nav.html">Brain regions</a>
+        <a href="brain-explorer/">Explore in 3D</a>
+        <a href="games_nav.html">Labs</a>
+        <a href="resources.html">Teachers</a>
+        <a href="about.html">About</a>
+        <a href="press.html">Press</a>
+        <a href="contact.html">Contact</a>
+        <a href="request_model.html">Request a model</a>
+        <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+      </nav>
+      <div><span>&copy; 2026 NeuroPrint. All rights reserved.</span><span><a href="privacy.html">Privacy policy</a> &nbsp; <a href="terms.html">Terms of service</a></span></div>
+    </div>
   </footer>
 
   <script src="main.js"></script>

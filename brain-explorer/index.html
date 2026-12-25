@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore the brain in 3D | NeuroPrint</title>
+  <meta name="description" content="Turn a real averaged human brain, pull it apart, see inside, follow a signal and play find-the-region quizzes. Free, in your browser.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="../icon-64.png">
+  <link rel="preload" href="../fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="explorer.css">
+  <link rel="modulepreload" href="unpack.js">
+  <link rel="canonical" href="https://neuroprint.info/brain-explorer/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeuroPrint">
+  <meta property="og:title" content="Explore the brain in 3D | NeuroPrint">
+  <meta property="og:description" content="Turn a real averaged human brain, pull it apart, see inside, follow a signal and play find-the-region quizzes. Free, in your browser.">
+  <meta property="og:url" content="https://neuroprint.info/brain-explorer/">
+  <meta property="og:image" content="https://neuroprint.info/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <a class="logo-container" href="../index.html"><img src="../logo-mark.webp" alt="" class="logo-img" width="31" height="34"><span class="logo-text">NeuroPrint</span></a>
+    <nav class="desktop-nav" aria-label="Main">
+      <a href="../explore_brain_nav.html">Brain regions</a>
+      <a href="../brain-explorer/" aria-current="page">Explore in 3D</a>
+      <a href="../games_nav.html">Labs</a>
+      <a href="../resources.html">Teachers</a>
+      <a href="../about.html">About</a>
+      <a href="../press.html">Press</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../request_model.html" class="nav-cta">Request a model</a>
+    </nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="menu-overlay"><i></i></button>
+  </header>
+  <nav id="menu-overlay" aria-label="Menu">
+    <a href="../request_model.html">Request a model</a>
+    <a href="../explore_brain_nav.html">Brain regions</a>
+    <a href="../brain-explorer/">Explore in 3D</a>
+    <a href="../games_nav.html">Labs</a>
+    <a href="../resources.html">Teachers</a>
+    <a href="../about.html">About</a>
+    <a href="../press.html">Press</a>
+    <a href="../contact.html">Contact</a>
+    <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+  </nav>
+
+  <main id="main">
+    <canvas id="gl" aria-label="3D brain. Drag or use the arrow keys to turn it, scroll or pinch to zoom, tap a region to learn about it." tabindex="0"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="bar"><h1>Explore the brain</h1>
+      <div role="tablist" aria-label="Mode"><button role="tab" id="tab-explore" aria-selected="true">Explore</button><button role="tab" id="tab-signals" aria-selected="false">Signals</button><button role="tab" id="tab-quiz" aria-selected="false">Quiz</button></div></div>
+    <div id="score" hidden></div><div id="ask" hidden aria-live="polite"></div>
+    <div id="card"><div class="info" id="sheet"></div></div><div id="pick" hidden></div>
+    <div id="tools"><label id="pull"><span>Pull apart</span><input type="range" id="apart" min="0" max="100" value="0"></label>
+      <button id="inside" aria-pressed="false">See inside</button><button id="names" aria-pressed="false">Names</button>
+      <div class="views" id="views"><button data-v="left">Left</button><button data-v="front">Front</button><button data-v="top">Top</button><button data-v="back">Back</button><button data-v="middle">Middle</button></div></div>
+    <div id="load"><img src="../film/scene-1-tall.webp" alt=""><div><span>Loading the brain</span><i></i><p><a href="../explore_brain_nav.html">Read about the regions instead</a></p></div></div>
+    <noscript><style>#load span,#load i{display:none}</style></noscript>
+  </main>
+
+  <script src="../main.js"></script>
+  <script src="three.min.js"></script>
+  <script src="content.js"></script>
+  <script src="brain.js"></script>
+</body>
+</html>

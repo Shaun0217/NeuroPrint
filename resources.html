@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Teacher Resources | NeuroPrint</title>
-  <meta name="description"
-    content="Download free NeuroPrint classroom resources: an anatomy worksheet pack, teacher guide, two-tier student quiz, brain region card and QR region labels, all designed to pair with our 3D brain models.">
-  <link rel="icon" type="image/png" href="resized_logo.png">
+  <meta name="description" content="Download free NeuroPrint classroom resources: an anatomy worksheet pack, teacher guide, two-tier student quiz, brain region card and QR region labels, all designed to pair with our 3D brain models.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="icon-64.png">
+  <link rel="preload" href="fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="labs.css">
+  <style>
+    .dl li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 32px; align-items: center; padding: 22px 0; } .dl h3 { font-size: 1.35rem; font-weight: 400; letter-spacing: -.02em; } .dl p { max-width: 62ch; margin-top: 4px; } .dl .btn { min-width: 210px; flex-direction: column; } .dl .btn small { font-weight: 400; font-size: .86rem; }
+    .bits h3 { margin-bottom: 6px; } .bits strong { color: var(--ink); font-weight: 500; } .bits p { max-width: 52ch; }
+    @media (max-width: 700px) { .dl li { grid-template-columns: minmax(0, 1fr); gap: 14px; } .dl .btn { width: 100%; } }
+  </style>
   <link rel="canonical" href="https://neuroprint.info/resources.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NeuroPrint">
@@ -19,288 +23,101 @@
   <meta property="og:image" content="https://neuroprint.info/share-card.png">
   <meta name="twitter:card" content="summary_large_image">
 </head>
-
 <body>
 
-  <header>
-    <div class="logo-container">
-      <img src="resized_logo.png" alt="NeuroPrint Logo" class="logo-img">
-      <span class="logo-text">NeuroPrint</span>
-    </div>
-    <nav class="desktop-nav">
-      <a href="index.html">Home</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <a class="logo-container" href="index.html"><img src="logo-mark.webp" alt="" class="logo-img" width="31" height="34"><span class="logo-text">NeuroPrint</span></a>
+    <nav class="desktop-nav" aria-label="Main">
+      <a href="explore_brain_nav.html">Brain regions</a>
+      <a href="brain-explorer/">Explore in 3D</a>
+      <a href="games_nav.html">Labs</a>
+      <a href="resources.html" aria-current="page">Teachers</a>
       <a href="about.html">About</a>
-      <a href="explore_brain_nav.html">Brain Regions</a>
-      <a href="brain_3d.html">3D Model</a>
-      <a href="games_nav.html">Labs &amp; Games</a>
-      <a href="request_model.html">Request a Model</a>
-      <a href="contact.html">Contact</a><a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a></nav>
-    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
+      <a href="press.html">Press</a>
+      <a href="contact.html">Contact</a>
+      <a href="request_model.html" class="nav-cta">Request a model</a>
+    </nav>
+    <button class="menu-button" id="menu-toggle" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="menu-overlay"><i></i></button>
   </header>
-
-  <div id="menu-overlay">
-    <a href="index.html">Home</a>
+  <nav id="menu-overlay" aria-label="Menu">
+    <a href="request_model.html">Request a model</a>
+    <a href="explore_brain_nav.html">Brain regions</a>
+    <a href="brain-explorer/">Explore in 3D</a>
+    <a href="games_nav.html">Labs</a>
+    <a href="resources.html">Teachers</a>
     <a href="about.html">About</a>
-    <a href="explore_brain_nav.html">Brain Regions</a>
-    <a href="brain_3d.html">3D Model</a>
-    <a href="games_nav.html">Labs &amp; Games</a>
-    <a href="request_model.html">Request a Model</a>
+    <a href="press.html">Press</a>
     <a href="contact.html">Contact</a>
-    <a href="resources.html" class="active">For Teachers</a>
     <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
-  </div>
+  </nav>
 
-  <main>
-
-    <!-- HERO -->
-    <section class="hero" style="padding-bottom: 60px;">
-      <p style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-neuro); margin-bottom: 20px;">For Educators</p>
-      <h1>Resources built for the classroom.</h1>
-      <p>Everything you need to pair NeuroPrint with your curriculum. Download worksheets, a teacher guide, a quiz and QR labels for the model, all free and ready to print.</p>
+  <main id="main">
+    <section class="page-head" style="padding-bottom: 28px;">
+      <h1>For teachers</h1>
+      <p>Every download, free and ready to print. Written for grades 7–12 life science, biology, anatomy and psychology.</p>
     </section>
 
-    <div style="border-top: 1px solid var(--border-subtle); max-width: 1200px; margin: 0 auto;"></div>
-
-    <!-- CONTEXT BAND — dark, why these resources matter -->
-    <div class="section-dark">
-      <div class="section" style="padding-top: 90px; padding-bottom: 90px;">
-        <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 100px; align-items: start;">
-          <div>
-            <p style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-neuro); margin-bottom: 12px;">Curriculum Aligned</p>
-            <h2 class="section-title">Designed to work alongside the physical model.</h2>
-          </div>
-          <div class="reading-column">
-            <p style="font-size: 1.15rem; color: var(--text-warm); font-weight: 500; margin-bottom: 25px; line-height: 1.7;">
-              Each resource in this kit was developed to complement, not replace, hands-on exploration. Students engage first with the physical 3D model, then deepen their understanding through structured written activities.
-            </p>
-            <p style="color: var(--text-muted-dark);">
-              All materials are written for grades 7–12 life science, biology, anatomy and psychology. They need no special software and print from any device.
-            </p>
-          </div>
-        </div>
-      </div>
+    <div class="wrap">
+      <ul class="rows dl">
+        <li><div><h3>Teacher guide</h3><p>3-day and 5-day pacing, four hands-on labs, and discussion questions for each region. Start here.</p></div><a class="btn btn-primary" href="NeuroPrint_Teacher_Guide.pdf" download aria-label="Download Teacher guide, PDF, 414 KB">Download<small>PDF, 8 pages, 414 KB</small></a></li>
+        <li><div><h3>Worksheet pack</h3><p>Labeled brain map, label-the-brain diagram, function match, fill-in, case files and guided notes for all ten regions.</p></div><a class="btn btn-primary" href="NeuroPrint_Anatomy_Worksheet_Pack.pdf" download aria-label="Download Worksheet pack, PDF, 707 KB">Download<small>PDF, 8 pages, 707 KB</small></a></li>
+        <li><div><h3>Student quiz</h3><p>Multiple choice and short answer at two levels.</p></div><a class="btn btn-primary" href="NeuroPrint_Student_Quiz.pdf" download aria-label="Download Student quiz, PDF, 47 KB">Download<small>PDF, 4 pages, 47 KB</small></a></li>
+        <li><div><h3>Brain region card</h3><p>The double-sided card that comes with every model: a color-coded diagram on the front, what each region does on the back.</p></div><a class="btn btn-primary" href="NeuroPrint_Brain_Region_Card.pdf" download aria-label="Download Brain region card, PDF, 352 KB">Download<small>PDF, 2 pages, 352 KB</small></a></li>
+        <li><div><h3>QR region labels</h3><p>Ten labels per model, nine models per sheet. Print at 100% so each label is 0.75 in.</p></div><a class="btn btn-primary" href="NeuroPrint_QR_Region_Labels.pdf" download aria-label="Download QR region labels, PDF, 374 KB">Download<small>PDF, 1 page, 374 KB</small></a></li>
+      </ul>
+      <p style="margin-top: 20px;">Need the quiz answer key? <a href="contact.html">Ask us</a> and we will send it to you.</p>
     </div>
 
-    <!-- DOWNLOAD CARDS -->
     <section class="section">
-      <div class="section-header">
-        <p style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-neuro); margin-bottom: 12px;">Educational Toolkit</p>
-        <h2 class="section-title">Five resources. One complete classroom kit.</h2>
-        <p class="section-subtitle">Download individually or use them together for a full unit on human brain anatomy and function.</p>
-      </div>
-
-      <div class="features">
-
-        <!-- Card 1 -->
-        <div class="feature museum-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 30px;">
-          <div>
-            <div class="feature-icon-wrapper" style="margin-bottom: 30px;">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-                <polyline points="10 9 9 9 8 9" />
-              </svg>
-            </div>
-            <h3>Anatomy Worksheet Pack</h3>
-            <p style="margin-top: 15px; line-height: 1.75;">Diagrams, guided notes and practice activities for all ten brain regions on the NeuroPrint model, from labeling the brain to real-world case files.</p>
-            <ul style="margin-top: 20px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
-              <li style="font-size: 0.9rem; color: var(--text-muted-light);">Labeled brain map and label-the-brain diagram</li>
-              <li style="font-size: 0.9rem; color: var(--text-muted-light);">Function match, fill-in and case files</li>
-              <li style="font-size: 0.9rem; color: var(--text-muted-light);">Region-by-region guided notes</li>
-            </ul>
-          </div>
-          <div>
-            <div style="padding: 16px 0; border-top: 1px solid var(--border-subtle); margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
-              <span style="font-size: 0.8rem; font-weight: 700; font-family: 'Outfit', sans-serif; color: var(--text-muted-light); text-transform: uppercase; letter-spacing: 0.05em;">Format</span>
-              <span style="font-size: 0.85rem; color: var(--text-navy); font-weight: 600;">PDF &mdash; Print Ready</span>
-            </div>
-            <a href="NeuroPrint_Anatomy_Worksheet_Pack.pdf" download class="btn btn-primary" style="width: 100%; text-align: center;">Download Worksheet Pack</a>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="feature museum-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 30px;">
-          <div>
-            <div class="feature-icon-wrapper" style="margin-bottom: 30px;">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-              </svg>
-            </div>
-            <h3>Official Teacher Guide</h3>
-            <p style="margin-top: 15px; line-height: 1.75;">Lesson pacing, four hands-on classroom labs and discussion prompts for teaching with the 3D model. Built to slot into the biology, anatomy, psychology or STEM unit you already teach.</p>
-            <ul style="margin-top: 20px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
-              <li style="font-size: 0.9rem; color: var(--text-muted-light);">3-day and 5-day pacing options</li>
-              <li style="font-size: 0.9rem; color: var(--text-muted-light);">Discussion questions per region</li>
-              <li style="font-size: 0.9rem; color: var(--text-muted-light);">QR scanning activity walkthroughs</li>
-            </ul>
-          </div>
-          <div>
-            <div style="padding: 16px 0; border-top: 1px solid var(--border-subtle); margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
-              <span style="font-size: 0.8rem; font-weight: 700; font-family: 'Outfit', sans-serif; color: var(--text-muted-light); text-transform: uppercase; letter-spacing: 0.05em;">Format</span>
-              <span style="font-size: 0.85rem; color: var(--text-navy); font-weight: 600;">PDF &mdash; Print Ready</span>
-            </div>
-            <a href="NeuroPrint_Teacher_Guide.pdf" download class="btn btn-primary" style="width: 100%; text-align: center;">Download Teacher Guide</a>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="feature museum-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 30px;">
-          <div>
-            <div class="feature-icon-wrapper" style="margin-bottom: 30px;">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-                <line x1="12" y1="17" x2="12.01" y2="17" />
-              </svg>
-            </div>
-            <h3>Student Quiz</h3>
-            <p style="margin-top: 15px; line-height: 1.75;">A ready-to-print quiz on brain regions, their jobs and how neurons communicate. Tier 1 covers the foundations; Tier 2 adds clinical reasoning and neurophysiology.</p>
-            <ul style="margin-top: 20px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
-              <li style="font-size: 0.9rem; color: var(--text-muted-light);">Multiple choice and short answer</li>
-              <li style="font-size: 0.9rem; color: var(--text-muted-light);">Two difficulty tiers included</li>
-              <li style="font-size: 0.9rem; color: var(--text-muted-light);">Answer key for teachers on <a href="contact.html">request</a></li>
-            </ul>
-          </div>
-          <div>
-            <div style="padding: 16px 0; border-top: 1px solid var(--border-subtle); margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
-              <span style="font-size: 0.8rem; font-weight: 700; font-family: 'Outfit', sans-serif; color: var(--text-muted-light); text-transform: uppercase; letter-spacing: 0.05em;">Format</span>
-              <span style="font-size: 0.85rem; color: var(--text-navy); font-weight: 600;">PDF &mdash; Print Ready</span>
-            </div>
-            <a href="NeuroPrint_Student_Quiz.pdf" download class="btn btn-primary" style="width: 100%; text-align: center;">Download Student Quiz</a>
-          </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="feature museum-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 30px;">
-          <div>
-            <div class="feature-icon-wrapper" style="margin-bottom: 30px;">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <line x1="2" y1="10" x2="22" y2="10" />
-                <line x1="7" y1="15" x2="14" y2="15" />
-              </svg>
-            </div>
-            <h3>Brain Region Card</h3>
-            <p style="margin-top: 15px; line-height: 1.75;">The double-sided card included with every model: a color-coded diagram of the model's cut face on the front, and what each of the ten regions does on the back.</p>
-            <ul style="margin-top: 20px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
-              <li style="font-size: 0.9rem; color: var(--text-muted-light);">One clear label and tidbit per region</li>
-              <li style="font-size: 0.9rem; color: var(--text-muted-light);">The learning science behind the design</li>
-              <li style="font-size: 0.9rem; color: var(--text-muted-light);">Pairs directly with the 3D model</li>
-            </ul>
-          </div>
-          <div>
-            <div style="padding: 16px 0; border-top: 1px solid var(--border-subtle); margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
-              <span style="font-size: 0.8rem; font-weight: 700; font-family: 'Outfit', sans-serif; color: var(--text-muted-light); text-transform: uppercase; letter-spacing: 0.05em;">Format</span>
-              <span style="font-size: 0.85rem; color: var(--text-navy); font-weight: 600;">PDF &mdash; Print Ready</span>
-            </div>
-            <a href="NeuroPrint_Brain_Region_Card.pdf" download class="btn btn-primary" style="width: 100%; text-align: center;">Download Region Card</a>
-          </div>
-        </div>
-
-        <!-- Card 5 -->
-        <div class="feature museum-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 30px;">
-          <div>
-            <div class="feature-icon-wrapper" style="margin-bottom: 30px;">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <rect x="3" y="3" width="7" height="7" />
-                <rect x="14" y="3" width="7" height="7" />
-                <rect x="3" y="14" width="7" height="7" />
-                <line x1="14" y1="14" x2="14" y2="17" />
-                <line x1="17" y1="14" x2="21" y2="14" />
-                <line x1="18" y1="18" x2="21" y2="21" />
-                <line x1="14" y1="21" x2="17" y2="21" />
-              </svg>
-            </div>
-            <h3>QR Region Labels</h3>
-            <p style="margin-top: 15px; line-height: 1.75;">Printable QR labels for the model, one per region. Glue each onto its matching region, and students can scan it to open that region's page on neuroprint.info.</p>
-            <ul style="margin-top: 20px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
-              <li style="font-size: 0.9rem; color: var(--text-muted-light);">Ten color-coded labels per model</li>
-              <li style="font-size: 0.9rem; color: var(--text-muted-light);">Nine models' worth per sheet</li>
-              <li style="font-size: 0.9rem; color: var(--text-muted-light);">Print at 100% for 0.75 in. labels</li>
-            </ul>
-          </div>
-          <div>
-            <div style="padding: 16px 0; border-top: 1px solid var(--border-subtle); margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
-              <span style="font-size: 0.8rem; font-weight: 700; font-family: 'Outfit', sans-serif; color: var(--text-muted-light); text-transform: uppercase; letter-spacing: 0.05em;">Format</span>
-              <span style="font-size: 0.85rem; color: var(--text-navy); font-weight: 600;">PDF &mdash; Print at Actual Size</span>
-            </div>
-            <a href="NeuroPrint_QR_Region_Labels.pdf" download class="btn btn-primary" style="width: 100%; text-align: center;">Download QR Labels</a>
-          </div>
-        </div>
-
+      <h2 class="section-title">Make your own</h2>
+      <p class="section-subtitle" style="margin-bottom: 30px;">These build a fresh printout in your browser. No account.</p>
+      <div class="bits">
+        <div><h3><a href="quiz_maker.html">Quiz maker</a></h3><p>Pick topics and a level from 74 questions. Print up to four versions, with an answer key that explains each answer.</p></div>
+        <div><h3><a href="quiz_maker.html#bingo">Vocabulary bingo</a></h3><p>Up to 36 different cards and a call sheet. You read the definition, students find the word.</p></div>
+        <div><h3><a href="flashcards.html">Flashcards</a></h3><p>67 terms in four decks. Print and cut them out, or have students study on a phone.</p></div>
       </div>
     </section>
 
-    <!-- MAKE YOUR OWN -->
-    <div style="background: #f4f1ec;">
-      <section class="section">
-        <div class="section-header">
-          <h2 class="section-title">Make your own.</h2>
-          <p class="section-subtitle">These build a fresh printout in your browser. Nothing to install and no account.</p>
-        </div>
-        <div class="lab-cols">
-          <div><h3>Quizzes</h3><p style="margin-bottom: 18px;">Pick topics and a level from 74 questions. Print up to four versions, with an answer key that explains each answer.</p><a class="btn btn-primary" href="quiz_maker.html">Make a quiz</a></div>
-          <div><h3>Vocabulary bingo</h3><p style="margin-bottom: 18px;">Up to 36 different cards and a call sheet. You read the definition, students find the word.</p><a class="btn btn-secondary" href="quiz_maker.html#bingo">Make bingo cards</a></div>
-          <div><h3>Flashcards to cut out</h3><p style="margin-bottom: 18px;">67 terms in four decks. Students can also study them on a phone, on a schedule.</p><a class="btn btn-secondary" href="flashcards.html">Open flashcards</a></div>
-        </div>
-      </section>
-    </div>
-
-    <!-- LABS IN CLASS -->
-    <section class="section" id="labs" style="scroll-margin-top: 80px;">
-      <div class="section-header">
-        <h2 class="section-title">The online labs, in class.</h2>
-        <p class="section-subtitle">Each one runs on a projector or a phone. Here is a way to use it and a question to end on.</p>
-      </div>
-      <div class="lab-cols" style="gap: 44px 48px;">
-        <div><h3><a href="signal_tours.html">Signal Tours</a></h3><p style="font-size: 0.96rem;">Project a tour as a warm-up. At each stop, one student points to the region on the printed model before you move on.</p><p style="font-size: 0.96rem; margin-top: 8px;"><strong style="color: var(--text-navy);">Ask:</strong> which step takes the most time, and could practice make it shorter?</p></div>
-        <div><h3><a href="case_files.html">Case Files</a></h3><p style="font-size: 0.96rem;">Groups get one case each. They agree on a region and a side, then defend it before they tap.</p><p style="font-size: 0.96rem; margin-top: 8px;"><strong style="color: var(--text-navy);">Ask:</strong> what other damage could cause the same symptom?</p></div>
-        <div><h3><a href="split_brain.html">Split-Brain Lab</a></h3><p style="font-size: 0.96rem;">Everyone writes a prediction on paper before you press run. Tally the class, then watch.</p><p style="font-size: 0.96rem; margin-top: 8px;"><strong style="color: var(--text-navy);">Ask:</strong> if two halves can disagree, who is “you”?</p></div>
-        <div><h3><a href="neuron_lab.html">Neuron Lab</a></h3><p style="font-size: 0.96rem;">Pairs work through the five goals and write one sentence on what each showed.</p><p style="font-size: 0.96rem; margin-top: 8px;"><strong style="color: var(--text-navy);">Ask:</strong> if every spike is the same size, how does a neuron say “more”?</p></div>
-        <div><h3><a href="body_map.html">Body Map</a></h3><p style="font-size: 0.96rem;">Run the paperclip test in pairs, pool the numbers, and graph the class average for each body part.</p><p style="font-size: 0.96rem; margin-top: 8px;"><strong style="color: var(--text-navy);">Ask:</strong> why would a pianist’s map look different from yours?</p></div>
-        <div><h3><a href="perception_lab.html">Perception Lab</a></h3><p style="font-size: 0.96rem;">Each student copies their results into a shared sheet. Compare Stroop times across the class.</p><p style="font-size: 0.96rem; margin-top: 8px;"><strong style="color: var(--text-navy);">Ask:</strong> when is it useful for the brain to guess?</p></div>
+    <hr class="rule wrap">
+    <section class="section" id="labs">
+      <h2 class="section-title">The online labs, in class</h2>
+      <p class="section-subtitle" style="margin-bottom: 30px;">Each one runs on a projector or a phone. Here is a way to use it and a question to end on.</p>
+      <div class="bits">
+          <div><h3><a href="signal_tours.html">Signal Tours</a></h3><p>Project a tour as a warm-up. At each stop, one student points to the region on the printed model before you move on.</p><p style="margin-top: 8px;"><strong>Ask:</strong> which step takes the most time, and could practice make it shorter?</p></div>
+          <div><h3><a href="case_files.html">Case Files</a></h3><p>Groups get one case each. They agree on a region and a side, then defend it before they tap.</p><p style="margin-top: 8px;"><strong>Ask:</strong> what other damage could cause the same symptom?</p></div>
+          <div><h3><a href="split_brain.html">Split-Brain Lab</a></h3><p>Everyone writes a prediction on paper before you press run. Tally the class, then watch.</p><p style="margin-top: 8px;"><strong>Ask:</strong> if two halves can disagree, who is “you”?</p></div>
+          <div><h3><a href="neuron_lab.html">Neuron Lab</a></h3><p>Pairs work through the five goals and write one sentence on what each showed.</p><p style="margin-top: 8px;"><strong>Ask:</strong> if every spike is the same size, how does a neuron say “more”?</p></div>
+          <div><h3><a href="body_map.html">Body Map</a></h3><p>Run the paperclip test in pairs, pool the numbers, and graph the class average for each body part.</p><p style="margin-top: 8px;"><strong>Ask:</strong> why would a pianist’s map look different from yours?</p></div>
+          <div><h3><a href="perception_lab.html">Perception Lab</a></h3><p>Each student copies their results into a shared sheet. Compare Stroop times across the class.</p><p style="margin-top: 8px;"><strong>Ask:</strong> when is it useful for the brain to guess?</p></div>
       </div>
     </section>
 
-    <!-- CTA — get a physical model -->
-    <div class="cta">
-      <div class="cta-content">
-        <p style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-neuro); margin-bottom: 16px;">Ready to go further?</p>
-        <h2>Bring a physical model to your classroom.</h2>
-        <p>Resources work best when paired with the 3D-printed model. Request one for your school, at no cost for qualifying programs.</p>
-        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
-          <button class="btn btn-primary" onclick="location.href='request_model.html'">Request a Model</button>
-          <button class="btn btn-secondary" style="color: var(--text-warm);" onclick="location.href='contact.html'">Ask a Question</button>
-        </div>
-      </div>
-    </div>
-
+    <hr class="rule wrap">
+    <section class="section">
+      <h2 class="section-title">Get a model for your classroom</h2>
+      <p class="section-subtitle">The downloads work best with the printed model. It costs nothing for qualifying programs.</p>
+      <div class="actions"><a class="btn btn-primary" href="request_model.html">Request a model</a><a class="btn btn-secondary" href="contact.html">Ask a question</a></div>
+    </section>
   </main>
 
   <footer>
-    <div style="max-width: 1200px; margin: 0 auto;">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; margin-bottom: 40px;">
-        <span style="font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--text-navy);">NeuroPrint</span>
-        <nav style="display: flex; gap: 30px; flex-wrap: wrap;">
-          <a href="about.html">About</a>
-          <a href="explore_brain_nav.html">Brain Regions</a>
-          <a href="brain_3d.html">3D Model</a>
-          <a href="resources.html">Resources</a>
-          <a href="contact.html">Contact</a>
-          <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
-        </nav>
-      </div>
-      <div style="border-top: 1px solid var(--border-subtle); padding-top: 30px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.85rem;">
-        <span>&copy; 2026 NeuroPrint. All rights reserved.</span>
-        <span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a></span>
-      </div>
+    <div class="foot">
+      <nav aria-label="Footer">
+        <a href="explore_brain_nav.html">Brain regions</a>
+        <a href="brain-explorer/">Explore in 3D</a>
+        <a href="games_nav.html">Labs</a>
+        <a href="resources.html">Teachers</a>
+        <a href="about.html">About</a>
+        <a href="press.html">Press</a>
+        <a href="contact.html">Contact</a>
+        <a href="request_model.html">Request a model</a>
+        <a href="https://theneurodiary.blog" target="_blank" rel="noopener">Blog</a>
+      </nav>
+      <div><span>&copy; 2026 NeuroPrint. All rights reserved.</span><span><a href="privacy.html">Privacy policy</a> &nbsp; <a href="terms.html">Terms of service</a></span></div>
     </div>
   </footer>
 
   <script src="main.js"></script>
 </body>
-
 </html>
