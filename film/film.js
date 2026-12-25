@@ -22,7 +22,7 @@ const LIGHT = `
 uniform vec3 key,rim;uniform float expo;
 vec3 finish(vec3 c){c*=expo;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
 vec3 plastic(vec3 n,vec3 v,vec3 c,float a){vec3 h=normalize(key+v);float d=max(dot(n,key),0.),w=max(dot(n,key)*.6+.4,0.),f=pow(1.-max(dot(n,v),0.),4.);
- return c*(d*1.35+w*w*.10)*mix(.30,1.,a)+c*vec3(.55,.68,.85)*(.035+.05*max(n.y,0.))*a+vec3(1.,.97,.92)*pow(max(dot(n,h),0.),26.)*.16*a+vec3(.5,.62,.8)*f*(.05+.4*max(dot(n,rim),0.))*a;}`;
+ return c*(d*1.18+w*w*.10)*mix(.30,1.,a)+c*vec3(.55,.68,.85)*(.035+.05*max(n.y,0.))*a+vec3(1.,.97,.92)*pow(max(dot(n,h),0.),26.)*.16*a+vec3(.5,.62,.8)*f*(.05+.4*max(dot(n,rim),0.))*a;}`;
 const VS = `#version 300 es
 precision highp float;precision highp int;
 layout(location=0) in vec3 pos;layout(location=1) in vec3 nor;layout(location=2) in vec2 ao;layout(location=3) in float piece;
@@ -53,12 +53,12 @@ void main(){
   float e=smoothstep(1.5,0.,line-vO.y)*step(-75.5,line)*step(line,84.5);c+=vec3(1.,.93,.82)*e*.9;
   o=vec4(c,1.);return;}
  // tissue
- vec3 base=vec3(.56,.385,.335),deep=vec3(.22,.050,.046),C=mix(mix(deep,base,a),vC.rgb*(.35+.65*a),vC.a);
+ vec3 base=vec3(.56,.385,.335),deep=vec3(.185,.066,.056),C=mix(mix(deep,base,a),vC.rgb*(.35+.65*a),vC.a);
  float d=dot(n,key),f=pow(1.-max(dot(n,v),0.),3.4);vec3 h=normalize(key+v);
- vec3 wrap=smoothstep(vec3(-.30,-.10,-.05),vec3(1.05),vec3(d));wrap*=wrap*.55+.45;      // red light travels furthest through tissue
- vec3 s=C*wrap*1.9*mix(.30,1.,a)+C*vec3(.42,.52,.78)*.030*a;
- s+=vec3(1.,.95,.9)*(pow(max(dot(n,h),0.),70.)*.42+pow(max(dot(n,h),0.),14.)*.07)*a*smoothstep(-.1,.3,d);
- s+=vec3(.55,.66,.95)*f*(.05+.34*max(dot(n,rim),0.))*a;
+ vec3 wrap=smoothstep(vec3(-.34,-.20,-.16),vec3(1.12),vec3(d));wrap*=wrap*.62+.38;      // red light travels furthest through tissue
+ vec3 s=C*wrap*1.62*mix(.34,1.,a)+C*vec3(.60,.62,.74)*(.045+.05*max(n.z,0.))*a;
+ s+=vec3(1.,.95,.9)*(pow(max(dot(n,h),0.),110.)*.50+pow(max(dot(n,h),0.),18.)*.045)*a*smoothstep(-.1,.3,d);
+ s+=vec3(.62,.70,.92)*f*(.04+.46*max(dot(n,rim),0.))*a;
  s+=vC.rgb*vC.a*(.10+.35*f);
  if(back)s*=.35;
  if(veil>.5){float al=clamp(f*1.05+.018+(1.-a)*.10,0.,.85);al=mix(al,.94,vC.a);vec3 g=mix(vec3(.62,.72,.9)*(.35+f),s,vC.a);o=vec4(finish(g),al*vW);if(glass<1.)o=vec4(mix(finish(s),o.rgb,glass),mix(1.,o.a,glass)*vW);return;}
