@@ -183,9 +183,18 @@ export async function startFilm({ canvas, scenes, crowd = 30, onFrame, onSlow, s
     const [top, h] = boxes[i], pin = Math.max(1, h - vh);
     return { i, u: clamp((y - top) / pin), e: i < boxes.length - 1 ? clamp((y - top - pin) / Math.max(1, boxes[i + 1][0] - top - pin)) : 0 };
   }
+  /* short phones and tablets held upright have less room under the words, so the brain sits lower and smaller */
+  function pose(i, u, w) {
+    const a = S[i](u, w), short = clamp((W / H - .47) / .1) * (1 - w), low = clamp((560 - H) / 120) * w;
+    if (i === 0) { a.size *= 1 - .27 * short - .16 * low; a.oy -= .13 * short + .10 * low; }
+    if (i === 3) { a.size *= 1 - .10 * short * (1 - seg(u, .74, .97)); a.oy -= .10 * short + .14 * low; a.ox += .20 * low; }
+    if (i === 1 || i === 2) { a.size *= 1 - .12 * low; a.oy -= .10 * low; a.ox += .10 * low; }
+    if (i === 4) { a.size *= 1 - .22 * low; a.oy -= .08 * low; }
+    return a;
+  }
   function target(at, w) {
-    const a = S[at.i](at.i === 0 ? 0 : at.u, w); if (!at.e) return a;
-    const b = S[at.i + 1](0, w), o = {}, t = seg(at.e, .05, .95); for (const k in a) o[k] = mix(a[k], b[k], t); o.size = a.size * Math.pow(b.size / a.size, t);
+    const a = pose(at.i, at.i === 0 ? 0 : at.u, w); if (!at.e) return a;
+    const b = pose(at.i + 1, 0, w), o = {}, t = seg(at.e, .05, .95); for (const k in a) o[k] = mix(a[k], b[k], t); o.size = a.size * Math.pow(b.size / a.size, t);
     if (at.i === 0) o.apart = -1;                        // stay whole until the next scene starts
     if (at.i === 1) { o.apart = a.apart; o.back = seg(at.e, 0, .62); o.glass = seg(at.e, .5, .95); o.lit = seg(at.e, .45, .9); o.coreW = mix(a.coreW, 1, t); }
     if (at.i === 3) { const z = seg(at.e, 0, .7); o.size = a.size * Math.pow(b.size / a.size, z); for (const k of ['cx', 'cy', 'cz', 'ox', 'oy']) o[k] = mix(a[k], b[k], seg(at.e, 0, .8)); o.line = 200; o.labels = a.labels * (1 - seg(at.e, .15, .4)); o.half = 1 - seg(at.e, .22, .72); o.crowd = seg(at.e, .5, 1); o.yaw = mix(a.yaw, b.yaw, seg(at.e, .3, 1)); }

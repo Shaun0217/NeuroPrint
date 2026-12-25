@@ -23,7 +23,7 @@
 }
 /* anything that is paper stays paper */
 .sheet, #cert, .paper { color-scheme: light; --ink: #111; --soft: #444; --panel: #fff; --bg: #fff; --line: #cfccc4; --text-navy: #111; --text-muted-light: #444; --bg-white: #fff; --bg-warm: #fff; --border-subtle: #cfccc4; color: #111; }
-@media print { :root { color-scheme: light; --bg: #fff; --panel: #fff; --panel-2: #fff; --bg-navy: #fff; --ink: #111; --soft: #444; --line: #ccc; } header.site, #menu-overlay, footer, .skip { display: none !important; } }
+@media print { :root { color-scheme: light; --bg: #fff; --panel: #fff; --panel-2: #fff; --bg-navy: #fff; --ink: #111; --soft: #444; --line: #ccc; } header.site, #menu-overlay, footer, .skip, .region .actions, .region .stamp { display: none !important; } #cert svg { filter: brightness(.68); } }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--head) + 16px); }

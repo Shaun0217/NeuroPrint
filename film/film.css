@@ -11,6 +11,7 @@
 .still { position: absolute; inset: 0; z-index: 0; } .still img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .still img { object-position: var(--at, 50%) 50%; } @media (min-aspect-ratio: 4/5) { .s1 { --at: 68%; } .s2 { --at: 62%; } .s3 { --at: 60%; } .s4 { --at: 78%; } .s5 { --at: 53.5%; } }
 .s1 .pin { align-items: center; } .s1 .cap { width: min(100%, 39rem); }
+.s1 .btn-secondary { background: #000; } .s1 .btn-secondary:hover { background: var(--panel-2); }
 .s1 h1 { font-size: clamp(2rem, 4.1vw, 3.85rem); max-width: 13.5ch; }
 .past { position: absolute; z-index: 3; right: var(--edge); bottom: 22px; font-size: .95rem; color: var(--soft); padding: 8px 0; }
 .stills .past { display: none; }
@@ -43,7 +44,15 @@
   .film .turns { min-height: 6em; align-items: start; }
   .past { bottom: 14px; } .hold { bottom: 10px; }
 }
-@media (max-height: 560px) and (orientation: landscape) { .names a { font-size: .92rem !important; padding: 0 !important; } .film .now { display: none; } .pin { min-height: 0; padding-bottom: 20px; } }
+@media (max-width: 400px) { .s1 .btn { font-size: .95rem; padding-inline: 8px; white-space: nowrap; } }
+@media (max-height: 560px) and (orientation: landscape) {
+  .pin { min-height: 0; padding-top: calc(var(--head) + 14px); padding-bottom: 20px; }
+  .cap { width: min(44vw, 21rem); } .cap h2 { font-size: 1.7rem; } .cap p { font-size: 1rem; margin-top: 8px; }
+  .s1 .cap { width: min(62vw, 30rem); } .s1 h1 { font-size: 1.75rem; max-width: 15ch; } .s1 .actions { margin-top: 16px; gap: 8px; } .s1 .btn { padding-inline: 12px; }
+  .s5 .cap { width: 100%; } .s5 h2 { font-size: 1.7rem; max-width: none; }
+  .film .names, .names { columns: 2; margin-top: 10px; } .film .names a, .names a { font-size: .95rem; padding: 3px 0; } .film .now { display: none; }
+  .hold { left: auto; right: calc(var(--edge) + 158px); bottom: 14px; } .past { bottom: 14px; } .s5 .hold { right: var(--edge); }
+}
 
 /* ---------- after the film ---------- */
 .next { position: relative; z-index: 2; background: #000; max-width: calc(var(--wide) + 2 * var(--edge)); margin: 0 auto; padding: clamp(56px, 9vw, 120px) var(--edge); outline: 0; }

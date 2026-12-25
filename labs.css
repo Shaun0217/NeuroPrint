@@ -80,7 +80,7 @@
 .region-buttons button.is-wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); opacity: 1; }
 .chip[aria-pressed="true"], .chip[aria-checked="true"] { background: var(--accent-neuro); border-color: var(--accent-neuro); color: #000; }
 
-.seg { display: inline-flex; padding: 4px; gap: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; flex-wrap: wrap; }
+.seg { display: inline-flex; align-self: flex-start; max-width: 100%; padding: 4px; gap: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; flex-wrap: wrap; }
 .seg button {
   font: 500 0.9rem var(--sans); border: 0; background: transparent; color: var(--soft);
   border-radius: 4px; padding: 9px 18px; min-height: 40px; cursor: pointer;
