@@ -21,7 +21,7 @@ These are glued to models in schools. Never rename, move, redirect or delete the
 | /cerebellum.html | /cerebellum | Cerebellum |
 | /brainstem.html | /brainstem | Brainstem |
 
-I read the codes from the label sheet and from a photo of a real model. Nine decoded to `https://neuroprint.info/<name>.html`. The occipital code was too small to read in the image, so its address is taken from the label file's pattern.
+I read the codes from the label sheet and from a photo of a real model. All ten decode to `https://neuroprint.info/<name>.html`.
 
 The splenium pad opens temporal.html. That page has to keep its "Scanned this from the flat, cut face?" note, and brain_3d.html has to keep the Cutaway slider it points to.
 
@@ -59,7 +59,7 @@ GitHub Pages serves each one with and without `.html`.
 | /terms.html | Terms of Service |
 | /thank-you.html | Thank You |
 
-New: /press.html. brain-explorer/ was not in the repo before this branch.
+brain-explorer/ was not in the repo before this branch.
 
 ## Downloads
 
@@ -110,7 +110,7 @@ Google Fonts is no longer used. The font is now in `fonts/`.
 
 They were public before, so they stay at the same addresses: Simple_Cartoon_Brain_Logo.png, Simple_Cartoon_Brain_Logo_Transparent.png, brain_games_logo.png, brain_icon.png, brain_model.glb, brain_quiz_logo.png.png, brain_regions.txt, education_picture.png, png_qr.png, profile.jpeg, question-mark-brain-like-quiz-600nw-397593346.webp, robots.txt, sitemap.xml.
 
-There is also a PDF whose name starts with `digital_sat_`. It looks personal. See the notes for the owner.
+One file was deleted on purpose: the PDF whose name starts with `digital_sat_`, a personal score report. It stays in the git history.
 
 ## Backend
 

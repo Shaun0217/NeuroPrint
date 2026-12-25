@@ -1,7 +1,7 @@
 {
 const BASE=document.currentScript.src.replace(/[^/]*$/,''),HEAD=64; // height of the site menu above the canvas
 const $=id=>document.getElementById(id),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const V3=THREE.Vector3,mni=p=>new V3(p[0],p[2],-p[1]);           // scan coordinates to screen axes
+const V3=THREE.Vector3,mni=p=>new V3(p[0],p[2]*.87+5,-p[1]*1.05-1.4-Math.max(0,-30-p[2])*.35);  // standard brain coordinates (left, front, up) to this model
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const R=window.REGIONS,J=window.JOURNEYS,byId=Object.fromEntries(R.map(r=>[r.id,r]));
 const canvas=$('gl');let gl;
@@ -9,55 +9,58 @@ try{gl=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-perf
 catch(e){$('load').classList.add('no');$('load').querySelector('span').textContent='This browser could not start 3D graphics.';throw e}
 gl.setPixelRatio(Math.min(devicePixelRatio||1,2));gl.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,10,2000),root=new THREE.Group();scene.add(root);
-const CENTER=mni([0,-17,2]);root.position.copy(CENTER).negate();
+const CENTER=new V3(0,6,17);root.position.copy(CENTER).negate();
 // one row per property, one column per brain piece (left 0-31, right 32-63): offset+opacity, color+strength
 const N=64,tex=new THREE.DataTexture(new Float32Array(N*2*4),N,2,THREE.RGBAFormat,THREE.FloatType);tex.needsUpdate=true;
-const U={tP:{value:tex},glass:{value:0},open:{value:0},time:{value:0}};
-const VS=`precision highp float;precision highp int;in float pid;in vec2 ao;uniform highp sampler2D tP;uniform float open;out vec3 vN,vP,vO;out vec4 vC;out float vA,vAl;flat out float vId;
-void main(){int i=int(pid+.5);vec4 a=texelFetch(tP,ivec2(i,0),0);vC=texelFetch(tP,ivec2(i,1),0);vAl=a.w;vId=pid;vO=position;vec4 m=modelViewMatrix*vec4(position+a.xyz,1.);vP=m.xyz;vN=normalMatrix*normal;vA=mix(ao.x,ao.y,open);gl_Position=projectionMatrix*m;}`;
-const FS=`precision highp float;in vec3 vN,vP,vO;in vec4 vC;in float vA,vAl;flat in float vId;uniform float glass;out vec4 o;
+const U={tP:{value:tex},glass:{value:0},open:{value:0},time:{value:0},face:{value:0},mid:{value:0},dim:{value:0}};
+const VS=`precision highp float;precision highp int;in float pid;in vec2 ao;uniform highp sampler2D tP;uniform float open;out vec3 vN,vP,vO;out vec4 vC;out float vA,vAl,vD;flat out float vId;
+void main(){int i=int(pid+.5);vec4 a=texelFetch(tP,ivec2(i,0),0);vC=texelFetch(tP,ivec2(i,1),0);vAl=a.w;vId=pid;vD=ao.x;vO=position;vec4 m=modelViewMatrix*vec4(position+a.xyz,1.);vP=m.xyz;vN=normalMatrix*normal;vA=mix(ao.x,ao.y,open);gl_Position=projectionMatrix*m;}`;
+const FS=`precision highp float;in vec3 vN,vP,vO;in vec4 vC;in float vA,vAl,vD;flat in float vId;uniform float glass,face,mid,dim;out vec4 o;
 void main(){vec3 n=normalize(vN),v=normalize(-vP);float back=gl_FrontFacing?0.:1.;if(back>.5)n=-n;
- 
- float pc=0.;if(vId==10.){float an=atan(vO.y+34.,vO.z-42.);float ph=an*46.+sin(vO.x*.09)*.5;float wv=clamp(1.-fwidth(ph)*.35,0.,1.);pc=(1.-abs(sin(ph)))*wv;n=normalize(n+vec3(0.,cos(an),-sin(an))*cos(ph)*sign(sin(ph))*.22*wv);}
- vec3 base=vec3(.80,.66,.60),c=mix(base,vC.rgb,vC.a);
- float a=pow(clamp(vA*1.12+.02,0.,1.),.62)*(1.-pc*pc*.5);
+ // the Middle view saws the parts that sit on the midline in half
+ bool cap=false;if(mid>.5&&vId>9.5&&vId<11.5){if(vO.x>0.)discard;cap=back>.5;if(cap){n=normalize(mat3(viewMatrix)*vec3(1.,0.,0.));back=0.;}}
+ vec3 base=vec3(.83,.645,.565),c=mix(base,vC.rgb,vC.a);
+ if(face>.5)c=mix(vec3(.66,.53,.49),vec3(.86,.79,.72),smoothstep(.16,.30,vD));  // cut faces: grey rim, white core
+ if(cap)c=mix(vec3(.86,.79,.72),vC.rgb,vC.a*.85);
+ float a=pow(clamp(vA*1.12+.02,0.,1.),.62);
  vec3 L=normalize(vec3(-.62,.68,.52)),L2=normalize(vec3(.85,.1,.25));
- float d=max(dot(n,L)*.62+.38,0.);d*=d;float d2=max(dot(n,L2),0.);float f=pow(1.-max(dot(n,v),0.),3.);
+ float d=max(dot(n,L)*.62+.38,0.);d*=d;if(cap)d=.62;float d2=max(dot(n,L2),0.);float f=pow(1.-max(dot(n,v),0.),3.);
  vec3 sh=c*c*mix(vec3(.46,.20,.17),vec3(.5),vC.a*.6);
  vec3 col=mix(sh*.55,c,a)*(d*.98+.075*vec3(.62,.74,1.)*(n.y*.5+.8))+c*d2*.10*vec3(.6,.75,1.);
  col+=f*vec3(.42,.50,.72)*.20*a;col+=pow(max(dot(n,normalize(L+v)),0.),38.)*.13*a;
  col=mix(col,sh*.62,back*.75);
+ col*=mix(1.,.30+.70*vC.a,dim);                            // something inside is lit: quiet the rest
  float ga=clamp(f*.75+.05+(1.-a)*.20,0.,.8);ga=mix(ga,max(ga,.62),vC.a);
  float al=mix(1.,ga,glass)*vAl;if(al<.004)discard;
  col=mix(col,mix(vec3(.62,.70,.84),c,vC.a),glass*.75);
  o=vec4(pow(clamp(col,0.,1.),vec3(1./2.2)),al);}`;
 const mat=o=>new THREE.ShaderMaterial(Object.assign({glslVersion:THREE.GLSL3,uniforms:U,vertexShader:VS,fragmentShader:FS,side:THREE.DoubleSide},o));
-const solid=mat({}),inner=mat({uniforms:{...U,glass:{value:0}}}),veil=mat({transparent:true,depthWrite:false,depthFunc:THREE.LessEqualDepth}),pre=mat({colorWrite:false});
-const pickMat=mat({fragmentShader:'precision highp float;flat in float vId;in float vAl;out vec4 o;void main(){if(vAl<.3)discard;o=vec4((vId+1.)/255.,0.,0.,1.);}'});
-let cortex,cortexPre,deep,PARTS,cent={};
+const solid=mat({}),hush={value:0},inner=mat({uniforms:{...U,glass:{value:0},dim:hush}}),faces=mat({uniforms:{...U,face:{value:1}}}),veil=mat({transparent:true,depthWrite:false,depthFunc:THREE.LessEqualDepth}),pre=mat({colorWrite:false});
+const pickMat=mat({fragmentShader:'precision highp float;flat in float vId;in float vAl;in vec3 vO;uniform float mid;out vec4 o;void main(){if(vAl<.3||(mid>.5&&vId>9.5&&vId<11.5&&vO.x>0.))discard;o=vec4((vId+1.)/255.,0.,0.,1.);}'});
+let cortex,cortexPre,deep,cuts,PARTS,cent={};
 
 async function loadGeometry(){
- // brain.bin is brain-data.json packed smaller (tools: see unpack.js). Same triangles, 1.2 MB instead of 3.
+ // brain.bin: three groups of triangles. Outer surface, middle parts, and the cut faces between regions (tools/brain).
  const{unpackBrain}=await import(BASE+'unpack.js'),m=await unpackBrain(BASE+'brain.bin',p=>$('load').style.setProperty('--p',p*100+'%'));
  PARTS=m.parts;const pid=Float32Array.from(m.piece),ix=m.index;m.center.forEach((c,i)=>{if(c)cent[i]=new V3(...c)});
  const g=()=>{const g=new THREE.BufferGeometry();g.setAttribute('position',A.p);g.setAttribute('normal',A.n);g.setAttribute('ao',A.a);g.setAttribute('pid',A.i);return g};
  const A={p:new THREE.BufferAttribute(m.position,3),n:new THREE.BufferAttribute(m.normal,3,true),a:new THREE.BufferAttribute(m.ao,2,true),i:new THREE.BufferAttribute(pid,1)};
- const gc=g(),gd=g();gc.setIndex(new THREE.BufferAttribute(ix.subarray(0,m.cortexTris*3),1));gd.setIndex(new THREE.BufferAttribute(ix.subarray(m.cortexTris*3),1));
- cortex=new THREE.Mesh(gc,solid);cortexPre=new THREE.Mesh(gc,pre);deep=new THREE.Mesh(gd,inner);
- deep.renderOrder=0;cortexPre.renderOrder=2;cortex.renderOrder=3;for(const x of[cortex,cortexPre,deep]){x.frustumCulled=false;root.add(x)}
+ const gc=g(),gd=g(),gf=g(),e1=m.groups[0]*3,e2=e1+m.groups[1]*3;gc.setIndex(new THREE.BufferAttribute(ix.subarray(0,e1),1));gd.setIndex(new THREE.BufferAttribute(ix.subarray(e1,e2),1));gf.setIndex(new THREE.BufferAttribute(ix.subarray(e2),1));
+ cortex=new THREE.Mesh(gc,solid);cortexPre=new THREE.Mesh(gc,pre);deep=new THREE.Mesh(gd,inner);cuts=new THREE.Mesh(gf,faces);cuts.visible=false;
+ deep.renderOrder=0;cortexPre.renderOrder=2;cortex.renderOrder=3;for(const x of[cortex,cortexPre,deep,cuts]){x.frustumCulled=false;root.add(x)}
 }
 
 /* state that eases toward its target every frame */
 const st=Array.from({length:N},()=>({off:new V3,o:1,c:new THREE.Color('#fff'),k:0,tc:new THREE.Color('#fff'),tk:0,to:1}));
 let glass=0,tGlass=0,apart=0,tApart=0,mode='explore',sel=null,showNames=false,split=0,tSplit=0;
-const INNER=['callosum','accumbens','amygdala','caudate','hippocampus','pallidum','putamen','thalamus'];
+const DEEP=['cingulate','insula','accumbens','amygdala','caudate','hippocampus','pallidum','putamen','thalamus'],INNER=['callosum','accumbens','amygdala','caudate','hippocampus','pallidum','putamen','thalamus'];
 function light(parts,color,sideFn){st.forEach((s,i)=>{const p=PARTS[i%32],on=p&&parts&&parts.includes(p)&&(!sideFn||sideFn(i));s.tk=on?.92:0;if(on)s.tc.set(color)})}
 function paintAll(){st.forEach((s,i)=>{const p=PARTS[i%32],r=p&&[...R].reverse().find(r=>r.id!=='frontal-lobe'&&r.parts.includes(p));s.tk=r&&p!=='soma'?.88:0;if(r)s.tc.set(r.color);if(p==='soma'){s.tk=.88;s.tc.set(byId['somatosensory-cortex'].color)}if(p==='premotor'){s.tk=.88;s.tc.set(byId['frontal-lobe'].color)}})}
 const dirOf=i=>{const p=PARTS[i%32],c=cent[i];if(!c)return null;const d=new V3().copy(c).sub(CENTER);
- if(p==='wall')return new V3(Math.sign(c.x)*18,0,0);if(p==='cerebellum')return new V3(0,-44,50);if(p==='brainstem')return new V3(0,-52,-4);if(p==='callosum')return new V3(0,10,0);
+ if(p==='wall')return new V3(Math.sign(c.x)*10,-32,0);if(p==='cerebellum')return new V3(0,-44,50);if(p==='brainstem')return new V3(0,-52,-4);if(p==='callosum')return new V3(0,-3,0);
  if(INNER.includes(p))return new V3(Math.sign(c.x)*16,d.y*.5,d.z*.6);
  if(p==='cingulate')return new V3(Math.sign(c.x)*20,14,0);if(p==='insula')return new V3(Math.sign(c.x)*34,0,0);
- return new V3(Math.sign(c.x)*(26+Math.abs(d.x)*.75),d.y*.95,d.z*.85)};
+ return new V3(Math.sign(c.x)*(26+Math.abs(d.x)*.75),d.y*.95,d.z*.70)};
 
 /* camera */
 const view={yaw:-.95,pitch:.16,dist:430,tyaw:-.95,tpitch:.16,tdist:430,vy:0};
@@ -66,10 +69,10 @@ function look(y,p){view.tyaw=y+Math.round((view.yaw-y)/(2*Math.PI))*2*Math.PI;vi
 function setView(k){tSplit=k==='middle'?1:0;look(...VIEWS[k]);if(k==='middle'){tApart=0;$('apart').value=0}}
 let idle=0,W=0,H=0;
 function size(){W=innerWidth;H=innerHeight-HEAD;gl.setSize(W,H,false);cam.aspect=W/H;const wide=W>760;
- const card=wide&&!$('card').hidden?Math.min(350,W*.38)+20:0,low=!wide&&!$('card').hidden?H*.36:0;
+ const card=wide&&!$('card').hidden?Math.min(350,W*.38)+20:0,low=!wide&&!$('card').hidden?H*.49:0;
  const ask=$('ask').hidden?0:wide?-46:-52;cam.setViewOffset(W,H,card/2,low/2-(wide?0:10)+ask,W,H);cam.updateProjectionMatrix()}
 addEventListener('resize',size);
-const fit=()=>{const wide=W>760,w=wide?W-($('card').hidden?0:Math.min(350,W*.38)+20):W,h=wide?H-($('ask').hidden?120:300):H*($('card').hidden?.62:.46);const t=Math.tan(15*Math.PI/180);return Math.max(200/(2*t)*(H/Math.min(h,H))*.86,205/(2*t)*(H/w)*.92)};
+const fit=()=>{const wide=W>760,w=wide?W-($('card').hidden?0:Math.min(350,W*.38)+20):W,h=wide?H-($('ask').hidden?120:300):H*($('card').hidden?.62:.385);const t=Math.tan(15*Math.PI/180);return Math.max(200/(2*t)*(H/Math.min(h,H))*.86,205/(2*t)*(H/w)*.92)};
 
 /* pointer: drag, pinch, tap */
 const ptr=new Map();let moved=0,pinch=0;
@@ -110,10 +113,10 @@ function fire(paths,color){for(const p of run)p.old=1;for(const pts of paths){co
 /* explore */
 const sheet=$('sheet');
 function select(id,quiet){sel=id&&byId[id]?id:null;const r=byId[sel];clearFx();
- if(!r){light(null);sheet.innerHTML=`<h2>Tap a part of the brain</h2><p>Drag to turn it. Pinch or scroll to zoom.</p><div class="list">${R.map(r=>`<button data-r="${r.id}" style="--c:${r.color}"><i></i>${r.name}</button>`).join('')}</div><details><summary>About this brain</summary>The outer layer, the deep parts and cerebellum come from averaged MRI scans of real people, using the HCP and MNI templates and the ENIGMA Toolbox atlas. The corpus callosum is simplified. Region borders are averages, and yours differ a little.</details>`}
+ if(!r){light(null);sheet.innerHTML=`<h2>Tap a part of the brain</h2><p>Drag to turn it. Pinch or scroll to zoom.</p><div class="list">${R.map(r=>`<button data-r="${r.id}" style="--c:${r.color}"><i></i>${r.name}</button>`).join('')}</div><details><summary>About this brain</summary>This is the same brain we print. The model is <a href="https://sketchfab.com/3d-models/brain-cadd2bde67404c43b2359a6a3281d84a">Brain by dgallichan</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We cut it into regions, and the borders are close, not exact. The small parts inside, like the hippocampus, come from averaged MRI scans (ENIGMA Toolbox) and sit in roughly the right place.</details>`}
  else{light(r.parts,r.color);if(r.deep&&!tGlass)setGlass(true);if(!r.deep&&tGlass&&!quiet)setGlass(false);
  sheet.innerHTML=`<div class="dot" style="--c:${r.color}"></div><h2>${r.name}</h2><p class="job">${r.job}</p><p>${r.text}</p><h3>Did you know?</h3><p>${r.fact}</p><h3>Try it</h3><p>${r.tryit}</p><div class="row">${PAGE[r.id]?`<a class="go" href="../${PAGE[r.id]}.html">Read more</a>`:""}<button data-next="${r.id}">Next region</button><button data-all>All regions</button></div>`;
- const v={'occipital-lobe':[-2.35,.12],'cerebellum':[-2.3,-.12],'brain-stem':[-1.9,-.12],'prefrontal-cortex':[-.7,.15],'frontal-lobe':[-.95,.25],'motor-cortex':[-1.35,.5],'somatosensory-cortex':[-1.75,.5],'parietal-lobe':[-1.95,.45],'temporal-lobe':[-1.45,-.02]}[r.id]||[-1.1,.12];look(...v)}
+ const v={'occipital-lobe':[-2.35,.12],'cerebellum':[-2.3,-.12],'brain-stem':[-1.15,-.25],'prefrontal-cortex':[-.7,.15],'frontal-lobe':[-.95,.25],'motor-cortex':[-1.35,.5],'somatosensory-cortex':[-1.75,.5],'parietal-lobe':[-1.95,.45],'temporal-lobe':[-1.45,-.02]}[r.id]||[-1.1,.12];look(...v)}
  sheet.scrollTop=0;if(location.hash.slice(1)!==(sel||''))history.replaceState(null,'',sel?'#'+sel:location.pathname+location.search)}
 sheet.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.r)select(d.r);else if('all'in d)select(null);else if(d.next)select(R[(R.findIndex(r=>r.id===d.next)+1)%R.length].id);
@@ -160,6 +163,7 @@ $('inside').onclick=()=>{setGlass(!tGlass);if(sel&&!tGlass&&byId[sel].deep)selec
 $('apart').oninput=e=>{tApart=e.target.value/100;tSplit=0;idle=0};
 $('views').onclick=e=>{const v=e.target.dataset.v;if(v)setView(v)};
 const LAB=R.map(r=>{const b=document.createElement('b');b.textContent=r.name;b.style.opacity=0;$('labels').append(b);return b});
+let HW=[];const widths=()=>{HW=LAB.map(b=>b.offsetWidth/2)};widths();document.fonts&&document.fonts.ready.then(widths);   // half widths, to keep names on screen
 function names(v){showNames=v;$('names').setAttribute('aria-pressed',v);if(v&&!sel)paintAll();else if(!v&&!sel)light(null)}
 $('names').onclick=()=>names(!showNames);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h]){if(mode!=='explore')setMode('explore');select(h)}});
@@ -176,13 +180,15 @@ function tick(dt){const e=calm?1:1-Math.exp(-dt*7),es=calm?1:1-Math.exp(-dt*5);U
  const D=tex.image.data;for(let i=0;i<N;i++){const s=st[i];if(!cent[i])continue;const o=off[i]||(off[i]=dirOf(i));s.k+=(s.tk-s.k)*e;s.c.lerp(s.tc,s.k<.05?1:e);
   const h=Math.sign(cent[i].x)<0&&!['cerebellum','brainstem','callosum'].includes(PARTS[i%32]);           // "middle" view hides the near half
   const gone=split*(cent[i].x>0&&i>=32?1:0);D[i*4]=o.x*apart+gone*150;D[i*4+1]=o.y*apart;D[i*4+2]=o.z*apart;D[i*4+3]=1-clamp(gone*1.6-.3,0,1);
+  // the small inner parts show only through glass, and these two only while they are lit
+  if(DEEP.includes(PARTS[i%32]))D[i*4+3]*=i%32===7||i%32===8?Math.min(glass,s.k):glass;
   const j=(N+i)*4;D[j]=s.c.r;D[j+1]=s.c.g;D[j+2]=s.c.b;D[j+3]=s.k*(jr?.85+.15*Math.sin(U.time.value*5):1)}
- tex.needsUpdate=true;U.glass.value=glass;U.open.value=Math.max(apart*1.4>1?1:apart*1.4,split);
- const g=glass>.001;cortex.material=g?veil:solid;cortexPre.visible=g;fx.visible=true;
+ tex.needsUpdate=true;U.glass.value=glass;U.open.value=Math.max(apart*1.4>1?1:apart*1.4,split);U.mid.value=split>.5?1:0;hush.value+=((tGlass&&st.some(s=>s.tk)?1:0)-hush.value)*e;
+ const g=glass>.001;cortex.material=g?veil:solid;cortexPre.visible=g;cuts.visible=glass<.5&&(apart>.002||split>.002);fx.visible=true;
  for(const p of run){p.t+=dt/p.dur;const h=Math.min(1,p.t);p.m.material.uniforms.h.value=h;p.c.getPoint(h,p.s.position);const f=p.old?0:1;p.m.material.uniforms.a.value+=((p.old?.35:1)-p.m.material.uniforms.a.value)*e;p.s.material.opacity+=(f-p.s.material.opacity)*e;p.s.scale.setScalar(13+2.5*Math.sin(U.time.value*9))}
  if(jr){jt+=dt;const live=run.filter(p=>!p.old);if(live.length&&live.every(p=>p.t>.82)){const s=jr.steps[js];if(!run.lit||run.lit!==js+jr.id){run.lit=js+jr.id;const left=!['thalamus','occipital','parietal','cerebellum'].some(x=>s.lit.includes(x));light(s.lit,'#ffc53d',left&&jr.id!=='x'?i=>i<32||(jr.id==='read'&&js===4):null)}}}
  if(hoverAt&&ptr.size===0&&mode==='explore'&&(hoverN=(hoverN+1)%6)===0){const p=pickAt(...hoverAt);hover=p&&HOME[p];canvas.style.cursor=hover?'pointer':''}
- cam.updateMatrixWorld();for(let i=0;i<R.length;i++){const r=R[i],b=LAB[i];let o=0;if(showNames&&(!r.deep||glass>.5)&&(r.deep||glass<.5||true)&&r.id!=='frontal-lobe'){const side=Math.sin(view.yaw)<0?0:32,p0=PARTS.indexOf(r.id==='parietal-lobe'?'parietal':r.parts[0]),k=cent[p0+side]?p0+side:p0;tmp.copy(cent[k]);const dd=D[k*4],de=D[k*4+1],df=D[k*4+2];if(!r.deep){tmp2.copy(tmp).sub(CENTER);tmp2.x*=1.45;tmp2.y*=1.2;tmp2.z*=1.15;tmp.copy(tmp2).add(CENTER)}tmp.x+=dd;tmp.y+=de;tmp.z+=df;tmp.y+={'motor-cortex':-16,'somatosensory-cortex':12}[r.id]||0;tmp.sub(CENTER);const nrm=tmp.clone().normalize().dot(tmp2.copy(cam.position).normalize());tmp.project(cam);o=(r.deep||nrm>-.05||apart>.4)?1:0;b.style.transform=`translate(${((tmp.x*.5+.5)*W).toFixed(1)}px,${((-tmp.y*.5+.5)*H).toFixed(1)}px) translate(-50%,-50%)`}b.style.opacity=o}
+ cam.updateMatrixWorld();for(let i=0;i<R.length;i++){const r=R[i],b=LAB[i];let o=0;if(showNames&&(!r.deep||glass>.5)&&(r.deep||glass<.5||true)&&r.id!=='frontal-lobe'){const side=Math.sin(view.yaw)<0?0:32,p0=PARTS.indexOf(r.id==='parietal-lobe'?'parietal':r.parts[0]),k=cent[p0+side]?p0+side:p0;tmp.copy(cent[k]);const dd=D[k*4],de=D[k*4+1],df=D[k*4+2];if(!r.deep){tmp2.copy(tmp).sub(CENTER);tmp2.x*=1.45;tmp2.y*=1.2;tmp2.z*=1.15;tmp.copy(tmp2).add(CENTER)}tmp.x+=dd;tmp.y+=de;tmp.z+=df;tmp.y+={'motor-cortex':-13,'somatosensory-cortex':15,'parietal-lobe':-20}[r.id]||0;tmp.sub(CENTER);const nrm=tmp.clone().normalize().dot(tmp2.copy(cam.position).normalize());tmp.project(cam);o=(r.deep||nrm>-.05||apart>.4)?1:0;b.style.transform=`translate(${clamp((tmp.x*.5+.5)*W,HW[i]+6,W-HW[i]-6).toFixed(1)}px,${((-tmp.y*.5+.5)*H).toFixed(1)}px) translate(-50%,-50%)`}b.style.opacity=o}
 }
 let hoverN=0;scene.background=null;
 scene.background=new THREE.Color(0x000000);

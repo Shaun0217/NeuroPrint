@@ -1,5 +1,5 @@
 // Everything the explorer says. Edit text here; nothing else needs to change.
-// parts = which pieces of the 3D brain light up (see "parts" in brain-data.json).
+// parts = which pieces of the 3D brain light up (see "parts" in tools/brain/3-build.mjs).
 window.REGIONS=[
 {id:'frontal-lobe',name:'Frontal lobe',color:'#ff7a59',parts:['prefrontal','premotor','motor'],job:'Thinking ahead, moving and speaking',
  text:'The biggest lobe. The front of it plans and decides, and the back edge sends out the commands that move your body.',

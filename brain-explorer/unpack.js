@@ -1,5 +1,7 @@
 /* Reads the compact brain files (brain-explorer/brain.bin, film/brain.bin, film/crowd.bin).
-   Same data as brain-data.json, stored as small differences and gzipped.
+   Made by tools/brain. Stored as small differences and gzipped.
+   groups = triangles in the outer surface, the middle parts, and the cut faces (the film and explorer files only).
+   On cut faces the first shade value is how far below the surface that point is.
    ao = baked shade, once for the closed brain and once for the pulled-apart one. */
 export async function unpackBrain(url, onProgress) {
   const res = await fetch(url);

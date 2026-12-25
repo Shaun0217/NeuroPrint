@@ -7,7 +7,7 @@ const here = f => new URL(f, import.meta.url).href;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
 const seg = (x, a, b) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const rgb = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
-const FOV = 24 * Math.PI / 180, TAN = Math.tan(FOV / 2), MID = [0, 2, 14], BOTTOM = -76, TOP = 84, HINGE = -92;
+const FOV = 24 * Math.PI / 180, TAN = Math.tan(FOV / 2), MID = [0, 6, 17], BOTTOM = -65, TOP = 78, HINGE = -90;
 
 /* ---------- small matrix kit (column major) ---------- */
 const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
@@ -27,39 +27,37 @@ const VS = `#version 300 es
 precision highp float;precision highp int;
 layout(location=0) in vec3 pos;layout(location=1) in vec3 nor;layout(location=2) in vec2 ao;layout(location=3) in float piece;
 uniform mat4 view,proj,model;uniform vec4 off[64];uniform vec4 col[64];uniform float open;
-out vec3 vN,vP,vO,vM;out vec4 vC;out float vA,vW;flat out float vI;
-void main(){int i=int(piece+.5);vC=col[i];vW=off[i].w;vI=mod(piece,32.);vO=pos;vec4 w=model*vec4(pos+off[i].xyz,1.);vec4 m=view*w;vP=m.xyz;vM=mat3(model)*nor;vN=mat3(view)*vM;vA=mix(ao.x,ao.y,open);gl_Position=proj*m;}`;
+out vec3 vN,vP,vO,vM;out vec4 vC;out float vA,vW,vD;flat out float vI,vR;
+void main(){int i=int(piece+.5);vC=col[i];vW=off[i].w;vI=mod(piece,32.);vR=piece>31.5?1.:-1.;vD=ao.x;vO=pos;vec4 w=model*vec4(pos+off[i].xyz,1.);vec4 m=view*w;vP=m.xyz;vM=mat3(model)*nor;vN=mat3(view)*vM;vA=mix(ao.x,ao.y,open);gl_Position=proj*m;}`;
 const FS = `#version 300 es
 precision highp float;
-in vec3 vN,vP,vO,vM;in vec4 vC;in float vA,vW;flat in float vI;
-uniform float glass,line,veil,side,cut;uniform mat4 view;uniform vec3 capN;out vec4 o;${LIGHT}
+in vec3 vN,vP,vO,vM;in vec4 vC;in float vA,vW,vD;flat in float vI,vR;
+uniform float glass,line,veil,side,cut,face;uniform mat4 view;uniform vec3 capN;out vec4 o;${LIGHT}
 float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
 void main(){
- if(vO.x*side<0.)discard;
+ if((vI>9.5?vO.x:vR)*side<0.)discard;                  // opened like the print: two halves, only the middle parts are sawn through
  bool made=vO.y<line;                                   // below the printing line the brain is plastic
  if(veil>.5?made:(glass>.001&&vI<10.&&!made))discard;
  if(vW<.999&&(veil<.5)&&ign(gl_FragCoord.xy)>vW)discard;
  vec3 n=normalize(vN),v=normalize(-vP);bool back=!gl_FrontFacing;if(back)n=-n;
  float a=pow(clamp(vA*1.12+.02,0.,1.),.7);
- // cerebellum folds: too fine for the scan, drawn here
- if(vI==10.&&!(back&&cut>.0)){float an=atan(vO.y+34.,vO.z-42.),ph=an*46.+sin(vO.x*.09)*.5,wv=clamp(1.-fwidth(ph)*.35,0.,1.),g=(1.-abs(sin(ph)))*wv;
-  n=normalize(n+mat3(view)*vec3(0.,cos(an),-sin(an))*cos(ph)*sign(sin(ph))*.24*wv);a*=1.-g*g*.55;}
  vec3 c;
  if(made){                                              // grey PLA with layer lines, like the real model
   vec3 pla=vec3(.285,.30,.305);
   if(back&&cut>0.&&vI>9.5&&vI<12.5){n=normalize(mat3(view)*capN);float k=(vO.y+vO.z)*2.6,w=clamp(1.-fwidth(k)*.5,0.,1.);n=normalize(n+.10*sin(k*3.14159)*w*vec3(.7,.7,0.));c=finish(plastic(n,v,pla*1.02,1.));}
   else if(back){float k=(vO.x+vO.z)*1.1,w=clamp(1.-fwidth(k)*.6,0.,1.);n=normalize(mat3(view)*vec3(0.,1.,0.));c=finish(plastic(n,v,pla*(.62+.16*sin(k*3.14159)*w),.8));}
   else{float l=vO.y*1.35,w=clamp(1.-fwidth(l)*1.5,0.,1.),s=sin(l*6.28318);n=normalize(n+(mat3(view)*vec3(0,1,0))*s*.17*w);c=finish(plastic(n,v,mix(pla*(1.-.10*(s*.5+.5)*w),vC.rgb,vC.a*.9),a));}
-  float e=smoothstep(1.5,0.,line-vO.y)*step(-75.5,line)*step(line,84.5);c+=vec3(1.,.93,.82)*e*.9;
+  float e=smoothstep(1.5,0.,line-vO.y)*step(-64.5,line)*step(line,78.5);c+=vec3(1.,.93,.82)*e*.9;
   o=vec4(c,1.);return;}
  // tissue
- vec3 base=vec3(.56,.385,.335),deep=vec3(.185,.066,.056),C=mix(mix(deep,base,a),vC.rgb*(.35+.65*a),vC.a);
+ vec3 base=vec3(.63,.43,.36),deep=vec3(.20,.075,.063),C=mix(mix(deep,base,a),vC.rgb*(.35+.65*a),vC.a);
+ if(face>.5){a=pow(clamp(vA*1.1,0.,1.),.7);float w=smoothstep(.16,.30,vD);C=mix(vec3(.40,.25,.215),vec3(.66,.555,.47),w)*(.45+.55*a);}   // cut faces: grey rim, white core
  float d=dot(n,key),f=pow(1.-max(dot(n,v),0.),3.4);vec3 h=normalize(key+v);
  vec3 wrap=smoothstep(vec3(-.34,-.20,-.16),vec3(1.12),vec3(d));wrap*=wrap*.62+.38;      // red light travels furthest through tissue
  vec3 s=C*wrap*1.62*mix(.34,1.,a)+C*vec3(.60,.62,.74)*(.045+.05*max(n.z,0.))*a;
  s+=vec3(1.,.95,.9)*(pow(max(dot(n,h),0.),110.)*.50+pow(max(dot(n,h),0.),18.)*.045)*a*smoothstep(-.1,.3,d);
  s+=vec3(.62,.70,.92)*f*(.04+.46*max(dot(n,rim),0.))*a;
- s+=vC.rgb*vC.a*(.10+.35*f);
+ if(face<.5)s+=vC.rgb*vC.a*(.10+.35*f);
  if(back)s*=.35;
  if(veil>.5){float al=clamp(f*1.05+.018+(1.-a)*.10,0.,.85);al=mix(al,.94,vC.a);vec3 g=mix(vec3(.62,.72,.9)*(.35+f),s,vC.a);o=vec4(finish(g),al*vW);if(glass<1.)o=vec4(mix(finish(s),o.rgb,glass),mix(1.,o.a,glass)*vW);return;}
  o=vec4(finish(s*(vI<10.?1.:mix(1.,.13+.87*vC.a,glass))),1.);}`;
@@ -78,7 +76,7 @@ void main(){float d=head-k;if(d<0.)discard;float f=max(dot(normalize(n),normaliz
 const CVS = `#version 300 es
 precision highp float;layout(location=0) in vec3 pos;layout(location=1) in vec3 nor;layout(location=2) in vec2 ao;layout(location=3) in float piece;layout(location=4) in vec4 at;
 uniform mat4 view,proj;uniform float turn;out vec3 n,p,q;out float a;flat out float stand;
-void main(){float c=cos(turn+at.w),s=sin(turn+at.w);mat3 r=mat3(c,0,-s,0,1,0,s,0,c);vec4 m=view*vec4(r*(pos-vec3(0,0,14))+vec3(0,0,14)+at.xyz,1.);p=m.xyz;q=pos;n=mat3(view)*(r*nor);a=ao.x;stand=step(63.5,piece);gl_Position=proj*m;}`;
+void main(){float c=cos(turn+at.w),s=sin(turn+at.w);mat3 r=mat3(c,0,-s,0,1,0,s,0,c);vec4 m=view*vec4(r*(pos-vec3(0,0,17))+vec3(0,0,17)+at.xyz,1.);p=m.xyz;q=pos;n=mat3(view)*(r*nor);a=ao.x;stand=step(63.5,piece);gl_Position=proj*m;}`;
 const CFS = `#version 300 es
 precision highp float;in vec3 n,p,q;in float a;flat in float stand;uniform float amt,near,far;uniform mat4 view;out vec4 o;${LIGHT}
 void main(){if(amt<.6&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>amt*1.7)discard;   // dissolve in, so a faded model never hides the one in front
@@ -93,21 +91,22 @@ export const ORDER = [
 ].map(([part, c]) => ({ part, color: rgb(c) }));
 const RAW = '#ff4d6d';
 /* the crossing pathway from the hand area of the motor strip to the spinal cord (content.js, "Catch a ball") */
-const PATH = [[-38, -18, 58], [-30, -17, 34], [-24, -16, 14], [-13, -18, -10], [-6, -25, -32], [-4, -38, -54], [5, -46, -70], [9, -49, -88], [10, -51, -112]].map(p => [p[0], p[2], -p[1]]);
-/* label = [atlas slot, half (-1 left, 1 right), z, y] in millimetres on the cut face */
-const LABELS = [[1, -1, 30, 62], [0, -1, -44, 34], [3, -1, 88, 8], [4, -1, 56, -36], [7, 1, 38, 60], [6, 1, 26, 18], [5, 1, 24, -44]], LSIZE = 17.5;
+const PATH = [[-38, 56, 17], [-30, 35, 16.5], [-24, 17, 15], [-13, -4, 15], [-6, -20, 23], [-4, -36, 24], [4, -52, 32], [7, -68, 36], [8, -92, 40]];
+/* where the labels are glued on the real print, read off a photo of it:
+   [atlas slot, half (-1 left, 1 right), z, y, x of the surface] in millimetres */
+const LABELS = [[1, 1, -29, 52, 2.4], [7, -1, 4, 57, 2.9], [0, -1, -44, 46, 3.3], [3, -1, 77, 2, .9], [4, -1, 50, -28, .5], [2, 1, 40, 53, 0], [6, 1, 13, 19, -.9], [5, 1, 40, -42, -.6]], LSIZE = 21.5;
 
 /* ---------- scenes: u = 0..1 while a scene is pinned. w = 1 on wide screens, 0 on phones ---------- */
-const base = { yaw: -1.02, pitch: .10, size: .66, ox: 0, oy: 0, la: -1.05, lh: .62, expo: 1, glass: 0, line: -200, half: 0, cx: 0, cy: 2, cz: 14, head: 0, sig: 0, labels: 0, crowd: 0, dim: 1, sway: 0, apart: -1, coreW: 1, lit: 0 };
+const base = { yaw: -1.02, pitch: .10, size: .66, ox: 0, oy: 0, la: -1.05, lh: .62, expo: 1, glass: 0, line: -200, half: 0, cx: 0, cy: 6, cz: 17, head: 0, sig: 0, labels: 0, crowd: 0, dim: 1, sway: 0, apart: -1, lit: 0 };
 const S = [
   (u, w) => ({ ...base, size: mix(.36, .74, w), ox: mix(0, .36, w), oy: mix(-.42, -.02, w), sway: 1, la: -1.1, lh: .70 }),
-  (u, w) => ({ ...base, yaw: mix(-1.02, -1.30, u) - .5 * seg(u, .5, .75) + .35 * seg(u, .82, 1), pitch: .10 + .10 * u, size: mix(mix(.34, .225, seg(u, 0, .4)), mix(.62, .42, seg(u, 0, .4)), w), cy: mix(2, 16, seg(u, 0, .4)), ox: mix(0, .24, w), oy: mix(.17, .02, w), apart: u * 10.4, la: mix(-1.1, -.55, u), coreW: 1 - seg(u, .80, .94) }),
+  (u, w) => ({ ...base, yaw: mix(-1.02, -1.30, u) - .5 * seg(u, .5, .75) + .35 * seg(u, .82, 1), pitch: .10 + .10 * u, size: mix(mix(.34, .215, seg(u, 0, .13)), mix(.62, .45, seg(u, 0, .22)), w), cy: mix(6, 14, seg(u, 0, .4)), ox: mix(0, .24, w), oy: mix(.17, .02, w), apart: u * 10.4, la: mix(-1.1, -.55, u) }),
   (u, w) => ({ ...base, yaw: mix(-.80, -.20, seg(u, .1, .9)), pitch: .14 - .10 * u, size: mix(mix(.38, .33, u), mix(.72, .66, u), w), ox: mix(0, .20, w), oy: mix(mix(.17, .27, u), mix(-.02, .08, u), w), glass: 1, lit: 1, head: seg(u, .22, .95) * 1.06, sig: seg(u, .18, .26), la: -.9, dim: .9 }),
-  (u, w) => { const o = seg(u, .46, .68), z = seg(u, .74, .97), slide = mix(0, .5, w); return { ...base,
+  (u, w) => { const o = seg(u, .46, .68), z = seg(u, .835, .98), pan = seg(u, .73, .86), slide = mix(0, .5, w); return { ...base,
     yaw: mix(-.75, Math.PI / 2, seg(u, .04, .52)), pitch: mix(.24, .0, seg(u, .3, .6)), glass: 1, lit: 1 - seg(u, .0, .14), line: mix(BOTTOM - 1, TOP + 2, clamp((u - .03) / .40)),
-    half: o, labels: seg(u, .60, .76) * LABELS.length, cz: mix(mix(14, HINGE, o * slide * 2), 30, z), cy: mix(2, 60, z), cx: 0,
-    size: mix(.38, mix(.66, .50, o), w) * Math.pow(mix(2.7, 3.5, w), z), ox: mix(0, mix(.24, mix(0, .16, z), o), w), oy: mix(mix(-.14, -.2, z), mix(-.06, mix(-.20, -.24, z), o), w), la: mix(-1.0, -.65, o), lh: mix(.7, .62, o) }; },
-  (u, w) => ({ ...base, yaw: -1.02, pitch: mix(.30, .34, u), glass: 1, line: 200, crowd: 1, size: mix(mix(.150, .136, u), mix(.205, .182, u), w), ox: mix(-.06, .07, w), oy: mix(-.34, -.50, w), la: -.95, lh: .8 })
+    half: o, labels: seg(u, .60, .76) * LABELS.length, cz: mix(mix(17, HINGE, o * slide * 2), 2 * HINGE + 29, pan), cy: mix(6, 52, z), cx: 0,
+    size: mix(.355, mix(.66, .50, o), w) * Math.pow(mix(2.7, 3.5, w), z), ox: mix(0, mix(.24, mix(0, .16, z), o), w), oy: mix(mix(-.14, -.2, z), mix(-.06, mix(-.27, -.24, z) - .16 * Math.sin(z * Math.PI), o), w), la: mix(-1.0, -.65, o), lh: mix(.7, .62, o) }; },
+  (u, w) => ({ ...base, yaw: -1.02, pitch: mix(.30, .34, u), glass: 1, line: 200, crowd: 1, size: mix(mix(.150, .136, u), mix(.198, .180, u), w), ox: mix(-.06, .07, w), oy: mix(-.34, -.60, w), la: -.95, lh: .8 })
 ];
 
 export async function startFilm({ canvas, scenes, crowd = 30, onFrame, onSlow, still }) {
@@ -128,12 +127,12 @@ export async function startFilm({ canvas, scenes, crowd = 30, onFrame, onSlow, s
   const buffer = (data, t = gl.ARRAY_BUFFER) => { const b = gl.createBuffer(); gl.bindBuffer(t, b); gl.bufferData(t, data, gl.STATIC_DRAW); return b; };
   const attr = (i, data, n, type = gl.FLOAT, norm = false) => { buffer(data); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, type, norm, 0, 0); };
   const vaoOf = m => { const v = gl.createVertexArray(); gl.bindVertexArray(v); attr(0, m.position, 3); attr(1, m.normal, 3, gl.BYTE, true); attr(2, m.ao, 2, gl.UNSIGNED_BYTE, true); attr(3, m.piece, 1, gl.UNSIGNED_BYTE); buffer(m.index, gl.ELEMENT_ARRAY_BUFFER); return v; };
-  const vBrain = vaoOf(brain), nCortex = brain.groups[0] * 3, nDeep = brain.groups[1] * 3;
+  const vBrain = vaoOf(brain), nCortex = brain.groups[0] * 3, nDeep = brain.groups[1] * 3, nFace = brain.groups[2] * 3;
 
   /* labels: a flat square on the cut face, one atlas cell each */
   const vLabel = gl.createVertexArray(); gl.bindVertexArray(vLabel);
   { const p = [], t = [];
-    for (const [slot, half, z, y] of LABELS) { const h = LSIZE / 2, x = half < 0 ? 1.4 : -1.4, m = half < 0 ? 1 : -1, cx = (slot % 4) / 4, cy = (slot >> 2) / 2, e = .022;
+    for (const [slot, half, z, y, x] of LABELS) { const h = LSIZE / 2, m = half < 0 ? 1 : -1, cx = (slot % 4) / 4, cy = (slot >> 2) / 2, e = .022;
       /* seen from the cut side, front of the brain is to the right on the left half and to the left on the other */
       for (const [a, b] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { p.push(x, y + h - b * LSIZE, z + m * (h - a * LSIZE)); t.push(cx + (e + a * (1 - 2 * e)) / 4, cy + (e + b * (1 - 2 * e)) / 2); } }
     attr(0, new Float32Array(p), 3); attr(1, new Float32Array(t), 2); }
@@ -152,12 +151,12 @@ export async function startFilm({ canvas, scenes, crowd = 30, onFrame, onSlow, s
   /* where each piece goes when the brain comes apart (same directions as the explorer) */
   const offs = new Float32Array(256), cols = new Float32Array(256), dir = brain.center.map((c, i) => {
     const p = brain.parts[i % 32], d = c.map((v, k) => v - [0, 2, 17][k]), s = Math.sign(c[0]);
-    if (p === 'cerebellum') return [0, -40, 46]; if (p === 'brainstem') return [0, -50, -4]; if (p === 'callosum') return [0, 0, 0];
-    if (p === 'wall') return [s * 10, 0, 0]; if (p === 'cingulate') return [s * 18, 10, 0]; if (p === 'insula') return [s * 30, 0, 0];
-    return ORDER.some(o => o.part === p) ? [s * (26 + Math.abs(d[0]) * .75), d[1] * .95, d[2] * .85] : [0, 0, 0]; });
-  const CORE = ['wall', 'cingulate', 'insula', 'accumbens', 'amygdala', 'caudate', 'hippocampus', 'pallidum', 'putamen', 'thalamus'];
+    if (p === 'cerebellum') return [0, -40, 46]; if (p === 'brainstem') return [0, -50, -4]; if (p === 'callosum') return [0, -3, 0];
+    if (p === 'wall') return [s * 10, -32, 0];
+    return ORDER.some(o => o.part === p) ? [s * (26 + Math.abs(d[0]) * .75), d[1] * .9, d[2] * .60] : [0, 0, 0]; });
+  const CORE = ['wall'];
 
-  const INNER = ['callosum', 'accumbens', 'amygdala', 'caudate', 'hippocampus', 'pallidum', 'putamen', 'thalamus'];   // hidden in the glass brain so the signal reads
+  const INNER = ['callosum'];   // hidden in the glass brain so the signal reads
 
   let crowdMesh = null, wantCrowd = false;
   async function loadCrowd() {
@@ -196,7 +195,7 @@ export async function startFilm({ canvas, scenes, crowd = 30, onFrame, onSlow, s
     const a = pose(at.i, at.i === 0 ? 0 : at.u, w); if (!at.e) return a;
     const b = pose(at.i + 1, 0, w), o = {}, t = seg(at.e, .05, .95); for (const k in a) o[k] = mix(a[k], b[k], t); o.size = a.size * Math.pow(b.size / a.size, t);
     if (at.i === 0) o.apart = -1;                        // stay whole until the next scene starts
-    if (at.i === 1) { o.apart = a.apart; o.back = seg(at.e, 0, .62); o.glass = seg(at.e, .5, .95); o.lit = seg(at.e, .45, .9); o.coreW = mix(a.coreW, 1, t); }
+    if (at.i === 1) { o.apart = a.apart; o.back = seg(at.e, 0, .62); o.glass = seg(at.e, .5, .95); o.lit = seg(at.e, .45, .9); }
     if (at.i === 3) { const z = seg(at.e, 0, .7); o.size = a.size * Math.pow(b.size / a.size, z); for (const k of ['cx', 'cy', 'cz', 'ox', 'oy']) o[k] = mix(a[k], b[k], seg(at.e, 0, .8)); o.line = 200; o.labels = a.labels * (1 - seg(at.e, .15, .4)); o.half = 1 - seg(at.e, .22, .72); o.crowd = seg(at.e, .5, 1); o.yaw = mix(a.yaw, b.yaw, seg(at.e, .3, 1)); }
     return o;
   }
@@ -233,20 +232,21 @@ export async function startFilm({ canvas, scenes, crowd = 30, onFrame, onSlow, s
     /* piece positions and colours */
     offs.fill(0); cols.fill(0); const back = 1 - (s.back || 0); let open = 0;
     for (let i = 0; i < brain.center.length; i++) { if (!brain.center[i]) continue; const part = brain.parts[i % 32], r = ORDER.findIndex(o => o.part === part), j = i * 4; let out = 0, k = 0, c = [0, 0, 0];
-      if (r >= 0) { const q = s.apart - r, a = seg(q, -.05, .95) * back; out = a; c = ORDER[r].color; k = seg(q, -.25, .25) * mix(1, .52, seg(q, .95, 1.7)) * back; if (r === 9) k = seg(s.apart, 9, 9.6) * back; open = Math.max(open, a); }
+      if (r >= 0) { const q = s.apart - r, a = seg(q, -.05, .95) * back; out = a; c = ORDER[r].color; k = seg(q, -.25, .25) * mix(1, .74, seg(q, .95, 1.7)) * back; if (r === 9) k = seg(s.apart, 9, 9.6) * back; open = Math.max(open, a); }
       else if (CORE.includes(part)) out = seg(s.apart, 1, 9) * back;
       if (part === 'motor') { const l = s.lit * (i < 32 ? 1 : .0); if (l > k) k = l; c = ORDER[2].color; }
       if (s.show?.includes(part)) { k = 1; c = s.color; }
-      offs[j] = dir[i][0] * out; offs[j + 1] = dir[i][1] * out; offs[j + 2] = dir[i][2] * out; offs[j + 3] = INNER.includes(part) && s.half < .001 && !s.show ? Math.min(CORE.includes(part) ? s.coreW : 1, 1 - s.glass) : CORE.includes(part) ? s.coreW : 1;
+      offs[j] = dir[i][0] * out; offs[j + 1] = dir[i][1] * out; offs[j + 2] = dir[i][2] * out; offs[j + 3] = INNER.includes(part) && s.half < .001 && !s.show ? 1 - s.glass : 1;
       cols.set([...c, k * .9], j); }
     const p = use(P.brain); gl.uniform4fv(loc(p, 'off'), offs); gl.uniform4fv(loc(p, 'col'), cols); gl.uniform1f(loc(p, 'open'), Math.min(1, Math.max(open * 1.3, s.half))); gl.uniform1f(loc(p, 'line'), s.line);
-    const gls = s.glass > .996 ? 1 : s.glass, ang = s.half * Math.PI, U1 = (n, v) => gl.uniform1f(loc(p, n), v), turn = .22 * Math.sin(t * .2) * s.crowd, stay = [Math.cos(turn), 0, -Math.sin(turn), 0, 0, 1, 0, 0, Math.sin(turn), 0, Math.cos(turn), 0, -14 * Math.sin(turn), 0, 14 - 14 * Math.cos(turn), 1];
+    const gls = s.glass > .996 ? 1 : s.glass, ang = s.half * Math.PI, U1 = (n, v) => gl.uniform1f(loc(p, n), v), turn = .22 * Math.sin(t * .2) * s.crowd, stay = [Math.cos(turn), 0, -Math.sin(turn), 0, 0, 1, 0, 0, Math.sin(turn), 0, Math.cos(turn), 0, -17 * Math.sin(turn), 0, 17 - 17 * Math.cos(turn), 1];
     gl.bindVertexArray(vBrain); const T = brain.index.BYTES_PER_ELEMENT === 2 ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT, sz = brain.index.BYTES_PER_ELEMENT;
     U1('cut', s.half > .001 ? 1 : 0); gl.disable(gl.CULL_FACE);
     const each = f => { if (s.half > .001) for (const [side, m] of [[-1, ident], [1, swing(-ang)]]) { U1('side', side); gl.uniform3f(loc(p, 'capN'), ...(side < 0 ? [1, 0, 0] : [-Math.cos(-ang), 0, Math.sin(-ang)])); gl.uniformMatrix4fv(loc(p, 'model'), false, m); f(); } else { U1('side', 0); gl.uniformMatrix4fv(loc(p, 'model'), false, stay); f(); } };
     {
       U1('glass', gls); U1('veil', 0);
-      each(() => gl.drawElements(gl.TRIANGLES, nCortex + nDeep, T, 0));
+      U1('face', 0); each(() => gl.drawElements(gl.TRIANGLES, nCortex + nDeep, T, 0));
+      if (open > .001 && gls < .5) { U1('face', 1); each(() => gl.drawElements(gl.TRIANGLES, nFace, T, (nCortex + nDeep) * sz)); U1('face', 0); }
       if (gls > .001 && s.line < TOP) {
         gl.uniformMatrix4fv(loc(p, 'model'), false, ident); U1('side', 0); U1('veil', 1);
         gl.colorMask(false, false, false, false); gl.drawElements(gl.TRIANGLES, nCortex, T, 0); gl.colorMask(true, true, true, true);

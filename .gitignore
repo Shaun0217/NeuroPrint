@@ -16,3 +16,7 @@ Icon
 .gemini/
 .antigravity-ide/
 *.log
+
+# Working files of tools/brain
+tools/brain/node_modules/
+tools/brain/work/
