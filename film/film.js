@@ -111,7 +111,7 @@ const S = [
 ];
 
 export async function startFilm({ canvas, scenes, crowd = 30, onFrame, onSlow, still }) {
-  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!still });
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!still, failIfMajorPerformanceCaveat: !still });
   if (!gl) throw Error('no webgl2');
   const U = new WeakMap();
   const program = (v, f) => {
@@ -203,6 +203,12 @@ export async function startFilm({ canvas, scenes, crowd = 30, onFrame, onSlow, s
   let cur = null, raf = 0, last = 0, time = 0, dead = false, visible = true, slow = [], frames = 0, paused = false;
   const kick = () => { if (!raf && !dead && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
 
+  /* keep it smooth: fewer pixels when frames are slow, and if that is not enough, stop and let the still pictures take over */
+  function judge(gap) {
+    slow.push(gap); const spent = slow.reduce((x, y) => x + y, 0); if (slow.length < 5 || (slow.length < 45 && spent < 1100)) return;
+    const m = slow.sort((x, y) => x - y)[slow.length >> 1]; slow = []; if (m <= 27) return;
+    if (quality > .55) { quality = m > 60 ? .5 : Math.max(.5, quality * .78); size(); } else if (m > 45) { stop(); onSlow?.(); }
+  }
   function frame(now) {
     raf = 0; const dt = last ? Math.min(.1, (now - last) / 1000) : 1 / 60, gap = last ? now - last : 0; last = now; if (!paused) time += dt;
     const at = where(), w = wideness(), g = target(at, w); if (!cur) cur = { ...g };
@@ -211,7 +217,7 @@ export async function startFilm({ canvas, scenes, crowd = 30, onFrame, onSlow, s
     if (g.back === undefined) cur.back = 0;
     if (at.i >= 2) loadCrowd();
     draw(cur); onFrame?.(at);
-    if (gap && gap < 400 && frames++ > 8) { slow.push(gap); if (slow.length >= 45) { slow.sort((a, b) => a - b); const m = slow[22]; slow = []; if (m > 27) { if (quality > .55) { quality *= .78; size(); } else if (m > 60) { stop(); onSlow?.(); return; } } } }
+    if (gap && frames++ > 3) judge(Math.min(gap, 1000));
     if (moving || (!paused && (cur.sway > .01 || cur.crowd > .01))) { raf = requestAnimationFrame(frame); } else last = 0;
   }
 

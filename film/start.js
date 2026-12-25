@@ -22,7 +22,13 @@ function fade(y, vh) {
     pins[j].forEach(e => { e.style.opacity = v; e.style.pointerEvents = v < .3 ? 'none' : ''; });
   });
 }
-function follow() { const vh = innerHeight, y = scrollY; if (root.classList.contains('film')) fade(y, vh); let i = 0; scenes.forEach((s, j) => { if (y >= s.offsetTop + reel.offsetTop - 1) i = j; }); const s = scenes[i]; captions(i, Math.max(0, Math.min(1, (y - s.offsetTop - reel.offsetTop) / Math.max(1, s.offsetHeight - vh)))); }
+/* the 3D could not run, or not smoothly: switch to the still version and stay at the same scene */
+function toStills() {
+  let k = 0; scenes.forEach((s, j) => { if (scrollY >= s.offsetTop + reel.offsetTop - innerHeight / 2) k = j; }); const inside = scrollY > 4 && scrollY < reel.offsetTop + reel.offsetHeight - innerHeight / 2;
+  root.className = 'stills'; pins.flat().forEach(e => { e.style.opacity = e.style.pointerEvents = ''; }); document.querySelectorAll('.hold').forEach(h => { h.hidden = true; }); turns.forEach(p => p.classList.add('on'));
+  if (inside) scrollTo(0, scenes[k].offsetTop + reel.offsetTop);
+}
+function follow() { if (root.classList.contains('stills')) return; const vh = innerHeight, y = scrollY; if (root.classList.contains('film')) fade(y, vh); let i = 0; scenes.forEach((s, j) => { if (y >= s.offsetTop + reel.offsetTop - 1) i = j; }); const s = scenes[i]; captions(i, Math.max(0, Math.min(1, (y - s.offsetTop - reel.offsetTop) / Math.max(1, s.offsetHeight - vh)))); }
 
 if (root.classList.contains('film')) {
   follow(); addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow);
@@ -42,11 +48,11 @@ if (root.classList.contains('film')) {
     if (begun) return; begun = true;
     try {
       const { startFilm } = await import('./film.js');
-      const film = await startFilm({ canvas: $('#screen'), scenes, crowd: window.NP_SITE.stats.models.value, onSlow: () => root.classList.remove('live') });
+      const film = await startFilm({ canvas: $('#screen'), scenes, crowd: window.NP_SITE.stats.models.value, onSlow: toStills });
       root.classList.add('live'); window.film = film;
       const holds = [...document.querySelectorAll('.hold')];
       holds.forEach(h => { h.hidden = false; h.addEventListener('click', () => { const p = film.pause(); holds.forEach(x => { x.textContent = p ? 'Play' : 'Pause'; }); }); });
-    } catch (e) { console.warn('Showing still pictures instead of the 3D brain:', e.message); }
+    } catch (e) { console.warn('Showing still pictures instead of the 3D brain:', e.message); toStills(); }
   };
   const soon = () => (window.requestIdleCallback || (f => setTimeout(f, 200)))(start, { timeout: 1500 });
   document.readyState === 'complete' ? soon() : addEventListener('load', soon);
