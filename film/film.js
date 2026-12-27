@@ -66,7 +66,7 @@ layout(location=0) in vec3 pos;layout(location=1) in vec2 uv;uniform mat4 view,p
 void main(){u=uv;vec4 m=view*model*vec4(pos,1.);p=m.xyz;n=mat3(view)*mat3(model)*vec3(1.,0.,0.);gl_Position=proj*m;}`;
 const QFS = `#version 300 es
 precision highp float;in vec2 u;in vec3 n,p;uniform sampler2D tex;out vec4 o;${LIGHT}
-void main(){float q=texture(tex,u).r;vec3 N=normalize(n);float d=max(dot(N,key),0.);o=vec4(finish(mix(vec3(.012),vec3(.86),q)*(.42+d*.75)),1.);}`;
+void main(){vec3 q=pow(texture(tex,u).rgb,vec3(2.2));vec3 N=normalize(n);if(dot(N,p)>0.)N=-N;float d=max(dot(N,key),0.);o=vec4(finish((q*.85+.008)*(.42+d*.75)),1.);}`;
 const TVS = `#version 300 es
 layout(location=0) in vec3 pos;layout(location=1) in vec3 nor;layout(location=2) in float u;uniform mat4 view,proj;out float k;out vec3 n,p;
 void main(){k=u;vec4 m=view*vec4(pos,1.);p=m.xyz;n=mat3(view)*nor;gl_Position=proj*m;}`;
@@ -92,9 +92,10 @@ export const ORDER = [
 const RAW = '#ff4d6d';
 /* the crossing pathway from the hand area of the motor strip to the spinal cord (content.js, "Catch a ball") */
 const PATH = [[-38, 56, 17], [-30, 35, 16.5], [-24, 17, 15], [-13, -4, 15], [-6, -20, 23], [-4, -36, 24], [4, -52, 32], [7, -68, 36], [8, -92, 40]];
-/* where the labels are glued on the real print, read off a photo of it:
+/* where the labels are glued on the real print. Places read off a photo of it, artwork cut from the printed label sheet.
+   Atlas order: prefrontal, somatosensory, frontal, occipital, cerebellum, parietal, corpus callosum, brain stem.
    [atlas slot, half (-1 left, 1 right), z, y, x of the surface] in millimetres */
-const LABELS = [[1, 1, -29, 52, 2.4], [7, -1, 4, 57, 2.9], [0, -1, -44, 46, 3.3], [3, -1, 77, 2, .9], [4, -1, 50, -28, .5], [2, 1, 40, 53, 0], [6, 1, 13, 19, -.9], [5, 1, 40, -42, -.6]], LSIZE = 21.5;
+const LABELS = [[0, 1, -29, 52, 2.4], [1, -1, 4, 57, 2.9], [2, -1, -44, 46, 3.3], [3, -1, 77, 2, .9], [4, -1, 50, -28, .5], [5, 1, 40, 53, 0], [6, 1, 13, 19, -.9], [7, 1, 40, -42, -.6]], LW = 23, LH = 24.5;
 
 /* ---------- scenes: u = 0..1 while a scene is pinned. w = 1 on wide screens, 0 on phones ---------- */
 const base = { yaw: -1.02, pitch: .10, size: .66, ox: 0, oy: 0, la: -1.05, lh: .62, expo: 1, glass: 0, line: -200, half: 0, cx: 0, cy: 6, cz: 17, head: 0, sig: 0, labels: 0, crowd: 0, dim: 1, sway: 0, apart: -1, lit: 0 };
@@ -121,7 +122,7 @@ export async function startFilm({ canvas, scenes, crowd = 30, onFrame, onSlow, s
   /* compile first (the driver works while the mesh downloads), check later */
   const P = { brain: program(VS, FS), label: program(QVS, QFS), tube: program(TVS, TFS), crowd: program(CVS, CFS) };
   const loc = (p, n) => { const m = U.get(p); return n in m ? m[n] : m[n] = gl.getUniformLocation(p, n); };
-  const [brain, tex] = await Promise.all([unpackBrain(here('brain.bin')), image(here('labels.png'))]);
+  const [brain, tex] = await Promise.all([unpackBrain(here('brain.bin')), image(here('labels.webp'))]);
   for (const k in P) if (!gl.getProgramParameter(P[k], gl.LINK_STATUS)) throw Error(k + ': ' + gl.getShaderInfoLog(P[k]['log' + gl.FRAGMENT_SHADER]) + gl.getShaderInfoLog(P[k]['log' + gl.VERTEX_SHADER]) + gl.getProgramInfoLog(P[k]));
 
   const buffer = (data, t = gl.ARRAY_BUFFER) => { const b = gl.createBuffer(); gl.bindBuffer(t, b); gl.bufferData(t, data, gl.STATIC_DRAW); return b; };
@@ -132,12 +133,12 @@ export async function startFilm({ canvas, scenes, crowd = 30, onFrame, onSlow, s
   /* labels: a flat square on the cut face, one atlas cell each */
   const vLabel = gl.createVertexArray(); gl.bindVertexArray(vLabel);
   { const p = [], t = [];
-    for (const [slot, half, z, y, x] of LABELS) { const h = LSIZE / 2, m = half < 0 ? 1 : -1, cx = (slot % 4) / 4, cy = (slot >> 2) / 2, e = .022;
+    for (const [slot, half, z, y, x] of LABELS) { const m = half < 0 ? 1 : -1, cx = (slot % 4) / 4, cy = (slot >> 2) / 2, e = .006;
       /* seen from the cut side, front of the brain is to the right on the left half and to the left on the other */
-      for (const [a, b] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { p.push(x, y + h - b * LSIZE, z + m * (h - a * LSIZE)); t.push(cx + (e + a * (1 - 2 * e)) / 4, cy + (e + b * (1 - 2 * e)) / 2); } }
+      for (const [a, b] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { p.push(x, y + (.5 - b) * LH, z + m * (.5 - a) * LW); t.push(cx + (e + a * (1 - 2 * e)) / 4, cy + (e + b * (1 - 2 * e)) / 2); } }
     attr(0, new Float32Array(p), 3); attr(1, new Float32Array(t), 2); }
   const texture = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, texture); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tex);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
   /* the signal: a thin tube along the pathway */
   const vTube = gl.createVertexArray(); gl.bindVertexArray(vTube); let nTube;
