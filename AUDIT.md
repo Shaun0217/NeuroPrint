@@ -110,8 +110,6 @@ Google Fonts is no longer used. The font is now in `fonts/`.
 
 They were public before, so they stay at the same addresses: Simple_Cartoon_Brain_Logo.png, Simple_Cartoon_Brain_Logo_Transparent.png, brain_games_logo.png, brain_icon.png, brain_model.glb, brain_quiz_logo.png.png, brain_regions.txt, education_picture.png, png_qr.png, profile.jpeg, question-mark-brain-like-quiz-600nw-397593346.webp, robots.txt, sitemap.xml.
 
-One file was deleted on purpose: the PDF whose name starts with `digital_sat_`, a personal score report. It stays in the git history.
-
 ## Backend
 
 There is no Supabase, no database and no build step. The site is plain files on GitHub Pages.

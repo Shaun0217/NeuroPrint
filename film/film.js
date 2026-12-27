@@ -185,7 +185,7 @@ export async function startFilm({ canvas, scenes, crowd = 30, onFrame, onSlow, s
   /* short phones and tablets held upright have less room under the words, so the brain sits lower and smaller */
   function pose(i, u, w) {
     const a = S[i](u, w), short = clamp((W / H - .47) / .1) * (1 - w), low = clamp((560 - H) / 120) * w;
-    if (i === 0) { a.size *= 1 - .27 * short - .16 * low; a.oy -= .13 * short + .10 * low; }
+    if (i === 0) { a.size *= (1 - .27 * short - .16 * low) * (W / H < 1.45 ? 1 - .2 * w : 1); a.oy -= .13 * short + .10 * low; }
     if (i === 3) { a.size *= 1 - .10 * short * (1 - seg(u, .74, .97)); a.oy -= .10 * short + .14 * low; a.ox += .20 * low; }
     if (i === 1 || i === 2) { a.size *= 1 - .12 * low; a.oy -= .10 * low; a.ox += .10 * low; }
     if (i === 4) { a.size *= 1 - .22 * low; a.oy -= .08 * low; }

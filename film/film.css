@@ -13,6 +13,9 @@
 .s1 .pin { align-items: center; } .s1 .cap { width: min(100%, 39rem); }
 .s1 .btn-secondary { background: #000; } .s1 .btn-secondary:hover { background: var(--panel-2); }
 .s1 h1 { font-size: clamp(2rem, 4.1vw, 3.85rem); max-width: 13.5ch; }
+/* squarer screens: smaller words, and below 1.45 a smaller brain too (film.js does the same to the live one) */
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 17/10) { .s1 h1 { font-size: clamp(2rem, 3.55vw, 3.4rem); } .s1 .actions { max-width: 21rem; } }
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 145/100) { .s1 .still { right: auto; width: 125%; transform: scale(.8); transform-origin: 0 51%; } }
 .past { position: absolute; z-index: 3; right: var(--edge); bottom: 22px; font-size: .95rem; color: var(--soft); padding: 8px 0; }
 .stills .past { display: none; }
 .hold { position: absolute; z-index: 3; left: var(--edge); bottom: 18px; min-height: 44px; padding: 8px 0; background: none; border: 0; color: var(--soft); font: 400 .95rem var(--sans); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: .22em; cursor: pointer; }

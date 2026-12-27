@@ -33,12 +33,10 @@ function scan() {
 const now = scan();
 if (process.argv.includes('--snapshot')) { fs.writeFileSync(BASE, JSON.stringify(now, null, 1)); console.log('baseline written:', Object.keys(now.routes).length, 'routes'); process.exit(); }
 const was = JSON.parse(fs.readFileSync(BASE, 'utf8')), bad = []; let n = 0;
-/* removed on purpose, at the owner's request */
-const REMOVED = /^digital_sat_/;
 const ok = (c, m) => { n++; if (!c) bad.push(m); };
 for (const r in was.routes) ok(has(r), `route gone: /${r}`);
 for (const d in was.downloads) { ok(has(d), `download gone: ${d}`); ok(now.downloads[d], `download no longer linked: ${d}`); }
-for (const f in was.files) { if (REMOVED.test(f)) { ok(!has(f), `should be deleted: ${f}`); continue; } ok(has(f), `file gone: ${f}`); if (/\.(pdf|glb)$|^CNAME$|brain_regions/.test(f) && has(f)) ok(sha(f) === was.files[f], `file changed: ${f}`); }
+for (const f in was.files) { ok(has(f), `file gone: ${f}`); if (/\.(pdf|glb)$|^CNAME$|brain_regions/.test(f) && has(f)) ok(sha(f) === was.files[f], `file changed: ${f}`); }
 for (const f in was.forms) ok(JSON.stringify(now.forms[f]) === JSON.stringify(was.forms[f]), `form changed: ${f}`);
 for (const u in was.external) if (!/jsdelivr|googleapis|gstatic/.test(u)) ok(now.external[u], `external link gone: ${u}`);
 /* every internal link and anchor resolves (extensionless included, as GitHub Pages serves them) */
