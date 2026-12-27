@@ -39,6 +39,7 @@ const solid=mat({}),hush={value:0},inner=mat({uniforms:{...U,glass:{value:0},dim
 const pickMat=mat({fragmentShader:'precision highp float;flat in float vId;in float vAl;in vec3 vO;uniform float mid;out vec4 o;void main(){if(vAl<.3||(mid>.5&&vId>9.5&&vId<11.5&&vO.x>0.))discard;o=vec4((vId+1.)/255.,0.,0.,1.);}'});
 let cortex,cortexPre,deep,cuts,PARTS,cent={};
 
+const anchor={},SPOT={prefrontal:{id:'prefrontal-cortex',at:[27,-48]},premotor:{id:'frontal-lobe',at:[62,2]},motor:{id:'motor-cortex',at:[24,-8]},soma:{id:'somatosensory-cortex',at:[62,40]},parietal:{id:'parietal-lobe',at:[34,58]},temporal:{id:'temporal-lobe',at:[-8,16]},occipital:{id:'occipital-lobe',at:[2,84]},cerebellum:{id:'cerebellum',at:[-38,56],mid:1},brainstem:{id:'brain-stem',at:[-54,18],mid:1}};
 async function loadGeometry(){
  // brain.bin: three groups of triangles. Outer surface, middle parts, and the cut faces between regions (tools/brain).
  const{unpackBrain}=await import(BASE+'unpack.js'),m=await unpackBrain(BASE+'brain.bin',p=>$('load').style.setProperty('--p',p*100+'%'));
@@ -46,6 +47,8 @@ async function loadGeometry(){
  const g=()=>{const g=new THREE.BufferGeometry();g.setAttribute('position',A.p);g.setAttribute('normal',A.n);g.setAttribute('ao',A.a);g.setAttribute('pid',A.i);return g};
  const A={p:new THREE.BufferAttribute(m.position,3),n:new THREE.BufferAttribute(m.normal,3,true),a:new THREE.BufferAttribute(m.ao,2,true),i:new THREE.BufferAttribute(pid,1)};
  const gc=g(),gd=g(),gf=g(),e1=m.groups[0]*3,e2=e1+m.groups[1]*3;gc.setIndex(new THREE.BufferAttribute(ix.subarray(0,e1),1));gd.setIndex(new THREE.BufferAttribute(ix.subarray(e1,e2),1));gf.setIndex(new THREE.BufferAttribute(ix.subarray(e2),1));
+ // where each name sits: the outermost point of its own piece near this height and depth, so a name is always on its region
+ const P=m.position;for(let i=0;i<P.length;i+=3){const p=m.piece[i/3],t=SPOT[PARTS[p%32]];if(!t)continue;const x=P[i];for(const s of t.mid?[0,32]:[p&32]){const f=Math.abs(x)-1.6*Math.hypot(P[i+1]-t.at[0],P[i+2]-t.at[1]);if(t.mid&&(x>0)!==(s>0))continue;const k=t.id+s,a=anchor[k];if(!a||f>a.f)anchor[k]={f,v:new V3(x,P[i+1],P[i+2])}}}
  cortex=new THREE.Mesh(gc,solid);cortexPre=new THREE.Mesh(gc,pre);deep=new THREE.Mesh(gd,inner);cuts=new THREE.Mesh(gf,faces);cuts.visible=false;
  deep.renderOrder=0;cortexPre.renderOrder=2;cortex.renderOrder=3;for(const x of[cortex,cortexPre,deep,cuts]){x.frustumCulled=false;root.add(x)}
 }
@@ -192,9 +195,9 @@ function tick(dt){const e=calm?1:1-Math.exp(-dt*7),es=calm?1:1-Math.exp(-dt*5);U
  for(const p of run){p.t+=dt/p.dur;const h=Math.min(1,p.t);p.m.material.uniforms.h.value=h;p.c.getPoint(h,p.s.position);const f=p.old?0:1;p.m.material.uniforms.a.value+=((p.old?.35:1)-p.m.material.uniforms.a.value)*e;p.s.material.opacity+=(f-p.s.material.opacity)*e;p.s.scale.setScalar(13+2.5*Math.sin(U.time.value*9))}
  if(jr){jt+=dt;const live=run.filter(p=>!p.old);if(live.length&&live.every(p=>p.t>.82)){const s=jr.steps[js];if(!run.lit||run.lit!==js+jr.id){run.lit=js+jr.id;const left=!['thalamus','occipital','parietal','cerebellum'].some(x=>s.lit.includes(x));light(s.lit,'#4b86f0',left&&jr.id!=='x'?i=>i<32||(jr.id==='read'&&js===4):null)}}}
  if(hoverAt&&ptr.size===0&&mode==='explore'&&(hoverN=(hoverN+1)%6)===0){const p=pickAt(...hoverAt);hover=p&&HOME[p];canvas.style.cursor=hover?'pointer':''}
- const put=[];cam.updateMatrixWorld();for(let i=0;i<R.length;i++){const r=R[i],b=LAB[i];let o=0;if(showNames&&(!r.deep||glass>.5)&&(r.deep||glass<.5||true)){const side=Math.sin(view.yaw)<0?0:32,p0=PARTS.indexOf(r.id==='parietal-lobe'?'parietal':r.id==='frontal-lobe'?'premotor':r.parts[0]),k=cent[p0+side]?p0+side:p0;tmp.copy(cent[k]);const dd=D[k*4],de=D[k*4+1],df=D[k*4+2];if(!r.deep){tmp2.copy(tmp).sub(CENTER);tmp2.x*=1.45;tmp2.y*=1.2;tmp2.z*=1.15;tmp.copy(tmp2).add(CENTER)}tmp.x+=dd;tmp.y+=de;tmp.z+=df;tmp.y+={'motor-cortex':-26,'somatosensory-cortex':15,'parietal-lobe':-20,'frontal-lobe':10}[r.id]||0;tmp.z+={'motor-cortex':-15,'frontal-lobe':-6}[r.id]||0;tmp.sub(CENTER);const nrm=tmp.clone().normalize().dot(tmp2.copy(cam.position).normalize());tmp.project(cam);o=(r.deep||nrm>-.05||apart>.4)?1:0;if(o)put.push([clamp((tmp.x*.5+.5)*W,HW[i]+6,W-HW[i]-6),(-tmp.y*.5+.5)*H,i])}b.style.opacity=o}
+ const put=[];cam.updateMatrixWorld();for(let i=0;i<R.length;i++){const r=R[i],b=LAB[i];let o=0;if(showNames&&(!r.deep||glass>.5)&&(r.deep||glass<.5||true)){const side=Math.sin(view.yaw)<0?0:32,p0=PARTS.indexOf(r.id==='parietal-lobe'?'parietal':r.id==='frontal-lobe'?'premotor':r.parts[0]),k=cent[p0+side]?p0+side:p0;tmp.copy(!r.deep&&anchor[r.id+side]?anchor[r.id+side].v:cent[k]);const dd=D[k*4],de=D[k*4+1],df=D[k*4+2];tmp.x+=dd;tmp.y+=de;tmp.z+=df;tmp.sub(CENTER);const nrm=tmp.clone().normalize().dot(tmp2.copy(cam.position).normalize());tmp.project(cam);o=(r.deep||nrm>-.05||apart>.4)?1:0;if(o)put.push([clamp((tmp.x*.5+.5)*W,HW[i]+6,W-HW[i]-6),(-tmp.y*.5+.5)*H,i])}b.style.opacity=o}
  // names that would cover each other move down a little
- put.sort((a,b)=>a[1]-b[1]);for(let i=0;i<put.length;i++){const p=put[i];for(let j=0;j<i;j++){const q=put[j];if(Math.abs(p[0]-q[0])<HW[p[2]]+HW[q[2]]+4&&Math.abs(p[1]-q[1])<31)p[1]=q[1]+31}LAB[p[2]].style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-50%)`}
+ put.sort((a,b)=>a[1]-b[1]);for(let i=0;i<put.length;i++){const p=put[i];for(let j=0;j<i;j++){const q=put[j];if(Math.abs(p[0]-q[0])<HW[p[2]]+HW[q[2]]+4&&Math.abs(p[1]-q[1])<28)p[1]=Math.min(p[1]+18,q[1]+28)}LAB[p[2]].style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-50%)`}
 }
 let hoverN=0;scene.background=null;
 scene.background=new THREE.Color(0x000000);

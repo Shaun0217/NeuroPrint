@@ -37,3 +37,4 @@ details summary { cursor: pointer; min-height: 32px; margin-top: 14px; }
 }
 #load.no { z-index: 5; } #load.no i { display: none; } #load.no ~ *, main:has(#load.no) :is(#bar [role=tablist], #tools, #card) { visibility: hidden; }
 @media (min-width: 761px) and (max-height: 800px) { .info { padding: 16px 20px; } .dot { margin: -16px -20px 14px; } .info .list button { min-height: 40px; padding: 6px 2px; } .info .row { margin-top: 12px; } .info p { margin-bottom: 8px; line-height: 1.42; } .info h3 { margin-top: 10px; } }
+@media (max-width: 760px) { #labels { display: none; } }   /* small screens: the list under the brain is the color key */

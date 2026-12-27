@@ -6,7 +6,7 @@ const range = p => [+(p.dataset.from || -1), +(p.dataset.until || 2)];
 /* captions follow the scroll position even before (or without) the 3D */
 let shown = -2;
 function captions(i, u) {
-  const k = i < 1 ? -1 : i > 1 ? 10 : Math.min(9, Math.floor(u * 10.4));
+  const k = i < 1 ? -1 : i > 1 ? 10 : Math.max(0, Math.min(9, Math.floor((u - .1) / .9 * 10.6 - .05)));
   if (k !== shown) {
     shown = k; names.forEach((a, j) => { a.classList.toggle('on', j === k); a.classList.toggle('done', j < k); });
     const a = names[Math.max(0, Math.min(9, k))]; now.style.setProperty('--c', getComputedStyle(a).getPropertyValue('--c')); now.firstElementChild.textContent = a.textContent; now.lastElementChild.textContent = a.dataset.job;
