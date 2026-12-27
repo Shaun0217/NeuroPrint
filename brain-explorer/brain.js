@@ -20,7 +20,7 @@ void main(){vec3 n=normalize(vN),v=normalize(-vP);float back=gl_FrontFacing?0.:1
  // the Middle view saws the parts that sit on the midline in half
  bool cap=false;if(mid>.5&&vId>9.5&&vId<11.5){if(vO.x>0.)discard;cap=back>.5;if(cap){n=normalize(mat3(viewMatrix)*vec3(1.,0.,0.));back=0.;}}
  vec3 base=vec3(.83,.645,.565),c=mix(base,vC.rgb,vC.a);
- if(face>.5)c=mix(vec3(.66,.53,.49),vec3(.86,.79,.72),smoothstep(.16,.30,vD));  // cut faces: grey rim, white core
+ if(face>.5)c=mix(vec3(.66,.53,.49),vec3(.86,.79,.72),smoothstep(.16,.30,vD)),c=mix(c,vC.rgb*.62,vC.a);  // cut faces: grey rim, white core, tinted when the region is lit
  if(cap)c=mix(vec3(.86,.79,.72),vC.rgb,vC.a*.85);
  float a=pow(clamp(vA*1.12+.02,0.,1.),.62);
  vec3 L=normalize(vec3(-.62,.68,.52)),L2=normalize(vec3(.85,.1,.25));
@@ -56,8 +56,11 @@ let glass=0,tGlass=0,apart=0,tApart=0,mode='explore',sel=null,showNames=false,sp
 const DEEP=['cingulate','insula','accumbens','amygdala','caudate','hippocampus','pallidum','putamen','thalamus'],INNER=['callosum','accumbens','amygdala','caudate','hippocampus','pallidum','putamen','thalamus'];
 function light(parts,color,sideFn){st.forEach((s,i)=>{const p=PARTS[i%32],on=p&&parts&&parts.includes(p)&&(!sideFn||sideFn(i));s.tk=on?.92:0;if(on)s.tc.set(color)})}
 function paintAll(){st.forEach((s,i)=>{const p=PARTS[i%32],r=p&&[...R].reverse().find(r=>r.id!=='frontal-lobe'&&r.parts.includes(p));s.tk=r&&p!=='soma'?.88:0;if(r)s.tc.set(r.color);if(p==='soma'){s.tk=.88;s.tc.set(byId['somatosensory-cortex'].color)}if(p==='premotor'){s.tk=.88;s.tc.set(byId['frontal-lobe'].color)}})}
+// pulled apart: spread flat across the side view, like an assembly drawing (same distances as the homepage film)
+const AWAY={prefrontal:[2,-38],premotor:[22,-20],motor:[31,-3],soma:[31,16],parietal:[19,34],occipital:[-8,52],temporal:[-31,-4],cerebellum:[-46,40],brainstem:[-68,-4],callosum:[-2,0]};
+const plain=()=>showNames||tApart>=.01?paintAll():light(null);
 const dirOf=i=>{const p=PARTS[i%32],c=cent[i];if(!c)return null;const d=new V3().copy(c).sub(CENTER);
- if(p==='wall')return new V3(Math.sign(c.x)*10,-32,0);if(p==='cerebellum')return new V3(0,-44,50);if(p==='brainstem')return new V3(0,-52,-4);if(p==='callosum')return new V3(0,-3,0);
+ if(AWAY[p])return new V3(['cerebellum','brainstem','callosum'].includes(p)?0:Math.sign(c.x)*30,...AWAY[p]);if(p==='wall')return new V3(0,0,0);
  if(INNER.includes(p))return new V3(Math.sign(c.x)*16,d.y*.5,d.z*.6);
  if(p==='cingulate')return new V3(Math.sign(c.x)*20,14,0);if(p==='insula')return new V3(Math.sign(c.x)*34,0,0);
  return new V3(Math.sign(c.x)*(26+Math.abs(d.x)*.75),d.y*.95,d.z*.70)};
@@ -113,10 +116,10 @@ function fire(paths,color){for(const p of run)p.old=1;for(const pts of paths){co
 /* explore */
 const sheet=$('sheet');
 function select(id,quiet){sel=id&&byId[id]?id:null;const r=byId[sel];clearFx();
- if(!r){light(null);sheet.innerHTML=`<h2>Tap a part of the brain</h2><p>Drag to turn it. Pinch or scroll to zoom.</p><div class="list">${R.map(r=>`<button data-r="${r.id}" style="--c:${r.color}"><i></i>${r.name}</button>`).join('')}</div><details><summary>About this brain</summary>This is the same brain we print. The model is <a href="https://sketchfab.com/3d-models/brain-cadd2bde67404c43b2359a6a3281d84a">Brain by dgallichan</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We cut it into regions, and the borders are close, not exact. The small parts inside, like the hippocampus, come from averaged MRI scans (ENIGMA Toolbox) and sit in roughly the right place.</details>`}
+ if(!r){plain();sheet.innerHTML=`<h2>Tap a part of the brain</h2><p>Drag to turn it. Pinch or scroll to zoom.</p><div class="list">${R.map(r=>`<button data-r="${r.id}" style="--c:${r.color}"><i></i>${r.name}</button>`).join('')}</div><details><summary>About this brain</summary>This is the same brain we print. The model is <a href="https://sketchfab.com/3d-models/brain-cadd2bde67404c43b2359a6a3281d84a">Brain by dgallichan</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We cut it into regions, and the borders are close, not exact. The small parts inside, like the hippocampus, come from averaged MRI scans (ENIGMA Toolbox) and sit in roughly the right place.</details>`}
  else{light(r.parts,r.color);if(r.deep&&!tGlass)setGlass(true);if(!r.deep&&tGlass&&!quiet)setGlass(false);
  sheet.innerHTML=`<div class="dot" style="--c:${r.color}"></div><h2>${r.name}</h2><p class="job">${r.job}</p><p>${r.text}</p><h3>Did you know?</h3><p>${r.fact}</p><h3>Try it</h3><p>${r.tryit}</p><div class="row">${PAGE[r.id]?`<a class="go" href="../${PAGE[r.id]}.html">Read more</a>`:""}<button data-next="${r.id}">Next region</button><button data-all>All regions</button></div>`;
- const v={'occipital-lobe':[-2.35,.12],'cerebellum':[-2.3,-.12],'brain-stem':[-1.15,-.25],'prefrontal-cortex':[-.7,.15],'frontal-lobe':[-.95,.25],'motor-cortex':[-1.35,.5],'somatosensory-cortex':[-1.75,.5],'parietal-lobe':[-1.95,.45],'temporal-lobe':[-1.45,-.02]}[r.id]||[-1.1,.12];look(...v)}
+ const v={'occipital-lobe':[-2.35,.12],'cerebellum':[-2.3,-.12],'brain-stem':[-1.15,-.25],'prefrontal-cortex':[-.7,.15],'frontal-lobe':[-.95,.25],'motor-cortex':[-1.35,.5],'somatosensory-cortex':[-1.75,.5],'parietal-lobe':[-1.95,.45],'temporal-lobe':[-1.45,-.02]}[r.id]||[-1.1,.12];if(tApart>.3&&!r.deep)look(...VIEWS[Math.sin(view.yaw)>0?'right':'left']);else look(...v)}
  sheet.scrollTop=0;if(location.hash.slice(1)!==(sel||''))history.replaceState(null,'',sel?'#'+sel:location.pathname+location.search)}
 sheet.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.r)select(d.r);else if('all'in d)select(null);else if(d.next)select(R[(R.findIndex(r=>r.id===d.next)+1)%R.length].id);
@@ -160,11 +163,11 @@ function setMode(m){mode=m;q=null;jr=null;clearFx();$('ask').hidden=$('score').h
  $('names').hidden=m!=='explore';if(m!=='explore')names(false);if(m==='explore'){setGlass(false);select(null)}else if(m==='signals')journeys();else quizHome()}
 for(const k of['explore','signals','quiz'])$('tab-'+k).onclick=()=>setMode(k);
 $('inside').onclick=()=>{setGlass(!tGlass);if(sel&&!tGlass&&byId[sel].deep)select(null)};
-$('apart').oninput=e=>{tApart=e.target.value/100;tSplit=0;idle=0};
+$('apart').oninput=e=>{const was=tApart;tApart=e.target.value/100;tSplit=0;idle=0;if(was<.01&&tApart>=.01)look(...VIEWS[Math.sin(view.yaw)>0?'right':'left']);if(!sel)plain()};
 $('views').onclick=e=>{const v=e.target.dataset.v;if(v)setView(v)};
 const LAB=R.map(r=>{const b=document.createElement('b');b.textContent=r.name;b.style.opacity=0;$('labels').append(b);return b});
 let HW=[];const widths=()=>{HW=LAB.map(b=>b.offsetWidth/2)};widths();document.fonts&&document.fonts.ready.then(widths);   // half widths, to keep names on screen
-function names(v){showNames=v;$('names').setAttribute('aria-pressed',v);if(v&&!sel)paintAll();else if(!v&&!sel)light(null)}
+function names(v){showNames=v;$('names').setAttribute('aria-pressed',v);if(v&&!sel){paintAll();if(!tSplit&&!tGlass)look(...VIEWS[Math.sin(view.yaw)>0?'right':'left'])}else if(!v&&!sel)plain()}
 $('names').onclick=()=>names(!showNames);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h]){if(mode!=='explore')setMode('explore');select(h)}});
 
@@ -180,15 +183,18 @@ function tick(dt){const e=calm?1:1-Math.exp(-dt*7),es=calm?1:1-Math.exp(-dt*5);U
  const D=tex.image.data;for(let i=0;i<N;i++){const s=st[i];if(!cent[i])continue;const o=off[i]||(off[i]=dirOf(i));s.k+=(s.tk-s.k)*e;s.c.lerp(s.tc,s.k<.05?1:e);
   const h=Math.sign(cent[i].x)<0&&!['cerebellum','brainstem','callosum'].includes(PARTS[i%32]);           // "middle" view hides the near half
   const gone=split*(cent[i].x>0&&i>=32?1:0);D[i*4]=o.x*apart+gone*150;D[i*4+1]=o.y*apart;D[i*4+2]=o.z*apart;D[i*4+3]=1-clamp(gone*1.6-.3,0,1);
+  if(apart>.01){const w=clamp(apart*6,0,1),y=Math.sin(view.yaw);if(['wall','cingulate','insula'].includes(PARTS[i%32]))D[i*4+3]*=1-w;else if(!INNER.includes(PARTS[i%32])&&!['cerebellum','brainstem'].includes(PARTS[i%32]))D[i*4+3]*=1-w*clamp((y*Math.sign(cent[i].x)*-1-.45)*5,0,1)}   // from the side, only the near half shows
   // the small inner parts show only through glass, and these two only while they are lit
   if(DEEP.includes(PARTS[i%32]))D[i*4+3]*=i%32===7||i%32===8?Math.min(glass,s.k):glass;
   const j=(N+i)*4;D[j]=s.c.r;D[j+1]=s.c.g;D[j+2]=s.c.b;D[j+3]=s.k*(jr?.85+.15*Math.sin(U.time.value*5):1)}
  tex.needsUpdate=true;U.glass.value=glass;U.open.value=Math.max(apart*1.4>1?1:apart*1.4,split);U.mid.value=split>.5?1:0;hush.value+=((tGlass&&st.some(s=>s.tk)?1:0)-hush.value)*e;
  const g=glass>.001;cortex.material=g?veil:solid;cortexPre.visible=g;cuts.visible=glass<.5&&(apart>.002||split>.002);fx.visible=true;
  for(const p of run){p.t+=dt/p.dur;const h=Math.min(1,p.t);p.m.material.uniforms.h.value=h;p.c.getPoint(h,p.s.position);const f=p.old?0:1;p.m.material.uniforms.a.value+=((p.old?.35:1)-p.m.material.uniforms.a.value)*e;p.s.material.opacity+=(f-p.s.material.opacity)*e;p.s.scale.setScalar(13+2.5*Math.sin(U.time.value*9))}
- if(jr){jt+=dt;const live=run.filter(p=>!p.old);if(live.length&&live.every(p=>p.t>.82)){const s=jr.steps[js];if(!run.lit||run.lit!==js+jr.id){run.lit=js+jr.id;const left=!['thalamus','occipital','parietal','cerebellum'].some(x=>s.lit.includes(x));light(s.lit,'#ffc53d',left&&jr.id!=='x'?i=>i<32||(jr.id==='read'&&js===4):null)}}}
+ if(jr){jt+=dt;const live=run.filter(p=>!p.old);if(live.length&&live.every(p=>p.t>.82)){const s=jr.steps[js];if(!run.lit||run.lit!==js+jr.id){run.lit=js+jr.id;const left=!['thalamus','occipital','parietal','cerebellum'].some(x=>s.lit.includes(x));light(s.lit,'#4b86f0',left&&jr.id!=='x'?i=>i<32||(jr.id==='read'&&js===4):null)}}}
  if(hoverAt&&ptr.size===0&&mode==='explore'&&(hoverN=(hoverN+1)%6)===0){const p=pickAt(...hoverAt);hover=p&&HOME[p];canvas.style.cursor=hover?'pointer':''}
- cam.updateMatrixWorld();for(let i=0;i<R.length;i++){const r=R[i],b=LAB[i];let o=0;if(showNames&&(!r.deep||glass>.5)&&(r.deep||glass<.5||true)&&r.id!=='frontal-lobe'){const side=Math.sin(view.yaw)<0?0:32,p0=PARTS.indexOf(r.id==='parietal-lobe'?'parietal':r.parts[0]),k=cent[p0+side]?p0+side:p0;tmp.copy(cent[k]);const dd=D[k*4],de=D[k*4+1],df=D[k*4+2];if(!r.deep){tmp2.copy(tmp).sub(CENTER);tmp2.x*=1.45;tmp2.y*=1.2;tmp2.z*=1.15;tmp.copy(tmp2).add(CENTER)}tmp.x+=dd;tmp.y+=de;tmp.z+=df;tmp.y+={'motor-cortex':-13,'somatosensory-cortex':15,'parietal-lobe':-20}[r.id]||0;tmp.sub(CENTER);const nrm=tmp.clone().normalize().dot(tmp2.copy(cam.position).normalize());tmp.project(cam);o=(r.deep||nrm>-.05||apart>.4)?1:0;b.style.transform=`translate(${clamp((tmp.x*.5+.5)*W,HW[i]+6,W-HW[i]-6).toFixed(1)}px,${((-tmp.y*.5+.5)*H).toFixed(1)}px) translate(-50%,-50%)`}b.style.opacity=o}
+ const put=[];cam.updateMatrixWorld();for(let i=0;i<R.length;i++){const r=R[i],b=LAB[i];let o=0;if(showNames&&(!r.deep||glass>.5)&&(r.deep||glass<.5||true)){const side=Math.sin(view.yaw)<0?0:32,p0=PARTS.indexOf(r.id==='parietal-lobe'?'parietal':r.id==='frontal-lobe'?'premotor':r.parts[0]),k=cent[p0+side]?p0+side:p0;tmp.copy(cent[k]);const dd=D[k*4],de=D[k*4+1],df=D[k*4+2];if(!r.deep){tmp2.copy(tmp).sub(CENTER);tmp2.x*=1.45;tmp2.y*=1.2;tmp2.z*=1.15;tmp.copy(tmp2).add(CENTER)}tmp.x+=dd;tmp.y+=de;tmp.z+=df;tmp.y+={'motor-cortex':-26,'somatosensory-cortex':15,'parietal-lobe':-20,'frontal-lobe':10}[r.id]||0;tmp.z+={'motor-cortex':-15,'frontal-lobe':-6}[r.id]||0;tmp.sub(CENTER);const nrm=tmp.clone().normalize().dot(tmp2.copy(cam.position).normalize());tmp.project(cam);o=(r.deep||nrm>-.05||apart>.4)?1:0;if(o)put.push([clamp((tmp.x*.5+.5)*W,HW[i]+6,W-HW[i]-6),(-tmp.y*.5+.5)*H,i])}b.style.opacity=o}
+ // names that would cover each other move down a little
+ put.sort((a,b)=>a[1]-b[1]);for(let i=0;i<put.length;i++){const p=put[i];for(let j=0;j<i;j++){const q=put[j];if(Math.abs(p[0]-q[0])<HW[p[2]]+HW[q[2]]+4&&Math.abs(p[1]-q[1])<31)p[1]=q[1]+31}LAB[p[2]].style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-50%)`}
 }
 let hoverN=0;scene.background=null;
 scene.background=new THREE.Color(0x000000);

@@ -7,7 +7,7 @@ main button:hover { border-color: var(--ink); } main button[aria-pressed="true"]
 #bar { position: absolute; left: var(--edge); right: var(--edge); top: 16px; display: flex; gap: 10px 20px; align-items: center; justify-content: space-between; pointer-events: none; } #bar > * { pointer-events: auto; }
 #bar h1 { font-size: 1.35rem; letter-spacing: -.02em; }
 [role=tablist] { display: flex; gap: 4px; padding: 4px; background: #000; border: 1px solid var(--line); border-radius: 6px; } [role=tablist] button { border-color: transparent; background: none; }
-#card { position: absolute; right: var(--edge); top: 86px; bottom: 88px; width: min(350px, 38vw); display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+#card { position: absolute; right: var(--edge); top: 78px; bottom: 80px; width: min(350px, 38vw); display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
 .info { pointer-events: auto; background: rgba(10, 10, 9, .92); border: 1px solid var(--line); border-radius: 6px; padding: 22px; overflow: auto; max-height: 100%; }
 .info h2 { font-size: 1.75rem; line-height: 1.1; margin-bottom: 6px; } .info p { margin-bottom: 12px; } .info .job { color: var(--ink); font-size: 1.12rem; line-height: 1.4; }
 .info h3 { font-size: 1rem; margin: 16px 0 2px; } .info .fine, .info details { font-size: .92rem; color: var(--faint); }
@@ -36,3 +36,4 @@ details summary { cursor: pointer; min-height: 32px; margin-top: 14px; }
   #ask { top: 66px; padding: 10px 16px 12px; width: max-content; max-width: calc(100vw - 20px); } #score { top: auto; bottom: 72px; left: 10px; grid-auto-flow: column; } #score div { min-width: 92px; padding: 6px 10px; } #score b { font-size: 1.4rem; } #pick { bottom: 140px; }
 }
 #load.no { z-index: 5; } #load.no i { display: none; } #load.no ~ *, main:has(#load.no) :is(#bar [role=tablist], #tools, #card) { visibility: hidden; }
+@media (min-width: 761px) and (max-height: 800px) { .info { padding: 16px 20px; } .dot { margin: -16px -20px 14px; } .info .list button { min-height: 40px; padding: 6px 2px; } .info .row { margin-top: 12px; } .info p { margin-bottom: 8px; line-height: 1.42; } .info h3 { margin-top: 10px; } }

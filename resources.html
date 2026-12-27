@@ -12,6 +12,12 @@
   <style>
     .dl li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 32px; align-items: center; padding: 22px 0; } .dl h3 { font-size: 1.35rem; font-weight: 400; letter-spacing: -.02em; } .dl p { max-width: 62ch; margin-top: 4px; } .dl .btn { min-width: 210px; flex-direction: column; } .dl .btn small { font-weight: 400; font-size: .86rem; }
     .bits h3 { margin-bottom: 6px; } .bits strong { color: var(--ink); font-weight: 500; } .bits p { max-width: 52ch; }
+    .tt { max-width: calc(var(--wide) + 2 * var(--edge)); margin: 0 auto; padding: clamp(28px, 5vw, 64px) var(--edge) clamp(20px, 3vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 76px); align-items: center; }
+    .tt h1 { font-size: clamp(2.3rem, 4.6vw, 4rem); letter-spacing: -.04em; line-height: 1.04; max-width: 11ch; } .tt p { color: var(--soft); font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; margin-top: 20px; max-width: 34ch; } .tt .actions { margin-top: 28px; } .tt p.reply { max-width: none; font-size: 1rem; margin-top: 18px; }
+    .tt img, .use img { width: 100%; height: auto; display: block; border-radius: 4px; }
+    .use { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 76px); align-items: center; } .use ol { margin-top: 24px; padding-left: 1.3em; } .use li { color: var(--soft); line-height: 1.5; margin-top: 14px; padding-left: .3em; } .use b { color: var(--ink); font-weight: 500; }
+    .asks dt { font-size: 1.12rem; } .asks dd { font-size: 1.05rem; max-width: 60ch; margin-top: 4px; } .ask { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; } .ask p { font-size: clamp(1.5rem, 2.6vw, 2.2rem); letter-spacing: -.03em; color: var(--ink); }
+    @media (max-width: 860px) { .tt, .use { grid-template-columns: minmax(0, 1fr); } .tt h1 { max-width: 13ch; } .tt .btn { flex: 1 1 100%; } .ask .btn { width: 100%; } }
     @media (max-width: 700px) { .dl li { grid-template-columns: minmax(0, 1fr); gap: 14px; } .dl .btn { width: 100%; } }
   </style>
   <link rel="canonical" href="https://neuroprint.info/resources.html">
@@ -52,18 +58,55 @@
   </nav>
 
   <main id="main">
-    <section class="page-head" style="padding-bottom: 28px;">
-      <h1>For teachers</h1>
-      <p>Every download, free and ready to print. Written for grades 7–12 life science, biology, anatomy and psychology.</p>
+    <section class="tt">
+      <div>
+        <h1>A brain your students can open</h1>
+        <p>NeuroPrint sends schools a 3D-printed brain and the lessons to go with it. It is free for qualifying programs.</p>
+        <div class="actions"><a class="btn btn-primary" href="request_model.html">Request a model</a><a class="btn btn-secondary" href="NeuroPrint_Teacher_Guide.pdf">See the teacher guide</a></div>
+        <p class="reply">Did we email you? You can just reply to that.</p>
+      </div>
+      <img src="photos/model-on-stand-s.webp" width="760" height="676" alt="A grey 3D-printed brain on a brown printed stand, on a desk." fetchpriority="high">
     </section>
 
+    <section class="section use">
+      <img src="photos/open-halves.webp" width="1100" height="500" alt="The model opened into its two halves, lying flat. Each cut face has small QR labels with a region name on a colored strip." loading="lazy">
+      <div>
+        <h2 class="section-title">How it works in class</h2>
+        <ol>
+          <li><b>Open it.</b> The model comes apart into two halves, so students see the inside of the brain.</li>
+          <li><b>Scan a label.</b> Any phone or tablet camera works. There is no app and no account.</li>
+          <li><b>Read and answer.</b> A page about that region opens, in plain language or scientific detail, with a short quiz. <a href="occipital.html" style="white-space: nowrap;">See one</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <hr class="rule wrap">
+    <section class="section split">
+      <h2 class="section-title">Quick answers</h2>
+      <dl class="facts asks">
+        <dt>What does it cost?</dt><dd>Nothing for qualifying programs. Not sure if yours does? Ask anyway. We read every request and reply by email.</dd>
+        <dt>What do we get?</dt><dd>The printed model with its QR labels, a brain region card, worksheets, a quiz with an answer key, and a teacher guide.</dd>
+        <dt>How much class time does it take?</dt><dd>The guide has a 3-day plan and a 5-day plan, with about 10 minutes of prep. Or pick one lab, 15 to 20 minutes.</dd>
+        <dt>Is one model enough?</dt><dd>Yes. Run it as stations. One group works with the model while the others do the worksheet, then they rotate.</dd>
+        <dt>What if phones are not allowed?</dt><dd>Print the region pages and use the region card instead.</dd>
+        <dt>Where does it fit?</dt><dd>Grades 7–12: life science, biology, anatomy, psychology and health science. In Tennessee it supports the 7th grade body systems standards.</dd>
+        <dt>What if it breaks?</dt><dd>Tell us and we will help get it fixed or replaced.</dd>
+        <dt>Who is behind it?</dt><dd>NeuroPrint is a student-run project, founded by <a href="about.html#founder">Shaun Hafez</a>. So far there are <span data-stat="models">40</span> models in <span data-stat="schools">19</span> schools, reaching <span data-stat="students">2,000+</span> students.</dd>
+      </dl>
+    </section>
+    <div class="wrap ask"><p>Want one in your classroom?</p><a class="btn btn-primary" href="request_model.html">Request a model</a></div>
+
+    <section class="section" id="downloads" style="padding-bottom: 24px;">
+      <h2 class="section-title">Free downloads</h2>
+      <p class="section-subtitle">Ready to print. You can use these with or without the model.</p>
+    </section>
     <div class="wrap">
       <ul class="rows dl">
-        <li><div><h2>Teacher guide</h2><p>3-day and 5-day pacing, four hands-on labs, and discussion questions for each region. Start here.</p></div><a class="btn btn-primary" href="NeuroPrint_Teacher_Guide.pdf" download aria-label="Download Teacher guide, PDF, 414 KB">Download<small>PDF, 8 pages, 414 KB</small></a></li>
-        <li><div><h2>Worksheet pack</h2><p>Labeled brain map, label-the-brain diagram, function match, fill-in, case files and guided notes for all ten regions.</p></div><a class="btn btn-primary" href="NeuroPrint_Anatomy_Worksheet_Pack.pdf" download aria-label="Download Worksheet pack, PDF, 707 KB">Download<small>PDF, 8 pages, 707 KB</small></a></li>
-        <li><div><h2>Student quiz</h2><p>Multiple choice and short answer at two levels.</p></div><a class="btn btn-primary" href="NeuroPrint_Student_Quiz.pdf" download aria-label="Download Student quiz, PDF, 47 KB">Download<small>PDF, 4 pages, 47 KB</small></a></li>
-        <li><div><h2>Brain region card</h2><p>The double-sided card that comes with every model: a color-coded diagram on the front, what each region does on the back.</p></div><a class="btn btn-primary" href="NeuroPrint_Brain_Region_Card.pdf" download aria-label="Download Brain region card, PDF, 352 KB">Download<small>PDF, 2 pages, 352 KB</small></a></li>
-        <li><div><h2>QR region labels</h2><p>Ten labels per model, nine models per sheet. Print at 100% so each label is 0.75 in.</p></div><a class="btn btn-primary" href="NeuroPrint_QR_Region_Labels.pdf" download aria-label="Download QR region labels, PDF, 374 KB">Download<small>PDF, 1 page, 374 KB</small></a></li>
+        <li><div><h3>Teacher guide</h3><p>3-day and 5-day pacing, four hands-on labs, and discussion questions for each region. Start here.</p></div><a class="btn btn-secondary" href="NeuroPrint_Teacher_Guide.pdf" download aria-label="Download Teacher guide, PDF, 414 KB">Download<small>PDF, 8 pages, 414 KB</small></a></li>
+        <li><div><h3>Worksheet pack</h3><p>Labeled brain map, label-the-brain diagram, function match, fill-in, case files and guided notes for all ten regions.</p></div><a class="btn btn-secondary" href="NeuroPrint_Anatomy_Worksheet_Pack.pdf" download aria-label="Download Worksheet pack, PDF, 707 KB">Download<small>PDF, 8 pages, 707 KB</small></a></li>
+        <li><div><h3>Student quiz</h3><p>Multiple choice and short answer at two levels.</p></div><a class="btn btn-secondary" href="NeuroPrint_Student_Quiz.pdf" download aria-label="Download Student quiz, PDF, 47 KB">Download<small>PDF, 4 pages, 47 KB</small></a></li>
+        <li><div><h3>Brain region card</h3><p>The double-sided card that comes with every model: a color-coded diagram on the front, what each region does on the back.</p></div><a class="btn btn-secondary" href="NeuroPrint_Brain_Region_Card.pdf" download aria-label="Download Brain region card, PDF, 352 KB">Download<small>PDF, 2 pages, 352 KB</small></a></li>
+        <li><div><h3>QR region labels</h3><p>Ten labels per model, nine models per sheet. Print at 100% so each label is 0.75 in.</p></div><a class="btn btn-secondary" href="NeuroPrint_QR_Region_Labels.pdf" download aria-label="Download QR region labels, PDF, 374 KB">Download<small>PDF, 1 page, 374 KB</small></a></li>
       </ul>
       <p style="margin-top: 20px;">Need the quiz answer key? <a href="contact.html">Ask us</a> and we will send it to you.</p>
     </div>
@@ -95,7 +138,7 @@
     <hr class="rule wrap">
     <section class="section">
       <h2 class="section-title">Get a model for your classroom</h2>
-      <p class="section-subtitle">The downloads work best with the printed model. It costs nothing for qualifying programs.</p>
+      <p class="section-subtitle">Tell us about your class and we will email you back.</p>
       <div class="actions"><a class="btn btn-primary" href="request_model.html">Request a model</a><a class="btn btn-secondary" href="contact.html">Ask a question</a></div>
     </section>
   </main>
@@ -117,5 +160,6 @@
   </footer>
 
   <script src="main.js"></script>
+  <script src="site-config.js"></script>
 </body>
 </html>

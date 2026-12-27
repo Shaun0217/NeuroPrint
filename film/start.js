@@ -18,7 +18,7 @@ const pins = scenes.map(s => [...s.querySelectorAll('.cap, .past, .hold')]);
 function fade(y, vh) {
   scenes.forEach((s, j) => {
     const top = s.offsetTop + reel.offsetTop, end = top + s.offsetHeight - vh;
-    const a = Math.min(j ? 1 + (y - top) / (vh * .22) : 1, j < scenes.length - 1 ? 1 - (y - end) / (vh * .24) : 1), v = Math.max(0, Math.min(1, a));
+    const a = Math.min(j ? 1 + (y - top) / (vh * .22) : 1, j < scenes.length - 1 ? 1 - (y - end) / (vh * (innerWidth < vh * .8 ? .08 : .24)) : 1), v = Math.max(0, Math.min(1, a));
     pins[j].forEach(e => { e.style.opacity = v; e.style.pointerEvents = v < .3 ? 'none' : ''; });
   });
 }

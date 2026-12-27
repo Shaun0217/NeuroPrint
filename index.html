@@ -9,7 +9,8 @@
   <link rel="icon" type="image/png" href="icon-64.png">
   <link rel="preload" href="fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="film/scene-1-wide.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
-  <link rel="preload" as="image" href="film/scene-1-tall.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
+  <link rel="preload" as="image" href="film/scene-1-tall.webp" media="(max-aspect-ratio: 519/1000)" fetchpriority="high">
+  <link rel="preload" as="image" href="film/scene-1-short.webp" media="(min-aspect-ratio: 52/100) and (max-aspect-ratio: 65/100)" fetchpriority="high">
   <script>
     /* film = the scroll scenes move. Everyone else gets the same page with still pictures. */
     (function (d, n, c) {
@@ -62,11 +63,12 @@
 
       <section class="scene s1 here">
         <div class="pin">
-          <picture class="still"><source media="(max-aspect-ratio: 4/5)" srcset="film/scene-1-tall.webp"><img src="film/scene-1-wide.webp" alt="" width="1800" height="900" fetchpriority="high"></picture>
+          <picture class="still"><source media="(min-aspect-ratio: 52/100) and (max-aspect-ratio: 65/100)" srcset="film/scene-1-short.webp"><source media="(min-aspect-ratio: 65/100) and (max-aspect-ratio: 4/5)" srcset="film/scene-1-tablet.webp"><source media="(max-aspect-ratio: 4/5)" srcset="film/scene-1-tall.webp"><img src="film/scene-1-wide.webp" alt="" width="1800" height="900" fetchpriority="high"></picture>
           <div class="cap">
             <h1>NeuroPrint makes 3D-printed brains that students can hold, scan and understand.</h1>
+            <p>Free for qualifying programs. <span class="proof"><span data-stat="models">40</span> models in <span data-stat="schools">19</span> schools so far.</span></p>
             <div class="actions">
-              <a class="btn btn-primary" href="resources.html">Teachers</a>
+              <a class="btn btn-primary" href="resources.html">For teachers</a>
               <a class="btn btn-secondary" href="request_model.html">Request a model</a>
               <a class="btn btn-secondary" href="brain-explorer/">Explore the brain</a>
             </div>
@@ -82,16 +84,16 @@
           <div class="cap">
             <h2 id="h-parts">Ten regions</h2>
             <ol class="names">
-            <li><a href="prefrontal-cortex.html" data-job="Planning, focus and self-control" style="--c: #9d6bff">Prefrontal Cortex</a></li>
-            <li><a href="frontal-lobe.html" data-job="Thinking ahead, moving and speaking" style="--c: #ff7a59">Frontal Lobe</a></li>
-            <li><a href="motor_cortex.html" data-job="Sending move commands to your muscles" style="--c: #ff4d6d">Motor Cortex</a></li>
-            <li><a href="somatosensory_cortex.html" data-job="Feeling touch, heat, pain and body position" style="--c: #ffc53d">Somatosensory Cortex</a></li>
-            <li><a href="parietal.html" data-job="Touch, space and where things are" style="--c: #27c4a8">Parietal Lobe</a></li>
-            <li><a href="occipital.html" data-job="Seeing" style="--c: #ff8fd0">Occipital Lobe</a></li>
-            <li><a href="temporal.html" data-job="Hearing, understanding words and knowing faces" style="--c: #4cc9ff">Temporal Lobe</a></li>
-            <li><a href="cerebellum.html" data-job="Balance, timing and smooth movement" style="--c: #7ddc5a">Cerebellum</a></li>
-            <li><a href="brainstem.html" data-job="Breathing, heartbeat and staying awake" style="--c: #ff9f1c">Brainstem</a></li>
-            <li><a href="corpus_callosum.html" data-job="Connecting the left and right halves" style="--c: #f4f1ff">Corpus Callosum</a></li>
+            <li><a href="prefrontal-cortex.html" data-job="Planning, focus and self-control" style="--c: #b76fe0">Prefrontal Cortex</a></li>
+            <li><a href="frontal-lobe.html" data-job="Thinking ahead, moving and speaking" style="--c: #f08fa9">Frontal Lobe</a></li>
+            <li><a href="motor_cortex.html" data-job="Sending move commands to your muscles" style="--c: #f0405c">Motor Cortex</a></li>
+            <li><a href="somatosensory_cortex.html" data-job="Feeling touch, heat, pain and body position" style="--c: #4b86f0">Somatosensory Cortex</a></li>
+            <li><a href="parietal.html" data-job="Touch, space and where things are" style="--c: #8db2fb">Parietal Lobe</a></li>
+            <li><a href="occipital.html" data-job="Seeing" style="--c: #74b956">Occipital Lobe</a></li>
+            <li><a href="temporal.html" data-job="Hearing, understanding words and knowing faces" style="--c: #e8b93a">Temporal Lobe</a></li>
+            <li><a href="cerebellum.html" data-job="Balance, timing and smooth movement" style="--c: #cf6a33">Cerebellum</a></li>
+            <li><a href="brainstem.html" data-job="Breathing, heartbeat and staying awake" style="--c: #b37d2c">Brainstem</a></li>
+            <li><a href="corpus_callosum.html" data-job="Connecting the left and right halves" style="--c: #dccfae">Corpus Callosum</a></li>
             </ol>
             <p class="now" aria-hidden="true"><b></b><span></span></p>
           </div>
@@ -100,7 +102,7 @@
 
       <section class="scene s3" aria-labelledby="h-motor">
         <div class="pin">
-          <picture class="still"><source media="(max-aspect-ratio: 4/5)" srcset="film/scene-3-tall.webp"><img src="film/scene-3-wide.webp" alt="A glass brain from the front. The motor cortex on the left side is lit, and a line runs down from it and crosses to the right side of the body." width="1800" height="900" loading="lazy"></picture>
+          <picture class="still"><source media="(max-aspect-ratio: 4/5)" srcset="film/scene-3-tall.webp"><img src="film/scene-3-wide.webp" alt="A glass brain from behind. The motor cortex on the left side is lit, and a line runs down from it and crosses to the right side of the body." width="1800" height="900" loading="lazy"></picture>
           <div class="cap">
             <h2 id="h-motor">Motor cortex</h2>
             <div class="turns">
@@ -119,7 +121,7 @@
             <h2 id="h-print">Then we print it</h2>
             <div class="turns">
               <p data-until=".5">Layer by layer, in plastic you can hold.</p>
-              <p data-from=".5" data-until=".78">It opens down the middle. Each region gets a QR label.</p>
+              <p data-from=".5" data-until=".78">It opens down the middle. QR labels go inside.</p>
               <p data-from=".78">Scan one and its page opens. <a href="prefrontal-cortex.html">This is where that label goes.</a></p>
             </div>
           </div>
@@ -140,24 +142,24 @@
 
     <section class="next" id="next" tabindex="-1" aria-label="Where to go next">
       <ul class="rows doors">
-        <li><a href="resources.html"><b>Teachers</b><span>Worksheets, a guide, a quiz and labels. Free to print.</span></a></li>
-        <li><a href="request_model.html"><b>Request a model</b><span>For a classroom, a hospital or a science program.</span></a></li>
+        <li><a href="resources.html"><b>For teachers</b><span>How it works in class, what you get, and free worksheets.</span></a></li>
+        <li><a href="request_model.html"><b>Request a model</b><span>Free for qualifying programs. We reply by email.</span></a></li>
         <li><a href="brain-explorer/"><b>Explore the brain</b><span>Turn it, pull it apart and see inside, in your browser.</span></a></li>
         <li><a href="games_nav.html"><b>Labs</b><span>Seven experiments, plus quizzes and flashcards.</span></a></li>
       </ul>
       <div class="all">
         <h2>Scanned a label? Pick the region.</h2>
         <ul>
-            <li><a href="prefrontal-cortex.html" style="--c: #9d6bff">Prefrontal Cortex</a></li>
-            <li><a href="frontal-lobe.html" style="--c: #ff7a59">Frontal Lobe</a></li>
-            <li><a href="motor_cortex.html" style="--c: #ff4d6d">Motor Cortex</a></li>
-            <li><a href="somatosensory_cortex.html" style="--c: #ffc53d">Somatosensory Cortex</a></li>
-            <li><a href="parietal.html" style="--c: #27c4a8">Parietal Lobe</a></li>
-            <li><a href="temporal.html" style="--c: #4cc9ff">Temporal Lobe</a></li>
-            <li><a href="occipital.html" style="--c: #ff8fd0">Occipital Lobe</a></li>
-            <li><a href="corpus_callosum.html" style="--c: #f4f1ff">Corpus Callosum</a></li>
-            <li><a href="cerebellum.html" style="--c: #7ddc5a">Cerebellum</a></li>
-            <li><a href="brainstem.html" style="--c: #ff9f1c">Brainstem</a></li>
+            <li><a href="prefrontal-cortex.html" style="--c: #b76fe0">Prefrontal Cortex</a></li>
+            <li><a href="frontal-lobe.html" style="--c: #f08fa9">Frontal Lobe</a></li>
+            <li><a href="motor_cortex.html" style="--c: #f0405c">Motor Cortex</a></li>
+            <li><a href="somatosensory_cortex.html" style="--c: #4b86f0">Somatosensory Cortex</a></li>
+            <li><a href="parietal.html" style="--c: #8db2fb">Parietal Lobe</a></li>
+            <li><a href="temporal.html" style="--c: #e8b93a">Temporal Lobe</a></li>
+            <li><a href="occipital.html" style="--c: #74b956">Occipital Lobe</a></li>
+            <li><a href="corpus_callosum.html" style="--c: #dccfae">Corpus Callosum</a></li>
+            <li><a href="cerebellum.html" style="--c: #cf6a33">Cerebellum</a></li>
+            <li><a href="brainstem.html" style="--c: #b37d2c">Brainstem</a></li>
         </ul>
       </div>
     </section>

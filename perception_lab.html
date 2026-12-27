@@ -28,7 +28,7 @@
   .word { font: 500 clamp(2.600rem, 9vw, 4.600rem)/1 Lexend, sans-serif; }
   .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; } .keys button { min-height: 54px; } .keys small { display: block; font-weight: 500; opacity: .7; }
   #card { height: 54px; background: var(--accent-neuro); border-radius: 4px; color: #000; font: 600 .84rem Lexend, sans-serif; display: flex; align-items: center; justify-content: center; margin: 6px 0; max-width: 100%; }
-  #rx { cursor: pointer; border: 0; width: 100%; font: 500 2rem Lexend, sans-serif; color: #fff; background: #000; touch-action: manipulation; } #rx.go { background: var(--good); color: #000; }
+  #rx { cursor: pointer; border: 1px solid var(--line-strong); width: 100%; font: 500 2rem Lexend, sans-serif; color: #fff; background: #000; touch-action: manipulation; } #rx.go { background: var(--good); color: #000; }
   table.res { border-collapse: collapse; width: 100%; max-width: 760px; font-size: .96rem; } .res th, .res td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--border-subtle); vertical-align: top; } .res th { font-family: Lexend, sans-serif; color: var(--text-navy); }
   @media (max-width: 900px) { .exp { grid-template-columns: 1fr; margin-top: 56px; } .exp > div:last-child { order: -1; } .arena { height: 320px; } }
 </style>

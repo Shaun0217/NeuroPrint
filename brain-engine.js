@@ -45,9 +45,9 @@ const HOME_DIR = new THREE.Vector3(-0.93, 0.2, -0.31).normalize();
 const FIT_RADIUS = 100;
 const BASE = new THREE.Color(0xd9beb8);
 const DEEP = new THREE.Color(0xb7a9a4);
-/* each region lights up in the same colour it has on the homepage and region pages */
-const TINT = Object.fromEntries(Object.entries({ prefrontal: 0x8a55f0, frontal: 0xff6a45, motor: 0xff3a5e, somatosensory: 0xffb81f, parietal: 0x1fb89c,
-  temporal: 0x35b8f5, occipital: 0xf87cc6, callosum: 0xf4f1ff, cerebellum: 0x69cc45, brainstem: 0xff9410, deep: 0xe8d9c4 }).map(([k, c]) => [k, new THREE.Color(c)]));
+/* the colours of the printed QR labels and the region card, same as on the homepage and region pages */
+const TINT = Object.fromEntries(Object.entries({ prefrontal: 0xa85fd6, frontal: 0xf07f9b, motor: 0xf03a56, somatosensory: 0x3f7df0, parietal: 0x86adfb,
+  temporal: 0xe8b02c, occipital: 0x66b045, callosum: 0xdccfae, cerebellum: 0xc95a24, brainstem: 0xb07a26, deep: 0xe8d9c4 }).map(([k, c]) => [k, new THREE.Color(c)]));
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
