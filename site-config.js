@@ -4,7 +4,7 @@ window.NP_SITE = {
   stats: {
     models:   { value: 40,   suffix: '',  label: 'models printed and given out' },
     schools:  { value: 19,   suffix: '',  label: 'schools' },
-    students: { value: 2000, suffix: '+', label: 'students reached' },
+    students: { value: 400,  suffix: '',  label: 'students, roughly' },
     regions:  { value: 10,   suffix: '',  label: 'brain regions explained' }
   }
 };

@@ -680,11 +680,6 @@
      "required": true
     },
     {
-     "name": "phone",
-     "type": "tel",
-     "required": true
-    },
-    {
      "name": "use-type",
      "type": "select",
      "required": true
@@ -695,34 +690,39 @@
      "required": false
     },
     {
-     "name": "age",
-     "type": "number",
+     "name": "message",
+     "type": "textarea",
+     "required": false
+    },
+    {
+     "name": "address",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "city",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "state",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "zip",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "phone",
+     "type": "tel",
      "required": false
     },
     {
      "name": "source",
      "type": "select",
      "required": false
-    },
-    {
-     "name": "address",
-     "type": "text",
-     "required": true
-    },
-    {
-     "name": "city",
-     "type": "text",
-     "required": true
-    },
-    {
-     "name": "state",
-     "type": "text",
-     "required": true
-    },
-    {
-     "name": "zip",
-     "type": "text",
-     "required": true
     },
     {
      "name": "donate-checkbox",
@@ -1527,11 +1527,11 @@
  },
  "files": {
   "CNAME": "2cf047beccff3841",
-  "NeuroPrint_Anatomy_Worksheet_Pack.pdf": "fe98f9d873a418e9",
-  "NeuroPrint_Brain_Region_Card.pdf": "0e23c679f3dcad1c",
+  "NeuroPrint_Anatomy_Worksheet_Pack.pdf": "bf11707a33852a01",
+  "NeuroPrint_Brain_Region_Card.pdf": "2510033b58f7e0b6",
   "NeuroPrint_QR_Region_Labels.pdf": "6130274c5b692438",
-  "NeuroPrint_Student_Quiz.pdf": "0dbaaf1d3083a60f",
-  "NeuroPrint_Teacher_Guide.pdf": "8c2995b9bb2395a0",
+  "NeuroPrint_Student_Quiz.pdf": "ae75b266efb42e76",
+  "NeuroPrint_Teacher_Guide.pdf": "ef1a5f91a437c489",
   "Simple_Cartoon_Brain_Logo.png": "a3951ecfd6148578",
   "Simple_Cartoon_Brain_Logo_Transparent.png": "053d3f8bac8ff7ba",
   "about_image.jpg": "0d605663302ddbc5",

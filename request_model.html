@@ -4,16 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Request a Model | NeuroPrint</title>
-  <meta name="description" content="Request a 3D-printed brain model kit for your classroom, hospital, or science program.">
+  <meta name="description" content="Request a free 3D-printed brain model for a classroom, a program or home.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="icon-64.png">
   <link rel="preload" href="fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <style>.opt { color: var(--soft); font-weight: 400; } .hint { color: var(--soft); font-size: .95rem; line-height: 1.5; margin: 0 0 10px; } fieldset.form-group { border: 0; padding: 0; margin: 0 0 22px; min-width: 0; } fieldset legend { font-weight: 500; margin-bottom: 8px; padding: 0; } .pair { display: grid; grid-template-columns: minmax(0, 1fr) 110px 120px; gap: 10px; margin-top: 10px; } .js [data-hide] { display: none; } #send { width: 100%; padding: 14px 0; } #sent { min-height: 1.5em; margin-top: 12px; color: var(--soft); } @media (max-width: 860px) { .stand { display: none; } } @media (max-width: 480px) { .pair { grid-template-columns: 1fr 1fr; } .pair :first-child { grid-column: 1 / -1; } }</style>
   <link rel="canonical" href="https://neuroprint.info/request_model.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NeuroPrint">
   <meta property="og:title" content="Request a Model | NeuroPrint">
-  <meta property="og:description" content="Request a 3D-printed brain model kit for your classroom, hospital, or science program.">
+  <meta property="og:description" content="Request a free 3D-printed brain model for a classroom, a program or home.">
   <meta property="og:url" content="https://neuroprint.info/request_model.html">
   <meta property="og:image" content="https://neuroprint.info/share-card.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -49,90 +50,79 @@
   <main id="main">
     <section class="page-head">
       <h1>Request a model</h1>
-      <p>It costs nothing for qualifying programs. Tell us where it is going. We read every request and reply by email.</p>
+      <p>It is free, for schools and for anyone else. We read every request and reply by email.</p>
     </section>
     <section class="section split" style="padding-top: 20px;">
       <div class="prose">
         <h2 style="margin-top: 0;">What happens next</h2>
         <p>We check what is available and email you. Then the printed model and educator kit ship straight to you.</p>
-        <p>You can ask for one for a classroom or a science program. Want to know more first? See <a href="resources.html">how it works in class</a>.</p>
+        <p>Want to know more first? See <a href="resources.html">how it works in class</a>.</p>
         <img src="photos/model-on-stand-s.webp" width="760" height="676" alt="A grey 3D-printed NeuroPrint brain on its brown printed stand." loading="lazy" class="stand">
       </div>
       <div>
-        <form action="https://formspree.io/f/xovvodko" method="POST">
-
-            <div class="form-group">
-              <label for="name">Full name <span aria-hidden="true">*</span></label>
-              <input type="text" id="name" name="name" class="form-control" required="" placeholder="Your full name">
+        <form id="request" action="https://formspree.io/f/xovvodko" method="POST">
+          <div class="form-group">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" class="form-control" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" class="form-control" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label for="use-type">Who is it for?</label>
+            <select id="use-type" name="use-type" class="form-control" required>
+              <option value="" disabled selected>Choose one</option>
+              <option value="school">A school or classroom</option>
+              <option value="group">A library, club or other group</option>
+              <option value="personal">Me or my family</option>
+            </select>
+          </div>
+          <div class="form-group" id="place" data-hide>
+            <label for="school-name">Name of the school or group</label>
+            <input type="text" id="school-name" name="school-name" class="form-control" autocomplete="organization">
+          </div>
+          <div class="form-group">
+            <label for="message">How will you use it? <span class="opt">Optional</span></label>
+            <textarea id="message" name="message" class="form-control" style="min-height: 110px;"></textarea>
+          </div>
+          <fieldset class="form-group">
+            <legend>Where should we send it? <span class="opt">Optional</span></legend>
+            <p class="hint">You can also give us this later by email.</p>
+            <input type="text" id="address" name="address" aria-label="Street address" class="form-control" placeholder="Street address" autocomplete="street-address">
+            <div class="pair">
+              <input type="text" id="city" name="city" aria-label="City" class="form-control" placeholder="City" autocomplete="address-level2">
+              <input type="text" id="state" name="state" aria-label="State" class="form-control" placeholder="State" autocomplete="address-level1">
+              <input type="text" id="zip" name="zip" aria-label="Zip code" class="form-control" placeholder="Zip code" inputmode="numeric" autocomplete="postal-code">
             </div>
-
-            <div class="form-group">
-              <label for="email">Email address <span aria-hidden="true">*</span></label>
-              <input type="email" id="email" name="email" class="form-control" required="" placeholder="you@example.com">
-            </div>
-
-            <div class="form-group">
-              <label for="phone">Phone number <span aria-hidden="true">*</span></label>
-              <input type="tel" id="phone" name="phone" class="form-control" required="" placeholder="(555) 000-0000">
-            </div>
-
-            <div class="form-group">
-              <label for="use-type">Is this for school or personal use? <span aria-hidden="true">*</span></label>
-              <select id="use-type" name="use-type" class="form-control" required="" onchange="toggleConditionalInputs()">
-                <option value="" disabled="" selected="">Select an option</option>
-                <option value="school">School / Institution</option>
-                <option value="personal">Personal</option>
-              </select>
-            </div>
-
-            <div id="school-input" class="form-group" style="display: none;">
-              <label for="school-name">School or institution name <span aria-hidden="true">*</span></label>
-              <input type="text" id="school-name" name="school-name" class="form-control" placeholder="Enter school or institution name">
-            </div>
-
-            <div id="personal-input" class="form-group" style="display: none;">
-              <label for="age">Age <span aria-hidden="true">*</span></label>
-              <input type="number" id="age" name="age" class="form-control" placeholder="Enter your age" min="1" max="120">
-            </div>
-
-            <div class="form-group">
-              <label for="source">Where did you hear about us?</label>
-              <select id="source" name="source" class="form-control">
-                <option value="" disabled="" selected="">Select an option</option>
-                <option value="social_media">Social Media</option>
-                <option value="friend">Friend or Family</option>
-                <option value="online_search">Online Search</option>
-                <option value="teacher">Teacher or Educator</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="address">Shipping address <span aria-hidden="true">*</span></label>
-              <input type="text" id="address" name="address" class="form-control" placeholder="Street Address" required="" style="margin-bottom: 10px;">
-              <div class="address-city-state" style="display: flex; gap: 10px; margin-bottom: 10px;">
-                <input type="text" id="city" name="city" aria-label="City" class="form-control" placeholder="City" required="">
-                <input type="text" id="state" name="state" aria-label="State" class="form-control" placeholder="State" required="" style="max-width: 120px;">
-              </div>
-              <input type="text" id="zip" name="zip" aria-label="Zip code" class="form-control" placeholder="Zip Code" required="">
-            </div>
-
-            <div class="form-group" style="margin-top: 10px;">
-              <label class="check">
-                <input type="checkbox" id="donate-checkbox" name="donate-checkbox" onchange="toggleDonationField()">
-                I would like to make a contribution to support NeuroPrint
-              </label>
-            </div>
-
-            <div id="donation-amount" class="form-group" style="display: none;">
-              <label for="donation">Contribution amount (USD)</label>
-              <input type="number" id="donation" name="donation" class="form-control" placeholder="Enter amount (e.g. 25)" min="1">
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px 0; margin-top: 10px;">Send request</button>
-
-
-          </form>
+          </fieldset>
+          <div class="form-group">
+            <label for="phone">Phone number <span class="opt">Optional</span></label>
+            <input type="tel" id="phone" name="phone" class="form-control" autocomplete="tel">
+          </div>
+          <div class="form-group">
+            <label for="source">How did you find us? <span class="opt">Optional</span></label>
+            <select id="source" name="source" class="form-control">
+              <option value="" selected>Choose one</option>
+              <option value="email">An email from NeuroPrint</option>
+              <option value="teacher">A teacher</option>
+              <option value="friend">A friend or family member</option>
+              <option value="online_search">An online search</option>
+              <option value="social_media">Social media</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="check"><input type="checkbox" id="donate-checkbox" name="donate-checkbox"> I would like to help pay for more models</label>
+          </div>
+          <div class="form-group" id="gift" data-hide>
+            <label for="donation">How much, in US dollars? <span class="opt">Optional</span></label>
+            <p class="hint" id="gift-note">Nothing is charged here, and it does not change your request.</p>
+            <input type="number" id="donation" name="donation" class="form-control" min="1" inputmode="numeric" aria-describedby="gift-note">
+          </div>
+          <button type="submit" id="send" class="btn btn-primary">Send request</button>
+          <p id="sent" role="status"></p>
+        </form>
       </div>
     </section>
   </main>
@@ -155,14 +145,26 @@
 
   <script src="main.js"></script>
   <script>
-    function toggleConditionalInputs() {
-      const useType = document.getElementById('use-type').value;
-      document.getElementById('school-input').style.display = (useType === 'school') ? 'block' : 'none';
-      document.getElementById('personal-input').style.display = (useType === 'personal') ? 'block' : 'none';
-    }
-    function toggleDonationField() {
-      document.getElementById('donation-amount').style.display = document.getElementById('donate-checkbox').checked ? 'block' : 'none';
-    }
+    (function () {
+      var $ = function (id) { return document.getElementById(id); }, form = $('request'), use = $('use-type'), gift = $('donate-checkbox');
+      document.documentElement.classList.add('js');
+      function show() {
+        var place = use.value === 'school' || use.value === 'group';
+        $('place').style.display = place ? 'block' : 'none'; $('school-name').required = place; $('school-name').disabled = !place;
+        $('gift').style.display = gift.checked ? 'block' : 'none'; $('donation').disabled = !gift.checked;
+      }
+      use.addEventListener('change', show); gift.addEventListener('change', show); window.addEventListener('pageshow', show); show();
+      /* Send in the background so people land on our own thank-you page. If that fails, send it the ordinary way. */
+      form.addEventListener('submit', function (e) {
+        if (!window.fetch) return;
+        e.preventDefault(); if ($('send').disabled) return;
+        $('send').disabled = true; $('sent').textContent = 'Sending your request.';
+        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }).then(function (r) {
+          if (!r.ok) throw 0; location.href = 'thank-you.html';
+        }).catch(function () { form.submit(); });
+        window.addEventListener('pageshow', function () { $('send').disabled = false; $('sent').textContent = ''; });
+      });
+    })();
   </script>
 </body>
 </html>

@@ -67,20 +67,20 @@ All five are on resources.html.
 
 | File | Size |
 |---|---|
-| NeuroPrint_Anatomy_Worksheet_Pack.pdf | 707 KB |
-| NeuroPrint_Teacher_Guide.pdf | 414 KB |
-| NeuroPrint_Student_Quiz.pdf | 47 KB |
-| NeuroPrint_Brain_Region_Card.pdf | 352 KB |
+| NeuroPrint_Anatomy_Worksheet_Pack.pdf | 731 KB |
+| NeuroPrint_Teacher_Guide.pdf | 437 KB |
+| NeuroPrint_Student_Quiz.pdf | 69 KB |
+| NeuroPrint_Brain_Region_Card.pdf | 375 KB |
 | NeuroPrint_QR_Region_Labels.pdf | 374 KB |
 
 ## Forms
 
-Both send to Formspree. The addresses, field names, field types and required fields are unchanged.
+Both send to Formspree. The addresses are unchanged, and the contact form is unchanged. The request form now needs only a name, an email and who the model is for (plus the name of the school or group). It no longer asks for age, and it has a new optional message field.
 
 | Page | Sends to | Fields (* is required) |
 |---|---|---|
 | contact.html | https://formspree.io/f/xpwwbagv | name*, _replyto*, phone, message*, _redirect |
-| request_model.html | https://formspree.io/f/xovvodko | name*, email*, phone*, use-type*, school-name, age, source, address*, city*, state*, zip*, donate-checkbox, donation |
+| request_model.html | https://formspree.io/f/xovvodko | name*, email*, use-type*, school-name, message, address, city, state, zip, phone, source, donate-checkbox, donation |
 
 ## Outside links
 
