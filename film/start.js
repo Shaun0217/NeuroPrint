@@ -13,6 +13,8 @@ function captions(i, u) {
   }
   turns.forEach(p => { const s = scenes.indexOf(p.closest('.scene')), [a, b] = range(p), v = s < i ? 1 : s > i ? 0 : u; p.classList.toggle('on', v >= a && (v < b || (b > 1))); });
 }
+/* the height a scene is held at. Not innerHeight: on phones that changes while scrolling, when the browser bar slides away */
+const pin = $('.pin'), held = () => pin.offsetHeight;
 /* words fade out as their scene lets go, and in as the next one takes hold, so they never slide across the brain */
 const pins = scenes.map(s => [...s.querySelectorAll('.cap, .past, .hold')]);
 function fade(y, vh) {
@@ -28,14 +30,14 @@ function toStills() {
   root.className = 'stills'; pins.flat().forEach(e => { e.style.opacity = e.style.pointerEvents = ''; }); document.querySelectorAll('.hold').forEach(h => { h.hidden = true; }); turns.forEach(p => p.classList.add('on'));
   if (inside) scrollTo(0, scenes[k].offsetTop + reel.offsetTop);
 }
-function follow() { if (root.classList.contains('stills')) return; const vh = innerHeight, y = scrollY; if (root.classList.contains('film')) fade(y, vh); let i = 0; scenes.forEach((s, j) => { if (y >= s.offsetTop + reel.offsetTop - 1) i = j; }); scenes.forEach((s, j) => s.classList.toggle('here', j === i)); const s = scenes[i]; captions(i, Math.max(0, Math.min(1, (y - s.offsetTop - reel.offsetTop) / Math.max(1, s.offsetHeight - vh)))); }
+function follow() { if (root.classList.contains('stills')) return; const vh = held(), y = scrollY; if (root.classList.contains('film')) fade(y, vh); let i = 0; scenes.forEach((s, j) => { if (y >= s.offsetTop + reel.offsetTop - 1) i = j; }); scenes.forEach((s, j) => s.classList.toggle('here', j === i)); const s = scenes[i]; captions(i, Math.max(0, Math.min(1, (y - s.offsetTop - reel.offsetTop) / Math.max(1, s.offsetHeight - vh)))); }
 
 if (root.classList.contains('film')) {
   follow(); addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow);
   /* keyboard: when a link inside a scene gets focus, go to where that scene is in place */
   addEventListener('focusin', e => {
     const s = e.target.closest('.scene'); if (!s || !e.target.matches(':focus-visible')) return;
-    const top = s.offsetTop + reel.offsetTop, end = top + s.offsetHeight - innerHeight;
+    const top = s.offsetTop + reel.offsetTop, end = top + s.offsetHeight - held();
     if (scrollY < top - 2 || scrollY > end + 2) requestAnimationFrame(() => scrollTo(0, scrollY < top ? top : end));
   });
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => { if (e.matches) location.reload(); });

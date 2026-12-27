@@ -173,22 +173,29 @@ export async function startFilm({ canvas, scenes, crowd = 30, onFrame, onSlow, s
   }
 
   /* ---------- size, scroll, state ---------- */
-  let W = 0, H = 0, dpr = 1, quality = 1, boxes = [];
-  const measure = () => { const y = scrollY; boxes = scenes.map(s => { const r = s.getBoundingClientRect(); return [r.top + y, r.height]; }); };
+  /* on phones the first picture sits between the words and the buttons. FRAME says where the brain is in scene-1-phone.webp, so the live one can take its place */
+  const FRAME = { ar: 1.2595, k: .8972, x: .5071, y: .5078 }, pic = scenes[0]?.querySelector('.still');
+  let W = 0, H = 0, dpr = 1, quality = 1, boxes = [], spot = null, held = 1;
+  const measure = () => { const y = scrollY; held = scenes[0]?.querySelector('.pin')?.offsetHeight || innerHeight; boxes = scenes.map(s => { const r = s.getBoundingClientRect(); return [r.top + y, r.height]; });
+    spot = null; if (pic && getComputedStyle(pic).position === 'relative') { const r = pic.getBoundingClientRect(), t = scenes[0].getBoundingClientRect().top, h = Math.min(r.height, r.width / FRAME.ar); if (h > 40) spot = { h, x: r.left + r.width / 2 + (FRAME.x - .5) * h * FRAME.ar, y: r.top - t + r.height / 2 + (FRAME.y - .5) * h }; } };
   const size = () => { W = canvas.clientWidth; H = canvas.clientHeight; dpr = still ? devicePixelRatio : Math.min(devicePixelRatio || 1, W < 700 ? 2 : 1.75) * quality; const w = Math.round(W * dpr), h = Math.round(H * dpr); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } measure(); kick(); };
-  const wideness = () => { const a = W / H, t = clamp((a - .72) / .5); return t * t * (3 - 2 * t); };
+  /* the canvas is as tall as the screen without a browser bar, a scene only as tall as the part you can always see (seen). Scenes are laid out in that part */
+  const seen = () => still ? H : Math.min(held, H), fitted = h => clamp(.47 * h / W, .72, 1.25);
+  const wideness = () => { const a = W / seen(), t = clamp((a - .72) / .5); return t * t * (3 - 2 * t); };
   function where() {                                    // which scene, how far through it, how far towards the next
-    if (!boxes.length) return { i: 0, u: 0, e: 0 }; const y = scrollY, vh = innerHeight; let i = 0; while (i < boxes.length - 1 && y >= boxes[i + 1][0]) i++;
+    if (!boxes.length) return { i: 0, u: 0, e: 0 }; const y = scrollY, vh = held; let i = 0; while (i < boxes.length - 1 && y >= boxes[i + 1][0]) i++;
     const [top, h] = boxes[i], pin = Math.max(1, h - vh);
     return { i, u: clamp((y - top) / pin), e: i < boxes.length - 1 ? clamp((y - top - pin) / Math.max(1, boxes[i + 1][0] - top - pin)) : 0 };
   }
   /* short phones and tablets held upright have less room under the words, so the brain sits lower and smaller */
   function pose(i, u, w) {
-    const a = S[i](u, w), short = clamp((W / H - .47) / .1) * (1 - w), low = clamp((560 - H) / 120) * w;
-    if (i === 0) { a.size *= (1 - .43 * short - .16 * low) * (W / H < 1.45 ? 1 - .2 * w : 1); a.oy -= .13 * short + .10 * low; }
+    const h = seen(), a = S[i](u, w), short = clamp((W / h - .47) / .1) * (1 - w), low = clamp((560 - h) / 120) * w, tiny = clamp((640 - h) / 70) * (1 - w);
+    if (i === 0 && spot) { a.size = FRAME.k * spot.h / H * mix(fitted(H), 1, w); a.ox = 2 * spot.x / W - 1; a.oy = 1 - 2 * spot.y / H; } else if (i === 0) { a.size *= (1 - .43 * short - .16 * low) * (W / h < 1.45 ? 1 - .2 * w : 1); a.oy -= .13 * short + .10 * low; }
     if (i === 3) { a.size *= 1 - .10 * short * (1 - seg(u, .74, .97)); a.oy -= .10 * short + .14 * low; a.ox += .20 * low; }
     if (i === 1 || i === 2) { a.size *= 1 - .12 * low; a.oy -= .10 * low; a.ox += .10 * low; }
-    if (i === 4) { a.size *= 1 - .22 * low; a.oy -= .08 * low; }
+    if (i === 2) { a.size *= 1 - .2 * tiny; a.oy += .03 * tiny; }
+    if (i === 4) { a.size *= 1 - .22 * low; a.oy -= .08 * low + .07 * short + .09 * tiny; }
+    if (h < H && !(i === 0 && spot)) { a.size *= h / H * mix(fitted(H), 1, w) / mix(fitted(h), 1, w); a.oy = 1 - (1 - a.oy) * h / H; }
     return a;
   }
   function target(at, w) {
@@ -224,7 +231,7 @@ export async function startFilm({ canvas, scenes, crowd = 30, onFrame, onSlow, s
   function draw(s, t = time) {
     gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 1); gl.depthMask(true); gl.colorMask(true, true, true, true); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const asp = W / H, yaw = s.yaw + s.sway * .55 * Math.sin(t * .16), cp = Math.cos(s.pitch), wide = wideness();
-    const tan = TAN * s.lens, dist = 132 / (2 * tan * s.size) * mix(clamp(.47 / asp, .72, 1.25), 1, wide), tgt = [s.cx, s.cy, s.cz], eye = [Math.sin(yaw) * cp * dist + tgt[0], Math.sin(s.pitch) * dist + tgt[1], -Math.cos(yaw) * cp * dist + tgt[2]];
+    const tan = TAN * s.lens, dist = 132 / (2 * tan * s.size) * mix(fitted(H), 1, wide), tgt = [s.cx, s.cy, s.cz], eye = [Math.sin(yaw) * cp * dist + tgt[0], Math.sin(s.pitch) * dist + tgt[1], -Math.cos(yaw) * cp * dist + tgt[2]];
     const view = look(eye, tgt), proj = persp(asp, Math.max(5, dist * .12), dist + 2600, s.ox, s.oy, tan);
     const key = norm([Math.sin(s.la) * Math.cos(s.lh), Math.sin(s.lh), Math.cos(s.la) * Math.cos(s.lh)]);
     const rim = norm([-key[0] * .9 + .1, .25, -.55]);

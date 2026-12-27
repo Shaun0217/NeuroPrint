@@ -10,14 +10,14 @@
 .cap > a { display: inline-block; margin-top: 16px; padding: 4px 0; }
 .still { position: absolute; inset: 0; z-index: 0; } .still img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .still img { object-position: var(--at, 50%) 50%; } @media (min-aspect-ratio: 4/5) { .s1 { --at: 68%; } .s2 { --at: 62%; } .s3 { --at: 60%; } .s4 { --at: 78%; } .s5 { --at: 53.5%; } }
-.s1 .pin { align-items: center; } .s1 .cap { width: min(100%, 39rem); }
-.s1 .cap p { max-width: 19.5rem; margin-top: 18px; }
+.s1 .pin { align-items: center; } .s1 .cap { position: static; width: min(100%, 39rem); } .s1 .cap > :not(.still) { position: relative; z-index: 2; } .nb { white-space: nowrap; }
+.s1 .cap p { max-width: 27rem; margin-top: 18px; } .s1 .proof { display: block; }
 .s1 .btn-secondary { background: #000; } .s1 .btn-secondary:hover { background: var(--panel-2); }
 .s1 h1 { font-size: clamp(2rem, 4.1vw, 3.85rem); max-width: 13.5ch; }
 /* squarer screens: smaller words, and below 1.45 a smaller brain too (film.js does the same to the live one) */
 @media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 17/10) { .s1 h1 { font-size: clamp(2rem, 3.55vw, 3.4rem); } .s1 .actions { max-width: 21rem; } }
 @media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 145/100) { .s1 .still { right: auto; width: 125%; transform: scale(.8); transform-origin: 0 51%; } }
-.past { position: absolute; z-index: 3; right: var(--edge); bottom: 22px; font-size: .95rem; color: var(--soft); padding: 8px 0; }
+.past { position: absolute; z-index: 3; right: var(--edge); bottom: 18px; display: flex; align-items: center; min-height: 44px; font-size: .95rem; color: var(--soft); }
 .stills .past { display: none; }
 .hold { position: absolute; z-index: 3; left: var(--edge); bottom: 18px; min-height: 44px; padding: 8px 0; background: none; border: 0; color: var(--soft); font: 400 .95rem var(--sans); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: .22em; cursor: pointer; }
 .hold:hover { color: var(--ink); }
@@ -44,11 +44,14 @@
 
 @media (max-aspect-ratio: 4/5) {
   .pin { padding-bottom: clamp(24px, 6svh, 60px); }
-  .s1 .pin { align-items: start; padding-top: calc(var(--head) + clamp(22px, 5svh, 56px)); } .s1 h1 { max-width: 15ch; font-size: clamp(1.8rem, min(8.4vw, 4.7svh), 3.4rem); } .s1 .proof { display: none; } .s1 .actions { margin-top: 22px; gap: 10px; } .s1 .btn { flex: 1 1 40%; padding-inline: 12px; } .s1 .btn-primary { flex-basis: 100%; }
+  /* first screen: words, then the brain in all the room that is left, then the buttons. film.js puts the live brain exactly where this picture is */
+  .s1 .pin { align-items: stretch; padding-top: calc(var(--head) + clamp(18px, 3.6svh, 48px)); padding-bottom: 62px; } .s1 .cap { display: flex; flex-direction: column; width: 100%; }
+  .s1 h1 { max-width: none; font-size: clamp(1.55rem, min(7.5vw, 4.5svh), 3.4rem); text-wrap: balance; } .s1 .still { position: relative; inset: auto; flex: 1 1 0; min-height: 0; height: auto; margin: clamp(8px, 2svh, 24px) calc(-1 * var(--edge)); } .s1 .still img { position: absolute; inset: 0; object-fit: contain; object-position: 50% 50%; }
+  .s1 .cap p { max-width: none; margin-top: 0; } .s1 .proof { display: none; } .s1 .actions { margin-top: 14px; gap: 10px; } .s1 .btn { flex: 1 1 40%; padding-inline: 12px; } .s1 .btn-primary { flex-basis: 100%; }
   .cap { width: 100%; }
   .film .names { display: none; } .film .now b { display: block; font-size: 1.45rem; font-weight: 400; letter-spacing: -.02em; color: var(--c, var(--ink)); } .film .now { min-height: 5.4em; }
   .film .turns { min-height: 6em; align-items: start; }
-  .past { bottom: 14px; } .hold { bottom: 10px; }
+  .past, .hold { bottom: 10px; }
 }
 @media (max-width: 400px) { .s1 .btn { font-size: .95rem; padding-inline: 8px; white-space: nowrap; } }
 @media (max-height: 560px) and (orientation: landscape) {
@@ -57,7 +60,7 @@
   .s1 .cap { width: min(62vw, 30rem); } .s1 h1 { font-size: 1.75rem; max-width: 15ch; } .s1 .actions { margin-top: 16px; gap: 8px; } .s1 .btn { padding-inline: 12px; }
   .s5 .cap { width: 100%; } .s5 h2 { font-size: 1.7rem; max-width: none; }
   .film .names, .names { columns: 2; margin-top: 10px; } .film .names a, .names a { font-size: .95rem; padding: 3px 0; } .film .now { display: none; }
-  .hold { left: auto; right: calc(var(--edge) + 158px); bottom: 14px; } .past { bottom: 14px; } .s5 .hold { right: var(--edge); }
+  .hold { left: auto; right: calc(var(--edge) + 158px); bottom: 10px; } .past { bottom: 10px; } .s5 .hold { right: var(--edge); }
 }
 
 /* ---------- after the film ---------- */

@@ -9,8 +9,7 @@
   <link rel="icon" type="image/png" href="icon-64.png">
   <link rel="preload" href="fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="film/scene-1-wide.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
-  <link rel="preload" as="image" href="film/scene-1-tall.webp" media="(max-aspect-ratio: 519/1000)" fetchpriority="high">
-  <link rel="preload" as="image" href="film/scene-1-short.webp" media="(min-aspect-ratio: 52/100) and (max-aspect-ratio: 65/100)" fetchpriority="high">
+  <link rel="preload" as="image" href="film/scene-1-phone.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
   <script>
     /* film = the scroll scenes move. Everyone else gets the same page with still pictures. */
     (function (d, n, c) {
@@ -63,10 +62,10 @@
 
       <section class="scene s1 here">
         <div class="pin">
-          <picture class="still"><source media="(min-aspect-ratio: 52/100) and (max-aspect-ratio: 65/100)" srcset="film/scene-1-short.webp"><source media="(min-aspect-ratio: 65/100) and (max-aspect-ratio: 4/5)" srcset="film/scene-1-tablet.webp"><source media="(max-aspect-ratio: 4/5)" srcset="film/scene-1-tall.webp"><img src="film/scene-1-wide.webp" alt="" width="1800" height="900" fetchpriority="high"></picture>
           <div class="cap">
-            <h1>NeuroPrint makes 3D-printed brains that students can hold, scan and understand.</h1>
-            <p>Free for everyone. <span class="proof"><span data-stat="models">40</span> models in <span data-stat="schools">19</span> schools so far.</span></p>
+            <h1>NeuroPrint makes <span class="nb">3D-printed</span> brains that students can hold, scan and understand.</h1>
+            <picture class="still"><source media="(max-aspect-ratio: 4/5)" srcset="film/scene-1-phone.webp"><img src="film/scene-1-wide.webp" alt="" width="1800" height="900" fetchpriority="high"></picture>
+            <p>Free for everyone, and yours to keep. <span class="proof"><span data-stat="models">40</span> models in <span data-stat="schools">19</span> schools so far.</span></p>
             <div class="actions">
               <a class="btn btn-primary" href="resources.html">For teachers</a>
               <a class="btn btn-secondary" href="request_model.html">Request a model</a>
